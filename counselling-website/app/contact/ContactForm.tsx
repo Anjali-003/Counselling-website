@@ -1,55 +1,67 @@
 "use client";
+import { useState } from "react";
 
 export default function ContactForm() {
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [error, setError] = useState("");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    alert(
-      "Thank you for your message. This is a demonstration — the form has not been connected to an email service. We will set up live delivery before launch."
+    const form = e.currentTarget;
+    setError("");
+    setStatus("sending");
+    const data = Object.fromEntries(new FormData(form).entries());
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({}));
+        setError(j.error || "Something went wrong. Please try again.");
+        setStatus("idle");
+        return;
+      }
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setError("Network error. Please try again.");
+      setStatus("idle");
+    }
+  }
+
+  if (status === "sent") {
+    return (
+      <div style={{ textAlign: "center", padding: "2rem 0" }}>
+        <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>✅</div>
+        <h3 className="serif" style={{ fontSize: "1.4rem", marginBottom: "0.5rem" }}>Message sent</h3>
+        <p style={{ color: "var(--text-muted)" }}>Thank you. We will get back to you soon.</p>
+      </div>
     );
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}
-    >
+    <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
       <div>
         <label className="form-label" htmlFor="contact-name">Full Name *</label>
-        <input id="contact-name" type="text" className="form-input" placeholder="Your name" required />
+        <input id="contact-name" name="name" type="text" className="form-input" placeholder="Your name" required />
       </div>
       <div>
         <label className="form-label" htmlFor="contact-email">Email Address *</label>
-        <input id="contact-email" type="email" className="form-input" placeholder="you@example.com" required />
+        <input id="contact-email" name="email" type="email" className="form-input" placeholder="you@example.com" required />
       </div>
       <div>
         <label className="form-label" htmlFor="contact-subject">Subject</label>
-        <input id="contact-subject" type="text" className="form-input" placeholder="What is this about?" />
+        <input id="contact-subject" name="subject" type="text" className="form-input" placeholder="What is this about?" />
       </div>
       <div>
         <label className="form-label" htmlFor="contact-message">Message *</label>
-        <textarea
-          id="contact-message"
-          className="form-input"
-          rows={5}
-          placeholder="How can we help you?"
-          required
-          style={{ resize: "vertical" }}
-        />
+        <textarea id="contact-message" name="message" className="form-input" rows={5} placeholder="How can we help you?" required style={{ resize: "vertical" }} />
       </div>
-      <div
-        style={{
-          background: "#fff8e1",
-          border: "1px solid #ffe082",
-          borderRadius: "8px",
-          padding: "0.75rem 1rem",
-          fontSize: "0.82rem",
-          color: "#795548",
-        }}
-      >
-        ℹ️ <strong>Note:</strong> This contact form is not yet connected to an email service. For enquiries, please use the phone or email details.
-      </div>
-      <button type="submit" className="btn-primary" style={{ justifyContent: "center" }}>
-        Send Message
+      {error && <div style={{ color: "red", fontSize: "0.85rem" }}>{error}</div>}
+      <button type="submit" disabled={status === "sending"} className="btn-primary" style={{ justifyContent: "center" }}>
+        {status === "sending" ? "Sending…" : "Send Message"}
       </button>
     </form>
   );

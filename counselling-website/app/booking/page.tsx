@@ -41,15 +41,38 @@ export default function BookingPage() {
     return errs;
   }
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState("");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const errs = validate(e.currentTarget);
+    const form = e.currentTarget;
+    const errs = validate(form);
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
       return;
     }
     setErrors({});
-    setSubmitted(true);
+    setServerError("");
+    setSubmitting(true);
+    const data = Object.fromEntries(new FormData(form).entries());
+    try {
+      const res = await fetch("/api/appointments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({}));
+        setServerError(j.error || "Something went wrong. Please try again.");
+      } else {
+        setSubmitted(true);
+      }
+    } catch {
+      setServerError("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   if (submitted) {
@@ -61,9 +84,6 @@ export default function BookingPage() {
           <p style={{ color: "var(--text-muted)", lineHeight: 1.8, marginBottom: "0.5rem" }}>
             Thank you for submitting your appointment request. A member of our team will be in touch to confirm availability and arrange your session.
           </p>
-          <div style={{ background: "#fff8e1", border: "1px solid #ffe082", borderRadius: "8px", padding: "1rem 1.25rem", fontSize: "0.85rem", color: "#795548", margin: "1.5rem 0" }}>
-            ℹ️ <strong>Note:</strong> This is a demonstration. Your request has not been sent to a live server. Email integration will be configured before launch.
-          </div>
           <Link href="/" className="btn-primary">Return to Home</Link>
         </div>
       </section>
@@ -141,13 +161,10 @@ export default function BookingPage() {
                 <label className="form-label" htmlFor="book-message">Additional Notes</label>
                 <textarea id="book-message" name="message" className="form-input" rows={4} placeholder="Anything you would like us to know before we get in touch…" style={{ resize: "vertical" }} />
               </div>
+              {serverError && <div style={{ color: "red", fontSize: "0.85rem" }}>{serverError}</div>}
 
-              <div style={{ background: "#fff8e1", border: "1px solid #ffe082", borderRadius: "8px", padding: "0.75rem 1rem", fontSize: "0.82rem", color: "#795548" }}>
-                ℹ️ <strong>Note (Demo):</strong> This booking form is not yet connected to a live backend. Your request will not be transmitted. Email integration will be configured before launch.
-              </div>
-
-              <button type="submit" className="btn-primary" style={{ justifyContent: "center", padding: "0.9rem" }}>
-                Submit Appointment Request
+              <button type="submit" disabled={submitting} className="btn-primary" style={{ justifyContent: "center", padding: "0.9rem" }}>
+                {submitting ? "Sending…" : "Submit Appointment Request"}
               </button>
             </form>
           </div>
