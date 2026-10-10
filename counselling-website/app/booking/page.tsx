@@ -124,7 +124,7 @@ export default function BookingPage() {
 
               <div>
                 <label className="form-label" htmlFor="book-email">Email Address *</label>
-                <input id="book-email" name="email" type="email" className="form-input" placeholder="you@example.com" />
+                <input id="book-email" name="email" type="email" className="form-input" placeholder="Enter Your Email Here" />
                 {errors.email && <div style={{ color: "red", fontSize: "0.8rem", marginTop: "0.25rem" }}>{errors.email}</div>}
               </div>
 

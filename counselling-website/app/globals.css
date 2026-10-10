@@ -248,3 +248,20 @@ html { scroll-behavior: smooth; }
   opacity: 1;
   transform: translateY(0);
 }
+
+/* ---------- Admin panel tokens (flat dark palette) ---------- */
+@theme {
+  --color-adm-bg: #131209;
+  --color-adm-card: #181818;
+  --color-adm-raised: #1f1f1f;
+  --color-adm-input: #272727;
+  --color-adm-hover: #313131;
+}
+
+.admin-root {
+  line-height: 1.5;
+  font-family: var(--font-geist), system-ui, sans-serif;
+}
+.admin-root :is(h1, h2, h3, h4, button, input, select, textarea) {
+  font-family: var(--font-geist), system-ui, sans-serif;
+}

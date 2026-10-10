@@ -49,7 +49,7 @@ export default function ContactForm() {
       </div>
       <div>
         <label className="form-label" htmlFor="contact-email">Email Address *</label>
-        <input id="contact-email" name="email" type="email" className="form-input" placeholder="you@example.com" required />
+        <input id="contact-email" name="email" type="email" className="form-input" placeholder="Enter your Email Here" required />
       </div>
       <div>
         <label className="form-label" htmlFor="contact-subject">Subject</label>
