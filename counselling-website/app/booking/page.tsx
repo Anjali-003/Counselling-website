@@ -1,6 +1,7 @@
-"use client";
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+
 
 const counsellingServices = [
   "Individual Counselling",
@@ -26,7 +27,15 @@ const yogaServices = [
 
 const allServices = [...counsellingServices, ...yogaServices];
 
-export default function BookingPage() {
+// export default function BookingPage() {
+function BookingForm() {
+
+   const params = useSearchParams();
+    const professionalOptions = ["Aravind", "Jyoti Varma", "Lekha Sarojini Amma"];
+    const presetService = allServices.includes(params.get("service") ?? "") ? params.get("service")! : "";
+    const presetProfessional = professionalOptions.includes(params.get("professional") ?? "") ? params.get("professional")! : "";
+
+
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -130,7 +139,7 @@ export default function BookingPage() {
 
               <div>
                 <label className="form-label" htmlFor="book-service">Service of Interest *</label>
-                <select id="book-service" name="service" className="form-input" defaultValue="">
+                <select id="book-service" name="service" className="form-input" defaultValue={presetService}>
                   <option value="" disabled>Select a service…</option>
                   <optgroup label="Counselling">
                     {counsellingServices.map((s) => <option key={s} value={s}>{s}</option>)}
@@ -144,7 +153,7 @@ export default function BookingPage() {
 
               <div>
                 <label className="form-label" htmlFor="book-professional">Preferred Professional</label>
-                <select id="book-professional" name="professional" className="form-input" defaultValue="">
+                <select id="book-professional" name="professional" className="form-input" defaultValue={presetProfessional}>
                   <option value="">No preference</option>
                   <option>Aravind</option>
                   <option>Jyoti Varma</option>
@@ -199,3 +208,12 @@ export default function BookingPage() {
     </>
   );
 }
+
+
+ export default function BookingPage() {
+      return (
+        <Suspense fallback={null}>
+          <BookingForm />
+        </Suspense>
+      );
+    }
