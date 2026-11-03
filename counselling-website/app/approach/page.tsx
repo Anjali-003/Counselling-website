@@ -1,93 +1,91 @@
 import Link from "next/link";
+import { ArrowRightIcon, FlowerLotusIcon, HandshakeIcon, PlantIcon, ShareNetworkIcon } from "@phosphor-icons/react/dist/ssr";
+import { images } from "../lib/site";
+import CtaBand from "../components/ui/CtaBand";
+import ImageFrame from "../components/ui/ImageFrame";
+import PageHero from "../components/ui/PageHero";
+import Pending from "../components/ui/Pending";
+import Reveal from "../components/ui/Reveal";
+import { IconBadge } from "../components/ui/icons";
+import { linkArrow, section, wrap } from "../components/ui/styles";
 
 export const metadata = { title: "Our Approach – HRLLEKHA CREATIONS" };
+
+const principles = [
+  {
+    icon: PlantIcon,
+    title: "Person-Centred Foundation",
+    body: "[CONTENT NEEDED: description of person-centred approach and how it informs practice]",
+  },
+  {
+    icon: ShareNetworkIcon,
+    title: "Integrative Methods",
+    body: "[CONTENT NEEDED: description of the integrative or eclectic therapeutic approaches used]",
+  },
+  {
+    icon: FlowerLotusIcon,
+    title: "Mind–Body Connection",
+    body: "[CONTENT NEEDED: description of how yoga and counselling complement each other in the practice]",
+  },
+  {
+    icon: HandshakeIcon,
+    title: "Collaborative Partnership",
+    body: "[CONTENT NEEDED: description of the collaborative working relationship between practitioner and client]",
+  },
+];
 
 export default function ApproachPage() {
   return (
     <>
-      <section className="hero-gradient" style={{ padding: "5rem 1.5rem 4rem" }}>
-        <div className="container-sm" style={{ textAlign: "center" }}>
-          <div className="tag">Our Approach</div>
-          <h1 className="serif" style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)", marginTop: "0.75rem", marginBottom: "1rem" }}>
-            How We Work
-          </h1>
-          <div className="divider" style={{ margin: "0 auto 1.5rem" }} />
-          <p style={{ color: "var(--text-muted)", fontSize: "1.05rem", lineHeight: 1.8 }}>
-            [CONTENT NEEDED: overview of the therapeutic and yoga approach]
+      <PageHero
+        crumbs={[{ label: "About", href: "/about" }, { label: "Our Approach" }]}
+        eyebrow="Our approach"
+        title="How we work"
+        intro={
+          <p>
+            <Pending
+              value="[CONTENT NEEDED: overview of the therapeutic and yoga approach]"
+              fallback="We bring professional counselling and yoga & wellbeing practices together — supporting you as a whole person, at a pace that feels right for you."
+            />
           </p>
-        </div>
-      </section>
+        }
+      />
 
-      <section className="section" style={{ background: "white" }}>
-        <div className="container">
-          <div style={{ display: "flex", flexDirection: "column", gap: "4rem" }}>
-            {[
-              {
-                icon: "🌱",
-                title: "Person-Centred Foundation",
-                body: "[CONTENT NEEDED: description of person-centred approach and how it informs practice]",
-              },
-              {
-                icon: "🔗",
-                title: "Integrative Methods",
-                body: "[CONTENT NEEDED: description of the integrative or eclectic therapeutic approaches used]",
-              },
-              {
-                icon: "🧘",
-                title: "Mind–Body Connection",
-                body: "[CONTENT NEEDED: description of how yoga and counselling complement each other in the practice]",
-              },
-              {
-                icon: "🤝",
-                title: "Collaborative Partnership",
-                body: "[CONTENT NEEDED: description of the collaborative working relationship between practitioner and client]",
-              },
-            ].map((item, i) => (
-              <div
-                key={item.title}
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: i % 2 === 0 ? "1fr 3fr" : "3fr 1fr",
-                  gap: "3rem",
-                  alignItems: "center",
-                }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    width: "100%",
-                    aspectRatio: "1",
-                    maxWidth: 200,
-                    margin: i % 2 === 0 ? "0" : "0 0 0 auto",
-                    background: "var(--cream)",
-                    borderRadius: "50%",
-                    fontSize: "4rem",
-                    order: i % 2 === 0 ? 0 : 1,
-                  }}
-                >
-                  {item.icon}
-                </div>
-                <div style={{ order: i % 2 === 0 ? 1 : 0 }}>
-                  <h2 className="serif" style={{ fontSize: "1.6rem", marginBottom: "0.75rem" }}>{item.title}</h2>
-                  <div className="divider" style={{ marginBottom: "1rem" }} />
-                  <p style={{ color: "var(--text-muted)", lineHeight: 1.9 }}>{item.body}</p>
-                </div>
-              </div>
+      <section className={section}>
+        <div className={`${wrap} grid gap-14 lg:grid-cols-[1fr_1.3fr] lg:gap-20`}>
+          <Reveal className="lg:sticky lg:top-32 lg:self-start">
+            <ImageFrame image={images.approach} label="Approach image" className="aspect-[4/5] rounded-[2rem] shadow-lift max-lg:aspect-[16/10]" />
+          </Reveal>
+
+          <ol className="space-y-5">
+            {principles.map((p, i) => (
+              <Reveal as="li" key={p.title} delay={i * 60} className="relative rounded-[1.5rem] border border-border bg-paper p-7 shadow-soft sm:p-9">
+                <span className="absolute right-7 top-6 font-serif text-5xl italic text-brand-mist sm:right-9" aria-hidden>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <IconBadge size="lg">
+                  <p.icon size={26} weight="light" aria-hidden />
+                </IconBadge>
+                <h2 className="mt-6 text-[1.6rem] font-medium leading-snug text-charcoal">{p.title}</h2>
+                <p className="mt-3 leading-relaxed text-text-muted">
+                  <Pending value={p.body} />
+                </p>
+              </Reveal>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section style={{ background: "var(--sage)", padding: "4rem 1.5rem", textAlign: "center" }}>
-        <div className="container-sm">
-          <h2 className="serif" style={{ fontSize: "2rem", color: "white", marginBottom: "1rem" }}>Experience our approach first-hand</h2>
-          <Link href="/booking" className="btn-primary" style={{ background: "white", color: "var(--sage-dark)" }}>
-            Request an Appointment
+      <section className="pb-6">
+        <div className={`${wrap} flex flex-col items-center gap-3 text-center`}>
+          <p className="text-text-muted">Curious what the first steps look like?</p>
+          <Link href="/how-it-works" className={linkArrow}>
+            See how it works <ArrowRightIcon size={16} aria-hidden />
           </Link>
         </div>
       </section>
+
+      <CtaBand title="Experience our approach first-hand" />
     </>
   );
 }

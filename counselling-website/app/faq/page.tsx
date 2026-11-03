@@ -1,62 +1,43 @@
-"use client";
-import { useState } from "react";
+import Link from "next/link";
+import { ArrowRightIcon, ChatCircleDotsIcon } from "@phosphor-icons/react/dist/ssr";
 import { faqs } from "../lib/data";
+import Accordion from "../components/ui/Accordion";
+import PageHero from "../components/ui/PageHero";
+import { btn, btnArrow, card, linkArrow, section, wrap } from "../components/ui/styles";
+
+export const metadata = { title: "FAQ – HRLLEKHA CREATIONS" };
 
 export default function FAQPage() {
-  const [open, setOpen] = useState<number | null>(null);
-
   return (
     <>
-      <section className="hero-gradient" style={{ padding: "5rem 1.5rem 4rem" }}>
-        <div className="container-sm" style={{ textAlign: "center" }}>
-          <div className="tag">FAQs</div>
-          <h1 className="serif" style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)", marginTop: "0.75rem", marginBottom: "1rem" }}>
-            Frequently Asked Questions
-          </h1>
-          <div className="divider" style={{ margin: "0 auto 1.5rem" }} />
-          <p style={{ color: "var(--text-muted)", fontSize: "1.05rem", lineHeight: 1.8 }}>
-            We have gathered answers to some common questions. If you don&apos;t see what you need, please get in touch.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[{ label: "FAQ" }]}
+        eyebrow="FAQs"
+        title="Frequently Asked Questions"
+        intro="We have gathered answers to some common questions. If you don't see what you need, please get in touch."
+      />
 
-      <section className="section" style={{ background: "white" }}>
-        <div className="container-sm">
-          {faqs.map((faq, i) => (
-            <div key={i} className="faq-item">
-              <button
-                className="faq-question"
-                onClick={() => setOpen(open === i ? null : i)}
-                aria-expanded={open === i}
-              >
-                <span>{faq.q}</span>
-                <span
-                  style={{
-                    color: "var(--sage)",
-                    fontSize: "1.25rem",
-                    transition: "transform 0.2s",
-                    display: "inline-block",
-                    transform: open === i ? "rotate(45deg)" : "none",
-                  }}
-                >
-                  +
-                </span>
-              </button>
-              {open === i && (
-                <div className="faq-answer">{faq.a}</div>
-              )}
+      <section className={section}>
+        <div className={`${wrap} grid gap-12 lg:grid-cols-[1.7fr_1fr] lg:gap-16`}>
+          <Accordion items={faqs} defaultOpen={0} />
+
+          <aside className="lg:sticky lg:top-32 lg:self-start">
+            <div className={`${card} bg-cream p-7 sm:p-8`}>
+              <ChatCircleDotsIcon size={32} weight="light" className="text-brand" aria-hidden />
+              <h2 className="mt-5 text-2xl font-medium text-charcoal">Still have questions?</h2>
+              <p className="mt-3 leading-relaxed text-text-muted">
+                We are happy to answer any questions before you decide to book. Reach out at any time.
+              </p>
+              <div className="mt-7 flex flex-col gap-3">
+                <Link href="/contact" className={btn.primary}>
+                  Get in Touch <ArrowRightIcon size={16} className={btnArrow} aria-hidden />
+                </Link>
+                <Link href="/how-it-works" className={`${linkArrow} justify-center py-2 text-[0.92rem]`}>
+                  How it works <ArrowRightIcon size={15} aria-hidden />
+                </Link>
+              </div>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section style={{ background: "var(--cream)", padding: "4rem 1.5rem", textAlign: "center" }}>
-        <div className="container-sm">
-          <h2 className="serif" style={{ fontSize: "1.8rem", marginBottom: "0.75rem" }}>Still have questions?</h2>
-          <p style={{ color: "var(--text-muted)", marginBottom: "2rem" }}>
-            We are happy to answer any questions before you decide to book. Reach out at any time.
-          </p>
-          <a href="/contact" className="btn-primary">Get in Touch</a>
+          </aside>
         </div>
       </section>
     </>
