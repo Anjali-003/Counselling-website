@@ -1,100 +1,116 @@
 import Link from "next/link";
+import { ArrowRightIcon, ChatsCircleIcon, PersonSimpleTaiChiIcon } from "@phosphor-icons/react/dist/ssr";
 import { counsellingServices, yogaServices } from "../lib/data";
+import CtaBand from "../components/ui/CtaBand";
+import PageHero from "../components/ui/PageHero";
+import Reveal from "../components/ui/Reveal";
+import { IconBadge, ServiceIcon } from "../components/ui/icons";
+import { card, cardHover, eyebrow, linkArrow, section, wrap } from "../components/ui/styles";
 
 export const metadata = {
   title: "Services – HRLLEKHA CREATIONS",
   description: "Explore our full range of counselling and yoga & wellbeing services.",
 };
 
+const groups = [
+  {
+    id: "counselling",
+    label: "Counselling",
+    title: "Counselling Services",
+    intro: "Professional, compassionate counselling for individuals, couples and families.",
+    href: "/services/counselling",
+    icon: ChatsCircleIcon,
+    items: counsellingServices,
+    bg: "",
+    cardBg: "bg-paper",
+  },
+  {
+    id: "yoga",
+    label: "Yoga & Wellbeing",
+    title: "Yoga & Wellbeing Services",
+    intro: "Gentle, therapeutic practices to restore balance, ease stress and nurture your whole self.",
+    href: "/services/yoga",
+    icon: PersonSimpleTaiChiIcon,
+    items: yogaServices,
+    bg: "bg-butter-wash",
+    cardBg: "bg-paper",
+  },
+];
+
 export default function ServicesPage() {
   return (
     <>
-      <section className="hero-gradient" style={{ padding: "5rem 1.5rem 4rem" }}>
-        <div className="container-sm" style={{ textAlign: "center" }}>
-          <div className="tag">What We Offer</div>
-          <h1 className="serif" style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)", marginTop: "0.75rem", marginBottom: "1rem" }}>
-            Our Services
-          </h1>
-          <div className="divider" style={{ margin: "0 auto 1.5rem" }} />
-          <p style={{ color: "var(--text-muted)", fontSize: "1.05rem", lineHeight: 1.8, maxWidth: 560, margin: "0 auto" }}>
-            We offer a range of counselling and yoga & wellbeing services — designed to support your unique needs, circumstances and goals.
-          </p>
-        </div>
-      </section>
-
-      {/* Counselling */}
-      <section className="section" style={{ background: "white" }}>
-        <div className="container">
-          <div style={{ marginBottom: "2.5rem" }}>
-            <div className="tag">Counselling</div>
-            <h2 className="serif" style={{ fontSize: "2rem", margin: "0.75rem 0 0.5rem" }}>Counselling Services</h2>
-            <div className="divider" />
-          </div>
-          <div className="grid-3" style={{ gap: "1.5rem" }}>
-            {counsellingServices.map((s) => (
-              <div
-                key={s.slug}
-                id={s.slug}
-                style={{
-                  background: "var(--cream)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "16px",
-                  padding: "2rem",
-                }}
+      <PageHero
+        crumbs={[{ label: "Services" }]}
+        eyebrow="What we offer"
+        title="Our Services"
+        intro="A range of counselling and yoga & wellbeing services — designed to support your unique needs, circumstances and goals."
+        aside={
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            {groups.map((g) => (
+              <a
+                key={g.id}
+                href={`#${g.id}`}
+                className="group flex items-center gap-4 rounded-2xl border border-border bg-white/80 p-4 backdrop-blur transition-colors hover:border-brand-soft/60 hover:bg-paper"
               >
-                <div style={{ fontSize: "2.25rem", marginBottom: "0.75rem" }}>{s.icon}</div>
-                <h3 className="serif" style={{ fontSize: "1.15rem", fontWeight: 600, marginBottom: "0.75rem" }}>{s.title}</h3>
-                <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: 1.7 }}>{s.summary}</p>
-              </div>
+                <IconBadge>
+                  <g.icon size={22} weight="light" aria-hidden />
+                </IconBadge>
+                <span className="flex-1">
+                  <span className="block font-medium text-charcoal">{g.label}</span>
+                  <span className="block text-[0.82rem] text-text-muted">{g.items.length} services</span>
+                </span>
+                <ArrowRightIcon size={16} className="text-brand transition-transform group-hover:translate-x-0.5" aria-hidden />
+              </a>
             ))}
           </div>
-        </div>
-      </section>
+        }
+      />
 
-      {/* Yoga */}
-      <section className="section" style={{ background: "var(--cream)" }}>
-        <div className="container">
-          <div style={{ marginBottom: "2.5rem" }}>
-            <div className="tag">Yoga &amp; Wellbeing</div>
-            <h2 className="serif" style={{ fontSize: "2rem", margin: "0.75rem 0 0.5rem" }}>Yoga &amp; Wellbeing Services</h2>
-            <div className="divider" />
-          </div>
-          <div className="grid-3" style={{ gap: "1.5rem" }}>
-            {yogaServices.map((s) => (
-              <div
-                key={s.slug}
-                id={s.slug}
-                style={{
-                  background: "white",
-                  border: "1px solid var(--border)",
-                  borderRadius: "16px",
-                  padding: "2rem",
-                }}
-              >
-                <div style={{ fontSize: "2.25rem", marginBottom: "0.75rem" }}>{s.icon}</div>
-                <h3 className="serif" style={{ fontSize: "1.15rem", fontWeight: 600, marginBottom: "0.75rem" }}>{s.title}</h3>
-                <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: 1.7 }}>{s.summary}</p>
+      {groups.map((g) => (
+        <section key={g.id} id={g.id} className={`${section} ${g.bg}`}>
+          <div className={wrap}>
+            <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-xl">
+                <p className={eyebrow}>{g.label}</p>
+                <h2 className="mt-4 text-[2rem] font-medium leading-tight text-charcoal sm:text-[2.4rem]">{g.title}</h2>
+                <p className="mt-3 text-[1.0625rem] text-text-muted">{g.intro}</p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+              <Link href={g.href} className={`${linkArrow} shrink-0`}>
+                View details <ArrowRightIcon size={16} aria-hidden />
+              </Link>
+            </div>
 
-      {/* CTA */}
-      <section style={{ background: "var(--sage)", padding: "4rem 1.5rem", textAlign: "center" }}>
-        <div className="container-sm">
-          <h2 className="serif" style={{ fontSize: "2rem", color: "white", marginBottom: "1rem" }}>Not sure which service is right for you?</h2>
-          <p style={{ color: "rgba(255,255,255,0.85)", marginBottom: "2rem" }}>
-            Get in touch — we are happy to discuss your needs and help you find the most suitable support.
-          </p>
-          <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-            <Link href="/booking" className="btn-primary" style={{ background: "white", color: "var(--sage-dark)" }}>Request an Appointment</Link>
-            <Link href="/contact" style={{ border: "2px solid white", color: "white", padding: "0.75rem 2rem", borderRadius: "50px", fontWeight: 500 }}>
-              Contact Us
-            </Link>
+            <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {g.items.map((s, i) => (
+                <Reveal as="li" key={s.slug} delay={(i % 4) * 60}>
+                  <Link
+                    href={`${g.href}#${s.slug}`}
+                    id={s.slug}
+                    className={`${card} ${cardHover} ${g.cardBg} group flex h-full flex-col p-6`}
+                  >
+                    <IconBadge>
+                      <ServiceIcon slug={s.slug} size={22} />
+                    </IconBadge>
+                    <h3 className="mt-5 text-[1.15rem] font-medium leading-snug text-charcoal">{s.title}</h3>
+                    <p className="mt-2 flex-1 text-[0.9rem] leading-relaxed text-text-muted">{s.summary}</p>
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-[0.85rem] font-medium text-brand">
+                      Learn more
+                      <ArrowRightIcon size={14} className="transition-transform group-hover:translate-x-0.5" aria-hidden />
+                    </span>
+                  </Link>
+                </Reveal>
+              ))}
+            </ul>
           </div>
-        </div>
-      </section>
+        </section>
+      ))}
+
+      <CtaBand
+        title="Not sure which service is right for you?"
+        text="Get in touch — we are happy to discuss your needs and help you find the most suitable support."
+        secondary={{ label: "Contact Us", href: "/contact" }}
+      />
     </>
   );
 }

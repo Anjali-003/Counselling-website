@@ -22,30 +22,77 @@ export const yogaServices = [
   { slug: "older-adults", title: "Yoga for Older Adults", icon: "🌺", summary: "Gentle, adapted yoga practices designed to support mobility, strength and wellbeing in later years." },
 ];
 
-export const professionals = [
+// Professional details mirror the approved facts in app/lib/chatbot/knowledge.ts.
+// Keep both in sync when anything changes.
+export type ProfessionalProfile = {
+  slug: string;
+  name: string;
+  role: string;
+  image: string | null;
+  bio: string;
+  specialisms: string[];
+  qualifications: string[];
+  experience: string[];
+  focus: "counselling" | "yoga" | "both";
+};
+
+export const professionals: ProfessionalProfile[] = [
   {
     slug: "aravind",
     name: "Aravind",
-    role: "[CONTENT NEEDED: professional title]",
-    image: null,
-    bio: "[CONTENT NEEDED: Aravind's professional biography, qualifications and experience]",
-    specialisms: ["[CONTENT NEEDED: specialisms]"],
+    role: "Counselling | Medical & Psychiatric Social Work",
+    image: null, // [CONTENT NEEDED: photo]
+    bio: "Child and family support, trauma-informed care and rehabilitation counselling.",
+    specialisms: ["Family", "Parenting", "Children", "Trauma-informed support", "Rehabilitation support", "Relationships"],
+    qualifications: [
+      "Master of Social Work (MSW) and Bachelor of Social Work (BSW), School of Social Work, Roshni Nilaya, Mangalore",
+      "Postgraduate Diploma in Health Science (Violence and Trauma), Auckland University of Technology, New Zealand (Pass with Merit)",
+    ],
+    experience: [
+      "Rehabilitation counselling and therapeutic care",
+      "Child and family support",
+      "Trauma-informed support",
+      "Psychoeducation and mental-health rehabilitation",
+    ],
+    focus: "counselling",
   },
   {
     slug: "jyoti-varma",
     name: "Jyoti Varma",
-    role: "[CONTENT NEEDED: professional title]",
-    image: null,
-    bio: "[CONTENT NEEDED: Jyoti Varma's professional biography, qualifications and experience]",
-    specialisms: ["[CONTENT NEEDED: specialisms]"],
+    role: "Counselling | M.A. Psychology | Yoga",
+    image: null, // [CONTENT NEEDED: photo]
+    bio: "Counselling and emotional wellbeing, with experience in online psychological support and rehabilitation.",
+    specialisms: ["Stress", "Emotional wellbeing", "Personal growth", "Life changes", "Individual & relationship counselling", "Rehabilitation & psychosocial support"],
+    qualifications: [
+      "M.A. and B.A. in Psychology",
+      "Diploma in Psychology and Counselling",
+      "Diploma in Special Education",
+      "500-Hour International Yoga Teacher Training",
+    ],
+    experience: [
+      "Online consultant psychologist (Manochikitsa online platform)",
+      "Several years as Senior Rehabilitation Counsellor — individual and group counselling, psychosocial rehabilitation, psychoeducation and independent-living support",
+    ],
+    focus: "both",
   },
   {
     slug: "lekha-sarojini-amma",
     name: "Lekha Sarojini Amma",
-    role: "[CONTENT NEEDED: professional title]",
-    image: null,
-    bio: "[CONTENT NEEDED: Lekha Sarojini Amma's professional biography, qualifications and experience]",
-    specialisms: ["[CONTENT NEEDED: specialisms]"],
+    role: "Yoga & Naturopathy",
+    image: null, // [CONTENT NEEDED: photo]
+    bio: "Over 20 years teaching yoga, breathing, meditation and relaxation to beginners and older adults.",
+    specialisms: ["Yoga", "Breathing", "Meditation", "Relaxation", "Beginners", "Older adults"],
+    qualifications: [
+      "500-Hour International Yoga Teacher Training",
+      "Gold Medalist, Diploma in Naturopathy",
+      "Yoga therapy and meditation qualifications",
+    ],
+    experience: [
+      "More than 20 years of yoga teaching experience",
+      "Has taught more than 500 students, younger and older adults",
+      "Styles: Hatha, Ashtanga, Kundalini, Kriya — plus breathing practices, meditation and relaxation",
+    ],
+    focus: "yoga",
   },
 ];
 
@@ -71,7 +118,20 @@ export const faqs = [
     a: "[CONTENT NEEDED: explanation of how the practice differentiates these terms]",
   },
   {
+    q: "Are sessions online or in person?",
+    a: "Sessions can be online or in person, with in-person sessions offered when available. Let us know your preference when you request an appointment.",
+  },
+  {
     q: "How do I book an appointment?",
     a: "You can submit an appointment request using our online form. Once received, a member of our team will be in touch to confirm availability and arrange your session.",
   },
 ];
+
+// Booking form option labels (app/booking/page.tsx) differ from a few card titles.
+const bookingNames: Record<string, string> = {
+  relationship: "Relationship & Marriage Counselling",
+  "stress-management": "Stress Management (Yoga)",
+};
+export const bookingNameFor = (s: { slug: string; title: string }) => bookingNames[s.slug] ?? s.title;
+export const bookingHrefFor = (s: { slug: string; title: string }) =>
+  `/booking?service=${encodeURIComponent(bookingNameFor(s))}`;

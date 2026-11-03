@@ -1,5 +1,11 @@
 import Link from "next/link";
+import { ArrowRightIcon, CertificateIcon } from "@phosphor-icons/react/dist/ssr";
 import { professionals } from "../lib/data";
+import CtaBand from "../components/ui/CtaBand";
+import Monogram from "../components/ui/Monogram";
+import PageHero from "../components/ui/PageHero";
+import Reveal from "../components/ui/Reveal";
+import { btn, btnArrow, card, linkArrow, section, wrap } from "../components/ui/styles";
 
 export const metadata = {
   title: "Our Team – HRLLEKHA CREATIONS",
@@ -8,88 +14,74 @@ export const metadata = {
 export default function ProfessionalsPage() {
   return (
     <>
-      <section className="hero-gradient" style={{ padding: "5rem 1.5rem 4rem" }}>
-        <div className="container-sm" style={{ textAlign: "center" }}>
-          <div className="tag">Our Team</div>
-          <h1 className="serif" style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)", marginTop: "0.75rem", marginBottom: "1rem" }}>
-            Meet the Professionals
-          </h1>
-          <div className="divider" style={{ margin: "0 auto 1.5rem" }} />
-          <p style={{ color: "var(--text-muted)", fontSize: "1.05rem", lineHeight: 1.8 }}>
-            Our team brings experience, warmth and dedication to every session. We are committed to providing the highest standard of care.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[{ label: "Our Team" }]}
+        eyebrow="Our team"
+        title="Meet the Professionals"
+        intro="Our team brings experience, warmth and dedication to every session. We are committed to providing the highest standard of care."
+      />
 
-      <section className="section" style={{ background: "white" }}>
-        <div className="container">
-          <div style={{ display: "flex", flexDirection: "column", gap: "3rem" }}>
-            {professionals.map((p, i) => (
-              <div
-                key={p.slug}
-                id={p.slug}
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: i % 2 === 0 ? "280px 1fr" : "1fr 280px",
-                  gap: "3rem",
-                  alignItems: "center",
-                  background: i % 2 === 0 ? "var(--cream)" : "white",
-                  border: "1px solid var(--border)",
-                  borderRadius: "20px",
-                  overflow: "hidden",
-                }}
-              >
-                <div
-                  className="img-placeholder"
-                  style={{
-                    height: 320,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexDirection: "column",
-                    gap: "0.75rem",
-                    order: i % 2 === 0 ? 0 : 1,
-                  }}
-                >
-                  <div style={{ fontSize: "5rem" }}>🧑‍⚕️</div>
-                  <div style={{ color: "var(--text-muted)", fontSize: "0.8rem" }}>[CONTENT NEEDED: photo of {p.name}]</div>
-                </div>
-                <div style={{ padding: "2rem", order: i % 2 === 0 ? 1 : 0 }}>
-                  <h2 className="serif" style={{ fontSize: "1.8rem", fontWeight: 700, marginBottom: "0.25rem" }}>{p.name}</h2>
-                  <p style={{ color: "var(--sage-dark)", fontWeight: 500, marginBottom: "1rem" }}>{p.role}</p>
-                  <div className="divider" style={{ marginBottom: "1.25rem" }} />
-                  <p style={{ color: "var(--text-muted)", lineHeight: 1.8, marginBottom: "1.25rem" }}>{p.bio}</p>
-                  <div>
-                    <strong style={{ fontSize: "0.9rem", color: "var(--charcoal)" }}>Specialisms:</strong>
-                    <div style={{ marginTop: "0.5rem", display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                      {p.specialisms.map((sp) => (
-                        <span
-                          key={sp}
-                          style={{
-                            background: "var(--sage-light)",
-                            color: "var(--sage-dark)",
-                            padding: "0.2rem 0.8rem",
-                            borderRadius: "50px",
-                            fontSize: "0.8rem",
-                            fontWeight: 500,
-                          }}
-                        >
-                          {sp}
-                        </span>
-                      ))}
+      <section className={section}>
+        <div className={`${wrap} space-y-8`}>
+          {professionals.map((p, i) => (
+            <Reveal key={p.slug}>
+              <article id={p.slug} className={`${card} grid overflow-hidden md:grid-cols-[minmax(260px,340px)_1fr]`}>
+                <Monogram
+                  name={p.name}
+                  image={p.image}
+                  className={`aspect-[4/3] md:aspect-auto md:min-h-full ${i % 2 === 1 ? "md:order-last" : ""}`}
+                  textClass="text-6xl"
+                  sizes="(min-width: 768px) 340px, 100vw"
+                />
+                <div className="p-7 sm:p-10">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">{p.role}</p>
+                  <h2 className="mt-3 text-[2rem] font-medium leading-tight text-charcoal">{p.name}</h2>
+                  <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-text-muted">{p.bio}</p>
+
+                  <div className="mt-7 grid gap-6 lg:grid-cols-2">
+                    <div>
+                      <h3 className="font-sans text-sm font-semibold text-charcoal">Qualifications</h3>
+                      <ul className="mt-3 space-y-2.5">
+                        {p.qualifications.slice(0, 3).map((q) => (
+                          <li key={q} className="flex gap-2.5 text-[0.9rem] leading-snug text-text-muted">
+                            <CertificateIcon size={18} weight="light" className="mt-px shrink-0 text-brand" aria-hidden />
+                            {q}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <h3 className="font-sans text-sm font-semibold text-charcoal">Areas of focus</h3>
+                      <ul className="mt-3 flex flex-wrap gap-2">
+                        {p.specialisms.map((sp) => (
+                          <li key={sp} className="rounded-full bg-brand-mist px-3 py-1 text-[0.8rem] font-medium text-brand-deep">
+                            {sp}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
-                  <div style={{ marginTop: "1.5rem" }}>
-                    <Link href="/booking" className="btn-primary" style={{ fontSize: "0.9rem", padding: "0.6rem 1.5rem" }}>
+
+                  <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+                    <Link href={`/booking?professional=${encodeURIComponent(p.name)}`} className={btn.primary}>
                       Book with {p.name.split(" ")[0]}
+                      <ArrowRightIcon size={16} className={btnArrow} aria-hidden />
+                    </Link>
+                    <Link href={`/professionals/${p.slug}`} className={linkArrow}>
+                      Full profile <ArrowRightIcon size={16} aria-hidden />
                     </Link>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </section>
+
+      <CtaBand
+        title="Not sure who to choose?"
+        text="Tell us a little about what you are looking for and we will help match you with the right practitioner."
+      />
     </>
   );
 }

@@ -1,60 +1,87 @@
-import Link from "next/link";
+import { CertificateIcon, GlobeHemisphereEastIcon, HeartIcon, LockKeyIcon, PlantIcon, TargetIcon } from "@phosphor-icons/react/dist/ssr";
+import CtaBand from "../components/ui/CtaBand";
+import PageHero from "../components/ui/PageHero";
+import Pending from "../components/ui/Pending";
+import Reveal from "../components/ui/Reveal";
+import { IconBadge } from "../components/ui/icons";
+import { card, section, wrap } from "../components/ui/styles";
 
 export const metadata = { title: "Why Choose Us – HRLLEKHA CREATIONS" };
+
+// Descriptions for "Professional Excellence" and "Holistic Care" are drawn from
+// the approved facts in app/lib/chatbot/knowledge.ts.
+const reasons = [
+  { icon: TargetIcon, title: "Tailored to You", desc: "[CONTENT NEEDED: description of personalised approach]" },
+  {
+    icon: CertificateIcon,
+    title: "Professional Excellence",
+    desc: "Our team's qualifications include a Master of Social Work, an M.A. in Psychology, a Postgraduate Diploma in Health Science (Violence and Trauma) and 500-Hour International Yoga Teacher Training.",
+  },
+  {
+    icon: PlantIcon,
+    title: "Holistic Care",
+    desc: "Counselling alongside yoga, breathing, meditation and relaxation — so your support can reflect both mind and body.",
+  },
+  { icon: LockKeyIcon, title: "Strict Confidentiality", desc: "Your privacy is protected at all times, in accordance with professional ethical standards." },
+  { icon: HeartIcon, title: "Compassionate Practice", desc: "We bring genuine empathy, respect and non-judgement to every session." },
+  { icon: GlobeHemisphereEastIcon, title: "Inclusive & Accessible", desc: "[CONTENT NEEDED: information on accessibility, language support, fees etc.]" },
+];
+
+const facts = [
+  { num: "20+", label: "Years of yoga teaching experience" },
+  { num: "500+", label: "Yoga students taught" },
+  { num: "16", label: "Counselling & wellbeing services" },
+];
 
 export default function WhyUsPage() {
   return (
     <>
-      <section className="hero-gradient" style={{ padding: "5rem 1.5rem 4rem" }}>
-        <div className="container-sm" style={{ textAlign: "center" }}>
-          <div className="tag">Why Choose Us</div>
-          <h1 className="serif" style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)", marginTop: "0.75rem", marginBottom: "1rem" }}>
-            Why HRLLEKHA CREATIONS?
-          </h1>
-          <div className="divider" style={{ margin: "0 auto 1.5rem" }} />
-          <p style={{ color: "var(--text-muted)", fontSize: "1.05rem", lineHeight: 1.8 }}>
-            [CONTENT NEEDED: concise value proposition summarising why clients choose this practice]
+      <PageHero
+        crumbs={[{ label: "About", href: "/about" }, { label: "Why Choose Us" }]}
+        eyebrow="Why choose us"
+        title={
+          <>
+            Why <span className="whitespace-nowrap">HRLLEKHA CREATIONS</span>?
+          </>
+        }
+        intro={
+          <p>
+            <Pending
+              value="[CONTENT NEEDED: concise value proposition summarising why clients choose this practice]"
+              fallback="Professional counselling and therapeutic yoga, offered with warmth, confidentiality and care for the whole person."
+            />
           </p>
-        </div>
+        }
+      />
+
+      <section className="bg-brand-deep">
+        <dl className={`${wrap} grid divide-y divide-white/15 py-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:py-10`}>
+          {facts.map((f) => (
+            <div key={f.label} className="flex flex-col items-center px-6 py-6 text-center sm:py-2">
+              <dt className="order-last mt-1 text-sm text-white/75">{f.label}</dt>
+              <dd className="font-serif text-4xl text-butter sm:text-5xl">{f.num}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      <section className="section" style={{ background: "white" }}>
-        <div className="container">
-          <div className="grid-3">
-            {[
-              { icon: "🎯", title: "Tailored to You", desc: "[CONTENT NEEDED: description of personalised approach]" },
-              { icon: "🏅", title: "Professional Excellence", desc: "[CONTENT NEEDED: professional qualifications and memberships]" },
-              { icon: "🌿", title: "Holistic Care", desc: "[CONTENT NEEDED: description of integrated counselling and yoga approach]" },
-              { icon: "🔒", title: "Strict Confidentiality", desc: "Your privacy is protected at all times, in accordance with professional ethical standards." },
-              { icon: "❤️", title: "Compassionate Practice", desc: "We bring genuine empathy, respect and non-judgement to every session." },
-              { icon: "🌍", title: "Inclusive & Accessible", desc: "[CONTENT NEEDED: information on accessibility, language support, fees etc.]" },
-            ].map((item) => (
-              <div
-                key={item.title}
-                style={{
-                  background: "var(--cream)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "16px",
-                  padding: "2rem",
-                }}
-              >
-                <div style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>{item.icon}</div>
-                <h3 className="serif" style={{ fontSize: "1.2rem", fontWeight: 600, marginBottom: "0.5rem" }}>{item.title}</h3>
-                <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: 1.7 }}>{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+      <section className={section}>
+        <ul className={`${wrap} grid gap-5 sm:grid-cols-2 lg:grid-cols-3`}>
+          {reasons.map((r, i) => (
+            <Reveal as="li" key={r.title} delay={(i % 3) * 80} className={`${card} p-7 sm:p-8`}>
+              <IconBadge size="lg">
+                <r.icon size={26} weight="light" aria-hidden />
+              </IconBadge>
+              <h2 className="mt-6 text-xl font-medium text-charcoal">{r.title}</h2>
+              <p className="mt-2 leading-relaxed text-text-muted">
+                <Pending value={r.desc} />
+              </p>
+            </Reveal>
+          ))}
+        </ul>
       </section>
 
-      <section style={{ background: "var(--sage)", padding: "4rem 1.5rem", textAlign: "center" }}>
-        <div className="container-sm">
-          <h2 className="serif" style={{ fontSize: "2rem", color: "white", marginBottom: "1rem" }}>Take the first step with confidence</h2>
-          <Link href="/booking" className="btn-primary" style={{ background: "white", color: "var(--sage-dark)" }}>
-            Request an Appointment
-          </Link>
-        </div>
-      </section>
+      <CtaBand title="Take the first step with confidence" />
     </>
   );
 }

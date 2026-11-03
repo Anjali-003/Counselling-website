@@ -1,8 +1,27 @@
-import { Suspense, useState } from "react";
+"use client";
+import { Suspense, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { ArrowRightIcon, CaretDownIcon, CheckCircleIcon, LockKeyIcon, PhoneIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { site } from "../lib/site";
+import PageHero from "../components/ui/PageHero";
+import Pending from "../components/ui/Pending";
+import {
+  btn,
+  btnArrow,
+  card,
+  formError,
+  formHint,
+  formInput,
+  formLabel,
+  formSelect,
+  formTextarea,
+  section,
+  wrap,
+  wrapNarrow,
+} from "../components/ui/styles";
 
-
+// Option values MUST stay in sync with app/lib/chatbot/recommendations.ts.
 const counsellingServices = [
   "Individual Counselling",
   "Relationship & Marriage Counselling",
@@ -26,18 +45,41 @@ const yogaServices = [
 ];
 
 const allServices = [...counsellingServices, ...yogaServices];
+const professionalOptions = ["Aravind", "Jyoti Varma", "Lekha Sarojini Amma"];
+const availabilityChips = ["Weekday mornings", "Weekday afternoons", "Weekday evenings", "Weekends", "Online", "In person"];
 
-// export default function BookingPage() {
+function Fieldset({ step, legend, hint, children }: { step: number; legend: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <div className="border-t border-border pt-8 first:border-t-0 first:pt-0">
+      <fieldset className="m-0 min-w-0 border-0 p-0">
+        <legend className="flex items-center gap-3 p-0">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-mist font-serif text-sm text-brand-deep">{step}</span>
+          <span className="font-serif text-xl text-charcoal">{legend}</span>
+        </legend>
+        {hint && <p className="mt-2 text-[0.9rem] text-text-muted sm:pl-11">{hint}</p>}
+        <div className="mt-6 space-y-5">{children}</div>
+      </fieldset>
+    </div>
+  );
+}
+
+function SelectWrap({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative">
+      {children}
+      <CaretDownIcon size={16} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden />
+    </div>
+  );
+}
+
 function BookingForm() {
-
-   const params = useSearchParams();
-    const professionalOptions = ["Aravind", "Jyoti Varma", "Lekha Sarojini Amma"];
-    const presetService = allServices.includes(params.get("service") ?? "") ? params.get("service")! : "";
-    const presetProfessional = professionalOptions.includes(params.get("professional") ?? "") ? params.get("professional")! : "";
-
+  const params = useSearchParams();
+  const presetService = allServices.includes(params.get("service") ?? "") ? params.get("service")! : "";
+  const presetProfessional = professionalOptions.includes(params.get("professional") ?? "") ? params.get("professional")! : "";
 
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const availabilityRef = useRef<HTMLInputElement>(null);
 
   function validate(form: HTMLFormElement) {
     const errs: Record<string, string> = {};
@@ -59,6 +101,9 @@ function BookingForm() {
     const errs = validate(form);
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
+      // Move focus to the first invalid field
+      const first = ["name", "email", "service"].find((k) => errs[k]);
+      if (first) (form.elements.namedItem(first) as HTMLElement | null)?.focus();
       return;
     }
     setErrors({});
@@ -76,6 +121,7 @@ function BookingForm() {
         setServerError(j.error || "Something went wrong. Please try again.");
       } else {
         setSubmitted(true);
+        window.scrollTo({ top: 0 });
       }
     } catch {
       setServerError("Network error. Please try again.");
@@ -84,136 +130,271 @@ function BookingForm() {
     }
   }
 
+  function addAvailability(chip: string) {
+    const el = availabilityRef.current;
+    if (!el) return;
+    const parts = el.value.split(",").map((p) => p.trim()).filter(Boolean);
+    if (!parts.includes(chip)) parts.push(chip);
+    el.value = parts.join(", ");
+    el.focus();
+  }
+
+  const fieldError = (key: string) =>
+    errors[key] ? (
+      <p id={`book-${key}-error`} className={formError}>
+        {errors[key]}
+      </p>
+    ) : null;
+  const invalidProps = (key: string) =>
+    errors[key] ? { "aria-invalid": true as const, "aria-describedby": `book-${key}-error` } : {};
+
   if (submitted) {
     return (
-      <section className="section" style={{ textAlign: "center" }}>
-        <div className="container-sm">
-          <div style={{ fontSize: "4rem", marginBottom: "1.5rem" }}>✅</div>
-          <h1 className="serif" style={{ fontSize: "2rem", marginBottom: "0.75rem" }}>Request Received</h1>
-          <p style={{ color: "var(--text-muted)", lineHeight: 1.8, marginBottom: "0.5rem" }}>
-            Thank you for submitting your appointment request. A member of our team will be in touch to confirm availability and arrange your session.
-          </p>
-          <Link href="/" className="btn-primary">Return to Home</Link>
+      <section className={`${section} bg-cream`}>
+        <div className={wrapNarrow}>
+          <div className={`${card} px-6 py-14 text-center sm:px-14`} role="status">
+            <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-brand-mist text-brand-deep">
+              <CheckCircleIcon size={44} weight="light" aria-hidden />
+            </span>
+            <h1 className="mt-8 text-[2.25rem] font-medium text-charcoal">Request received</h1>
+            <p className="mx-auto mt-4 max-w-lg text-lg leading-relaxed text-text-muted">
+              Thank you for submitting your appointment request. A member of our team will be in touch to confirm availability and arrange
+              your session.
+            </p>
+            <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+              <Link href="/" className={btn.primary}>
+                Return to Home
+              </Link>
+              <Link href="/how-it-works" className={btn.outline}>
+                What happens next
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     );
   }
 
+  const nextSteps: React.ReactNode[] = [
+    "We review your request",
+    site.contact.responseTime ? (
+      `We contact you ${site.contact.responseTime}`
+    ) : (
+      <>
+        We contact you to confirm <Pending note="response timeframe" />
+      </>
+    ),
+    "Confirm your appointment time",
+    "Your first session",
+  ];
+
   return (
     <>
-      <section className="hero-gradient" style={{ padding: "5rem 1.5rem 4rem" }}>
-        <div className="container-sm" style={{ textAlign: "center" }}>
-          <div className="tag">Appointments</div>
-          <h1 className="serif" style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)", marginTop: "0.75rem", marginBottom: "1rem" }}>
-            Request an Appointment
-          </h1>
-          <div className="divider" style={{ margin: "0 auto 1.5rem" }} />
-          <p style={{ color: "var(--text-muted)", fontSize: "1.05rem", lineHeight: 1.8 }}>
-            Fill in the form below and we will get back to you to confirm availability. This is a <strong>request</strong>, not a confirmed booking.
+      <PageHero
+        crumbs={[{ label: "Book an Appointment" }]}
+        eyebrow="Appointments"
+        title="Request an Appointment"
+        intro={
+          <p>
+            Fill in the form below and we will get back to you to confirm availability. This is a{" "}
+            <strong className="font-semibold text-charcoal">request</strong>, not a confirmed booking.
           </p>
-        </div>
-      </section>
+        }
+      />
 
-      <section className="section" style={{ background: "white" }}>
-        <div className="container" style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "4rem", alignItems: "start" }}>
+      <section className={section}>
+        <div className={`${wrap} grid items-start gap-10 lg:grid-cols-[1.75fr_1fr] lg:gap-12`}>
           {/* Form */}
-          <div style={{ background: "var(--cream)", borderRadius: "20px", padding: "2.5rem", border: "1px solid var(--border)" }}>
-            <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }} noValidate>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
-                <div>
-                  <label className="form-label" htmlFor="book-name">Full Name *</label>
-                  <input id="book-name" name="name" type="text" className="form-input" placeholder="Your name" />
-                  {errors.name && <div style={{ color: "red", fontSize: "0.8rem", marginTop: "0.25rem" }}>{errors.name}</div>}
+          <div className={`${card} p-6 sm:p-10`}>
+            <form onSubmit={handleSubmit} className="space-y-8" noValidate>
+              <Fieldset step={1} legend="About you">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label className={formLabel} htmlFor="book-name">
+                      Full name <span className="text-brand">*</span>
+                    </label>
+                    <input id="book-name" name="name" type="text" autoComplete="name" className={formInput} placeholder="Your name" {...invalidProps("name")} />
+                    {fieldError("name")}
+                  </div>
+                  <div>
+                    <label className={formLabel} htmlFor="book-phone">
+                      Phone number <span className="font-normal text-text-muted">(optional)</span>
+                    </label>
+                    <input id="book-phone" name="phone" type="tel" autoComplete="tel" className={formInput} placeholder="Optional" />
+                  </div>
                 </div>
                 <div>
-                  <label className="form-label" htmlFor="book-phone">Phone Number</label>
-                  <input id="book-phone" name="phone" type="tel" className="form-input" placeholder="Optional" />
+                  <label className={formLabel} htmlFor="book-email">
+                    Email address <span className="text-brand">*</span>
+                  </label>
+                  <input id="book-email" name="email" type="email" autoComplete="email" className={formInput} placeholder="you@example.com" {...invalidProps("email")} />
+                  {fieldError("email")}
                 </div>
-              </div>
+              </Fieldset>
 
-              <div>
-                <label className="form-label" htmlFor="book-email">Email Address *</label>
-                <input id="book-email" name="email" type="email" className="form-input" placeholder="Enter Your Email Here" />
-                {errors.email && <div style={{ color: "red", fontSize: "0.8rem", marginTop: "0.25rem" }}>{errors.email}</div>}
-              </div>
+              <Fieldset step={2} legend="Your session" hint="Choose what you are interested in — you can change this later.">
+                <div>
+                  <label className={formLabel} htmlFor="book-service">
+                    Service of interest <span className="text-brand">*</span>
+                  </label>
+                  <SelectWrap>
+                    <select id="book-service" name="service" className={formSelect} defaultValue={presetService} {...invalidProps("service")}>
+                      <option value="" disabled>
+                        Select a service…
+                      </option>
+                      <optgroup label="Counselling">
+                        {counsellingServices.map((s) => (
+                          <option key={s} value={s}>
+                            {s}
+                          </option>
+                        ))}
+                      </optgroup>
+                      <optgroup label="Yoga & Wellbeing">
+                        {yogaServices.map((s) => (
+                          <option key={s} value={s}>
+                            {s}
+                          </option>
+                        ))}
+                      </optgroup>
+                    </select>
+                  </SelectWrap>
+                  {fieldError("service")}
+                </div>
 
-              <div>
-                <label className="form-label" htmlFor="book-service">Service of Interest *</label>
-                <select id="book-service" name="service" className="form-input" defaultValue={presetService}>
-                  <option value="" disabled>Select a service…</option>
-                  <optgroup label="Counselling">
-                    {counsellingServices.map((s) => <option key={s} value={s}>{s}</option>)}
-                  </optgroup>
-                  <optgroup label="Yoga & Wellbeing">
-                    {yogaServices.map((s) => <option key={s} value={s}>{s}</option>)}
-                  </optgroup>
-                </select>
-                {errors.service && <div style={{ color: "red", fontSize: "0.8rem", marginTop: "0.25rem" }}>{errors.service}</div>}
-              </div>
+                <div>
+                  <label className={formLabel} htmlFor="book-professional">
+                    Preferred professional
+                  </label>
+                  <SelectWrap>
+                    <select id="book-professional" name="professional" className={formSelect} defaultValue={presetProfessional}>
+                      <option value="">No preference</option>
+                      {professionalOptions.map((name) => (
+                        <option key={name}>{name}</option>
+                      ))}
+                    </select>
+                  </SelectWrap>
+                  <p className={formHint}>
+                    Not sure?{" "}
+                    <Link href="/professionals" className="text-brand underline underline-offset-2 hover:text-brand-deep">
+                      Meet our team
+                    </Link>{" "}
+                    — or leave it to us.
+                  </p>
+                </div>
 
-              <div>
-                <label className="form-label" htmlFor="book-professional">Preferred Professional</label>
-                <select id="book-professional" name="professional" className="form-input" defaultValue={presetProfessional}>
-                  <option value="">No preference</option>
-                  <option>Aravind</option>
-                  <option>Jyoti Varma</option>
-                  <option>Lekha Sarojini Amma</option>
-                </select>
-              </div>
+                <div>
+                  <label className={formLabel} htmlFor="book-availability">
+                    Preferred availability
+                  </label>
+                  <input
+                    ref={availabilityRef}
+                    id="book-availability"
+                    name="availability"
+                    type="text"
+                    className={formInput}
+                    placeholder="e.g. Weekday mornings, Saturday afternoons…"
+                  />
+                  <div className="mt-3 flex flex-wrap gap-2" aria-label="Quick add availability">
+                    {availabilityChips.map((c) => (
+                      <button
+                        key={c}
+                        type="button"
+                        onClick={() => addAvailability(c)}
+                        className="cursor-pointer rounded-full border border-border bg-ivory px-3 py-1.5 text-[0.8rem] text-text-muted transition-colors hover:border-brand-soft hover:bg-brand-mist hover:text-brand-deep"
+                      >
+                        + {c}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </Fieldset>
 
-              <div>
-                <label className="form-label" htmlFor="book-availability">Preferred Availability</label>
-                <input id="book-availability" name="availability" type="text" className="form-input" placeholder="e.g. Weekday mornings, Saturday afternoons…" />
-              </div>
+              <Fieldset step={3} legend="Anything else">
+                <div>
+                  <label className={formLabel} htmlFor="book-message">
+                    Additional notes
+                  </label>
+                  <textarea
+                    id="book-message"
+                    name="message"
+                    className={formTextarea}
+                    rows={4}
+                    placeholder="Anything you would like us to know before we get in touch…"
+                  />
+                  <p className={formHint}>Only share what you feel comfortable with at this stage.</p>
+                </div>
+              </Fieldset>
 
-              <div>
-                <label className="form-label" htmlFor="book-message">Additional Notes</label>
-                <textarea id="book-message" name="message" className="form-input" rows={4} placeholder="Anything you would like us to know before we get in touch…" style={{ resize: "vertical" }} />
-              </div>
-              {serverError && <div style={{ color: "red", fontSize: "0.85rem" }}>{serverError}</div>}
+              {serverError && (
+                <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-danger/25 bg-danger/5 px-4 py-3 text-sm text-danger">
+                  <WarningCircleIcon size={18} className="mt-px shrink-0" aria-hidden />
+                  {serverError}
+                </div>
+              )}
 
-              <button type="submit" disabled={submitting} className="btn-primary" style={{ justifyContent: "center", padding: "0.9rem" }}>
-                {submitting ? "Sending…" : "Submit Appointment Request"}
-              </button>
+              <div className="border-t border-border pt-8">
+                <button type="submit" disabled={submitting} className={`${btn.primary} w-full sm:w-auto sm:px-10`}>
+                  {submitting ? "Sending…" : "Submit Appointment Request"}
+                  {!submitting && <ArrowRightIcon size={16} className={btnArrow} aria-hidden />}
+                </button>
+                <p className="mt-4 flex items-center gap-2 text-[0.85rem] text-text-muted">
+                  <LockKeyIcon size={16} aria-hidden className="shrink-0 text-brand" /> Your details are kept confidential.
+                </p>
+              </div>
             </form>
           </div>
 
           {/* Sidebar */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-            <div style={{ background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "16px", padding: "1.75rem" }}>
-              <h3 className="serif" style={{ fontSize: "1.1rem", marginBottom: "1rem" }}>What happens next?</h3>
-              {["We review your request", "Contact you within [CONTENT NEEDED: timeframe]", "Confirm your appointment time", "Your first session"].map((step, i) => (
-                <div key={i} style={{ display: "flex", gap: "0.75rem", marginBottom: "0.75rem", alignItems: "flex-start" }}>
-                  <div style={{ width: 24, height: 24, background: "var(--sage)", borderRadius: "50%", color: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.75rem", fontWeight: 700, flexShrink: 0 }}>{i + 1}</div>
-                  <div style={{ fontSize: "0.9rem", color: "var(--text-muted)", paddingTop: "0.1rem" }}>{step}</div>
-                </div>
-              ))}
+          <aside className="space-y-5 lg:sticky lg:top-28">
+            <div className={`${card} bg-cream p-7`}>
+              <h2 className="text-xl font-medium text-charcoal">What happens next?</h2>
+              <ol className="mt-6 space-y-4">
+                {nextSteps.map((step, i) => (
+                  <li key={i} className="flex items-start gap-3.5">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white">
+                      {i + 1}
+                    </span>
+                    <span className="pt-0.5 text-[0.92rem] text-text-muted">{step}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
 
-            <div style={{ background: "var(--sage)", borderRadius: "16px", padding: "1.75rem" }}>
-              <h3 className="serif" style={{ fontSize: "1.1rem", marginBottom: "0.75rem", color: "white" }}>Prefer to call?</h3>
-              <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "0.9rem", lineHeight: 1.7, marginBottom: "1rem" }}>
-                [CONTENT NEEDED: phone number and best times to call]
+            {(site.contact.phone || process.env.NODE_ENV !== "production") && (
+              <div className="rounded-[1.25rem] bg-brand-deep p-7 text-white">
+                <PhoneIcon size={26} weight="light" className="text-butter" aria-hidden />
+                <h2 className="mt-4 text-xl font-medium">Prefer to call?</h2>
+                <p className="mt-2 text-[0.92rem] leading-relaxed text-white/75">
+                  {site.contact.phone ? (
+                    <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className="font-medium text-white underline underline-offset-4">
+                      {site.contact.phone}
+                    </a>
+                  ) : (
+                    <Pending note="phone number and best times to call" />
+                  )}
+                  {site.contact.callTimes && <span className="mt-1 block">{site.contact.callTimes}</span>}
+                </p>
+              </div>
+            )}
+
+            <div className={`${card} p-7`}>
+              <LockKeyIcon size={26} weight="light" className="text-brand" aria-hidden />
+              <h2 className="mt-4 font-sans text-base font-semibold text-charcoal">Confidential</h2>
+              <p className="mt-1.5 text-[0.9rem] leading-relaxed text-text-muted">
+                All enquiries and sessions are completely confidential, in accordance with professional ethical guidelines.
               </p>
             </div>
-
-            <div style={{ background: "var(--cream)", border: "1px solid var(--border)", borderRadius: "16px", padding: "1.75rem" }}>
-              <div style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>🔒</div>
-              <h3 style={{ fontSize: "1rem", fontWeight: 600, marginBottom: "0.4rem" }}>Confidential</h3>
-              <p style={{ fontSize: "0.85rem", color: "var(--text-muted)", lineHeight: 1.7 }}>All enquiries and sessions are completely confidential, in accordance with professional ethical guidelines.</p>
-            </div>
-          </div>
+          </aside>
         </div>
       </section>
     </>
   );
 }
 
-
- export default function BookingPage() {
-      return (
-        <Suspense fallback={null}>
-          <BookingForm />
-        </Suspense>
-      );
-    }
+export default function BookingPage() {
+  return (
+    <Suspense fallback={null}>
+      <BookingForm />
+    </Suspense>
+  );
+}
