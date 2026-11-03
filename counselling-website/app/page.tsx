@@ -6,14 +6,12 @@ import {
   LockKeyIcon,
   PlantIcon,
   QuotesIcon,
-  ShieldCheckIcon,
   PersonSimpleTaiChiIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { counsellingServices, yogaServices, professionals, faqs } from "./lib/data";
-import { images } from "./lib/site";
+import HomeChat from "./components/chat/HomeChat";
 import Accordion from "./components/ui/Accordion";
 import CtaBand from "./components/ui/CtaBand";
-import ImageFrame from "./components/ui/ImageFrame";
 import Monogram from "./components/ui/Monogram";
 import Reveal from "./components/ui/Reveal";
 import SectionHeading from "./components/ui/SectionHeading";
@@ -38,19 +36,25 @@ export default function Home() {
 
   return (
     <>
-      {/* ─── HERO ─── */}
+      {/* ─── HERO + INLINE CHAT ─── */}
       <section className={`${grain} relative overflow-hidden`}>
-        <div className={`${wrap} grid items-center gap-14 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1.08fr_1fr] lg:gap-20 lg:pb-28 lg:pt-20`}>
-          <Reveal>
-            <p className={eyebrow}>Counselling &amp; Wellbeing</p>
-            <h1 className="mt-6 text-[2.75rem] font-medium leading-[1.05] text-charcoal sm:text-6xl lg:text-[4.25rem]">
+        <div className={`${wrap} pb-16 pt-12 sm:pt-16 lg:pb-24 lg:pt-20`}>
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <p className={`${eyebrow} justify-center`}>Counselling &amp; Wellbeing</p>
+            <h1 className="mt-6 text-[2.5rem] font-medium leading-[1.05] text-charcoal sm:text-6xl lg:text-[4.25rem]">
               A compassionate space to <em className="font-normal text-brand">heal, grow</em> and thrive
             </h1>
-            <p className="mt-7 max-w-lg text-lg leading-relaxed text-text-muted">
-              We offer professional counselling alongside yoga and wellbeing practices — supporting you as a whole person, at every step of your
-              journey.
+            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-text-muted">
+              Tell us what kind of support you are looking for, or pick a starting point below. We will help you find the right person.
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          </Reveal>
+
+          <Reveal delay={120} className="mt-10">
+            <HomeChat />
+          </Reveal>
+
+          <Reveal delay={200} className="mx-auto mt-12 max-w-3xl">
+            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link href="/booking" className={btn.primary}>
                 Request an Appointment
                 <ArrowRightIcon size={16} className={btnArrow} aria-hidden />
@@ -60,7 +64,7 @@ export default function Home() {
               </Link>
             </div>
 
-            <dl className="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-border pt-8">
+            <dl className="mx-auto mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-border pt-8 text-center">
               {[
                 { num: String(professionals.length), label: "Dedicated professionals" },
                 { num: String(totalServices), label: "Counselling & yoga services" },
@@ -73,27 +77,6 @@ export default function Home() {
                 </div>
               ))}
             </dl>
-          </Reveal>
-
-          <Reveal delay={120} className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <ImageFrame
-              image={images.hero}
-              priority
-              label="Hero photograph"
-              className="aspect-[4/5] rounded-[2rem] shadow-lift sm:aspect-[5/6]"
-            />
-            <div className="absolute -bottom-6 left-4 flex max-w-[240px] items-start gap-3 rounded-2xl border border-border/70 bg-white/95 p-4 shadow-lift backdrop-blur sm:-left-8 sm:bottom-10">
-              <IconBadge size="sm">
-                <ShieldCheckIcon size={20} weight="light" aria-hidden />
-              </IconBadge>
-              <div>
-                <p className="text-[0.92rem] font-semibold text-charcoal">Safe &amp; Confidential</p>
-                <p className="mt-0.5 text-[0.8rem] leading-snug text-text-muted">All sessions are strictly confidential</p>
-              </div>
-            </div>
-            <div className="absolute -top-4 right-4 hidden items-center gap-2 rounded-full border border-border/70 bg-white/95 px-4 py-2 text-[0.8rem] font-medium text-brand-deep shadow-soft backdrop-blur sm:flex lg:-right-4">
-              <ChatsCircleIcon size={16} aria-hidden /> Online or in person
-            </div>
           </Reveal>
         </div>
       </section>

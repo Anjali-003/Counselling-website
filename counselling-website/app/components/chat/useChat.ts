@@ -29,6 +29,7 @@ export function useChat() {
   const [loading, setLoading] = useState(false);
   const ref = useRef<UiMessage[]>([GREETING]);
   const busy = useRef(false);
+  const generation = useRef(0); // bumped on reset so a late reply from an old conversation is dropped
 
   const commit = (next: UiMessage[]) => {
     ref.current = next;
@@ -40,6 +41,7 @@ export function useChat() {
     //1. Mesage processing logic
     const content = text.trim();
     if (!content || busy.current) return;
+    const gen = generation.current;
     busy.current = true; //Internal control: Mark the request as busy to prevent duplicate API requests. (Doosra message bhejne se rokna.)
     setLoading(true); //UI control: Show loading indicator in the chat window. (User ko dikhana ki chatbot response prepare kar raha hai.)
 
@@ -66,6 +68,7 @@ export function useChat() {
       
       //Server ka response receive hota hai
       const data = (await res.json()) as ChatResponse;
+      if (gen !== generation.current) return;
 
       //3. Response processing
       commit([
@@ -80,6 +83,7 @@ export function useChat() {
         },
       ]);
     } catch (e) {
+      if (gen !== generation.current) return;
       commit([
         ...ref.current,
         {
@@ -94,10 +98,20 @@ export function useChat() {
         },
       ]);
     } finally {
-      busy.current = false;
-      setLoading(false);
+      if (gen === generation.current) {
+        busy.current = false;
+        setLoading(false);
+      }
     }
   }, []);
 
-  return { messages, loading, send };
+  /** Clear the conversation and go back to the greeting. */
+  const reset = useCallback(() => {
+    generation.current += 1;
+    busy.current = false;
+    setLoading(false);
+    commit([GREETING]);
+  }, []);
+
+  return { messages, loading, send, reset };
 }

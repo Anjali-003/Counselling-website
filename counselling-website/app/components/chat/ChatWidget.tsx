@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import { ChatCircleDotsIcon, WhatsappLogoIcon } from "@phosphor-icons/react";
 import ChatWindow from "./ChatWindow";
-import { useChat } from "./useChat";
+import { useChatContext } from "./ChatProvider";
 
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
-  const { messages, loading, send } = useChat();
+  const { messages, loading, send, inlineVisible } = useChatContext();
   const wa = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
 
   // any "Chat With Us" button on the site can open the chat with:
@@ -21,6 +21,9 @@ export default function ChatWidget() {
   if (open) {
     return <ChatWindow messages={messages} loading={loading} onSend={send} onClose={() => setOpen(false)} />;
   }
+
+  // the homepage has its own large inline chat; no need for the launcher while it is on screen
+  if (inlineVisible) return null;
 
   return (
     <div className="fixed bottom-4 right-4 z-[60] flex flex-col items-end gap-2.5 sm:bottom-6 sm:right-6">

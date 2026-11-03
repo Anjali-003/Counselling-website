@@ -1,6 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import ChatWidget from "./chat/ChatWidget";
+import { ChatProvider } from "./chat/ChatProvider";
 
 export default function SiteChrome({
   header,
@@ -14,13 +15,13 @@ export default function SiteChrome({
   const pathname = usePathname();
   if (pathname?.startsWith("/admin")) return <>{children}</>;
   return (
-    <>
+    <ChatProvider>
       {header}
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         {children}
       </main>
       {footer}
       <ChatWidget />
-    </>
+    </ChatProvider>
   );
 }
