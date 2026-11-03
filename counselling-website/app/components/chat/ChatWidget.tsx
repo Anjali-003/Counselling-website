@@ -31,7 +31,8 @@ export default function ChatWidget() {
           rel="noopener noreferrer"
           className="inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full border border-border bg-paper text-[0.88rem] sm:h-auto sm:w-auto sm:px-4 sm:py-2 font-medium text-brand-deep shadow-soft transition-colors hover:bg-brand-mist"
         >
-          <WhatsappLogoIcon size={20} aria-hidden /> <span className="max-sm:sr-only">WhatsApp</span>
+          <WhatsappLogoIcon size={20} aria-hidden /> 
+          <span className="max-sm:sr-only">WhatsApp</span>
         </a>
       )}
       <button

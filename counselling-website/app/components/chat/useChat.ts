@@ -35,20 +35,24 @@ export function useChat() {
     setMessages(next);
   };
 
+  //User jab message send karta hai, toh ye function message ko process karta hai, server ko bhejta hai aur AI ka response chat mein add karta hai.
   const send = useCallback(async (text: string) => {
+    //1. Mesage processing logic
     const content = text.trim();
     if (!content || busy.current) return;
-    busy.current = true;
-    setLoading(true);
+    busy.current = true; //Internal control: Mark the request as busy to prevent duplicate API requests. (Doosra message bhejne se rokna.)
+    setLoading(true); //UI control: Show loading indicator in the chat window. (User ko dikhana ki chatbot response prepare kar raha hai.)
 
     const next = [...ref.current, { id: uid(), role: "user", content } as UiMessage];
     commit(next);
 
+    //2. API ke liye data prepare hota hai.
     const payload = next
       .filter((m) => !m.local)
       .map((m) => ({ role: m.role, content: m.content, suggested: m.suggested === true }));
 
     try {
+      //2. API calling
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -59,8 +63,11 @@ export function useChat() {
         const j = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(j.error || "failed");
       }
-
+      
+      //Server ka response receive hota hai
       const data = (await res.json()) as ChatResponse;
+
+      //3. Response processing
       commit([
         ...ref.current,
         {

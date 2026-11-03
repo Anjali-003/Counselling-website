@@ -1,8 +1,8 @@
 "use client";
 
+import { ChatCircleDotsIcon, PaperPlaneRightIcon, XIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ChatCircleDotsIcon, PaperPlaneRightIcon, XIcon } from "@phosphor-icons/react";
 import ProfessionalCard from "./ProfessionalCard";
 import type { UiMessage } from "./useChat";
 
@@ -41,7 +41,7 @@ export default function ChatWindow({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
+    window.addEventListener("keydown", onKey); //onKey handles the escape key to close the chat window
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
