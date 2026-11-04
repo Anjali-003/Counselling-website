@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
-import { counsellingServices } from "../../lib/data";
 import CtaBand from "../../components/ui/CtaBand";
 import PageHero from "../../components/ui/PageHero";
 import { btn, btnArrow } from "../../components/ui/styles";
-import ServiceCatalogue from "../ServiceCatalogue";
+import CounsellingServices from "./CounsellingServices";
 
 export const metadata = {
   title: "Counselling Services – HRLLEKHA CREATIONS",
@@ -17,11 +16,11 @@ export default function CounsellingPage() {
         crumbs={[{ label: "Services", href: "/services" }, { label: "Counselling" }]}
         eyebrow="Counselling"
         title="Counselling Services"
-        intro="Professional, compassionate counselling for individuals, couples and families — tailored to your unique circumstances."
+        intro="Professional and respectful support for emotional wellbeing, relationships, family concerns, stress, adjustment and personal growth."
         actions={
           <>
             <Link href="/booking" className={btn.primary}>
-              Request an Appointment <ArrowRightIcon size={16} className={btnArrow} aria-hidden />
+              Book a Session <ArrowRightIcon size={16} className={btnArrow} aria-hidden />
             </Link>
             <Link href="/services/yoga" className={btn.outline}>
               Yoga &amp; Wellbeing
@@ -29,12 +28,12 @@ export default function CounsellingPage() {
           </>
         }
       />
-      <ServiceCatalogue
-        services={counsellingServices}
-        focus="counselling"
-        detailNote="[CONTENT NEEDED: further details about this counselling service]"
+      <CounsellingServices />
+      <CtaBand
+        title="Ready to begin?"
+        text="Book a session and we will be in touch to confirm availability and arrange your first appointment."
+        primary={{ label: "Book a Session", href: "/booking" }}
       />
-      <CtaBand title="Ready to begin?" text="Request an appointment and we will be in touch to confirm availability and arrange your first session." />
     </>
   );
 }
