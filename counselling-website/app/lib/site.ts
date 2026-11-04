@@ -16,6 +16,14 @@ export const site = {
     callTimes: null as string | null, // [CONTENT NEEDED: best times to call]
     responseTime: null as string | null, // [CONTENT NEEDED: e.g. "within 2 working days"]
   },
+
+  // Full profile URLs, e.g. "https://www.instagram.com/yourhandle". Any left null is hidden in the footer.
+  social: {
+    instagram: null as string | null, // [CONTENT NEEDED: Instagram URL]
+    facebook: null as string | null, // [CONTENT NEEDED: Facebook URL]
+    youtube: null as string | null, // [CONTENT NEEDED: YouTube URL]
+    linkedin: null as string | null, // [CONTENT NEEDED: LinkedIn URL]
+  },
 };
 
 // Image slots. Drop photographs in /public/images and set the path, e.g.
