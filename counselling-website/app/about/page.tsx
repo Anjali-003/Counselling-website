@@ -1,8 +1,6 @@
 import Link from "next/link";
 import {
   ArrowRightIcon,
-  ChatsCircleIcon,
-  CheckCircleIcon,
   CompassIcon,
   FingerprintIcon,
   GlobeHemisphereEastIcon,
@@ -14,19 +12,18 @@ import {
   SealCheckIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { professionals } from "../lib/data";
-import { images, site } from "../lib/site";
+import { site } from "../lib/site";
 import CtaBand from "../components/ui/CtaBand";
-import ImageFrame from "../components/ui/ImageFrame";
 import Monogram from "../components/ui/Monogram";
 import PageHero from "../components/ui/PageHero";
 import Pending from "../components/ui/Pending";
 import Reveal from "../components/ui/Reveal";
 import SectionHeading from "../components/ui/SectionHeading";
 import { IconBadge } from "../components/ui/icons";
+import OurStory from "./OurStory";
 import {
   card,
   cardHover,
-  eyebrow,
   linkArrow,
   section,
   wrap,
@@ -71,13 +68,6 @@ const values = [
   },
 ];
 
-const offerings = [
-  "Counselling for individuals, couples and families",
-  "Yoga, breathing, meditation and relaxation",
-  "Sessions online, or in person when available",
-  "Confidential support at a pace that suits you",
-];
-
 const explore = [
   {
     icon: CompassIcon,
@@ -120,63 +110,8 @@ export default function AboutPage() {
         }
       />
 
-      {/* Mission */}
-      <section className={section}>
-        <div
-          className={`${wrap} grid items-center gap-14 lg:grid-cols-2 lg:gap-20`}
-        >
-          <Reveal className="relative order-last lg:order-first">
-            <ImageFrame
-              image={images.about}
-              label="About image"
-              tone="sand"
-              className="aspect-[4/5] rounded-[2rem] shadow-lift sm:aspect-[5/4] lg:aspect-[4/5]"
-            />
-            <div className="absolute -bottom-6 right-4 flex items-center gap-3 rounded-2xl border border-border/70 bg-white/95 px-5 py-4 shadow-lift sm:-right-6">
-              <IconBadge size="sm">
-                <ChatsCircleIcon size={20} weight="light" aria-hidden />
-              </IconBadge>
-              <p className="text-[0.9rem] font-medium text-charcoal">
-                Counselling · Yoga · Mindfulness
-              </p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={100}>
-            <p className={eyebrow}>Our mission</p>
-            <h2 className="mt-4 text-[2rem] font-medium leading-[1.15] text-charcoal sm:text-[2.5rem]">
-              A space built on trust and compassion
-            </h2>
-            <div className="mt-6 space-y-4 text-[1.0625rem] leading-relaxed text-text-muted">
-              <p>
-                <Pending
-                  value="[CONTENT NEEDED: mission statement and core values of the practice]"
-                  fallback="We offer professional counselling alongside yoga and wellbeing practices — supporting you as a whole person, at every step of your journey."
-                />
-              </p>
-              <p>
-                <Pending value="[CONTENT NEEDED: what distinguishes this practice and what clients can expect]" />
-              </p>
-            </div>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-              {offerings.map((o) => (
-                <li
-                  key={o}
-                  className="flex items-start gap-2.5 text-[0.95rem] text-charcoal"
-                >
-                  <CheckCircleIcon
-                    size={20}
-                    weight="light"
-                    className="mt-0.5 shrink-0 text-brand"
-                    aria-hidden
-                  />
-                  {o}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
+      {/* Our Story */}
+      <OurStory />
 
       {/* Values */}
       <section className={`${section} bg-cream`}>
