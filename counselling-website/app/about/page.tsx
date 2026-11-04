@@ -20,6 +20,7 @@ import Pending from "../components/ui/Pending";
 import Reveal from "../components/ui/Reveal";
 import SectionHeading from "../components/ui/SectionHeading";
 import { IconBadge } from "../components/ui/icons";
+import AravindProfile from "./AravindProfile";
 import OurStory from "./OurStory";
 import {
   card,
@@ -112,6 +113,9 @@ export default function AboutPage() {
 
       {/* Our Story */}
       <OurStory />
+
+      {/* Aravind */}
+      <AravindProfile />
 
       {/* Values */}
       <section className={`${section} bg-cream`}>
