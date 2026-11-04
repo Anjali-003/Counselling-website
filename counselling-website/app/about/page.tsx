@@ -23,6 +23,7 @@ import { IconBadge } from "../components/ui/icons";
 import AravindProfile from "./AravindProfile";
 import JyotiProfile from "./JyotiProfile";
 import LekhaProfile from "./LekhaProfile";
+import OurApproach from "./OurApproach";
 import OurStory from "./OurStory";
 import {
   card,
@@ -124,6 +125,9 @@ export default function AboutPage() {
 
       {/* Lekha Sarojini Amma */}
       <LekhaProfile />
+
+      {/* Our Approach */}
+      <OurApproach />
 
       {/* Values */}
       <section className={`${section} bg-cream`}>
