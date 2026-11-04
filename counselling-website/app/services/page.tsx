@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRightIcon, ChatsCircleIcon, PersonSimpleTaiChiIcon } from "@phosphor-icons/react/dist/ssr";
 import { counsellingServices, yogaServices } from "../lib/data";
 import CtaBand from "../components/ui/CtaBand";
+import HowItWorks from "./HowItWorks";
 import PageHero from "../components/ui/PageHero";
 import Reveal from "../components/ui/Reveal";
 import { ServiceIcon } from "../components/ui/icons";
@@ -102,9 +103,12 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <HowItWorks />
+
       <CtaBand
         title="Not sure which service is right for you?"
         text="Get in touch — we are happy to discuss your needs and help you find the most suitable support."
+        primary={{ label: "Book a Session", href: "/booking" }}
         secondary={{ label: "Contact Us", href: "/contact" }}
       />
     </>
