@@ -1,5 +1,5 @@
 "use client";
-import { Suspense, useRef, useState } from "react";
+import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowRightIcon, CaretDownIcon, CheckCircleIcon, LockKeyIcon, PhoneIcon, WarningCircleIcon } from "@phosphor-icons/react";
@@ -21,32 +21,49 @@ import {
   wrapNarrow,
 } from "../components/ui/styles";
 
-// Option values MUST stay in sync with app/lib/chatbot/recommendations.ts.
-const counsellingServices = [
+// Booking form options, exactly as supplied in the client's website.docx (Page 4 — Contact & Booking → Booking Form).
+const serviceOptions = [
   "Individual Counselling",
-  "Relationship & Marriage Counselling",
+  "Relationship / Marriage Counselling",
   "Family Counselling",
   "Parenting Support",
   "Stress & Emotional Wellbeing",
-  "Life Changes & Adjustment",
-  "Personal Growth & Self-Understanding",
-  "Rehabilitation & Psychosocial Support",
+  "Personal Growth",
+  "Rehabilitation / Psychosocial Support",
+  "Yoga",
+  "Meditation / Relaxation",
+  "Not Sure — Please Guide Me",
 ];
-
-const yogaServices = [
-  "Individual Yoga",
-  "Relaxation",
-  "Breathing Techniques",
-  "Stress Management (Yoga)",
-  "Meditation & Mindfulness",
-  "General Wellbeing",
-  "Beginners Yoga",
-  "Yoga for Older Adults",
-];
-
-const allServices = [...counsellingServices, ...yogaServices];
 const professionalOptions = ["Aravind", "Jyoti Varma", "Lekha Sarojini Amma"];
-const availabilityChips = ["Weekday mornings", "Weekday afternoons", "Weekday evenings", "Weekends", "Online", "In person"];
+const noPreferenceLabel = "No preference — please guide me";
+const sessionTypes = ["Online", "In-person — when available"];
+const messagePlaceholder = "Please briefly tell us what kind of support you are looking for.";
+
+// Existing deep links (service cards, team pages, chatbot) still pass the previous, more detailed service names in
+// /booking?service=…. Map them onto the options above so those links keep pre-selecting a service.
+// "Life Changes & Adjustment" has no matching option in the client's list, so it leaves the dropdown unselected.
+const legacyServiceMap: Record<string, string> = {
+  "Relationship & Marriage Counselling": "Relationship / Marriage Counselling",
+  "Relationship & Marriage": "Relationship / Marriage Counselling",
+  "Personal Growth & Self-Understanding": "Personal Growth",
+  "Rehabilitation & Psychosocial Support": "Rehabilitation / Psychosocial Support",
+  "Individual Yoga": "Yoga",
+  "Breathing Techniques": "Yoga",
+  "Stress Management (Yoga)": "Yoga",
+  "General Wellbeing": "Yoga",
+  "Beginners Yoga": "Yoga",
+  "Yoga for Older Adults": "Yoga",
+  Relaxation: "Meditation / Relaxation",
+  "Meditation & Mindfulness": "Meditation / Relaxation",
+};
+const presetServiceFor = (raw: string | null) => {
+  const v = raw ?? "";
+  if (serviceOptions.includes(v)) return v;
+  return legacyServiceMap[v] ?? "";
+};
+
+// Field keys in page order — used to move focus to the first invalid field.
+const fieldOrder = ["name", "age", "phone", "email", "service"];
 
 function Fieldset({ step, legend, hint, children }: { step: number; legend: string; hint?: string; children: React.ReactNode }) {
   return (
@@ -74,19 +91,26 @@ function SelectWrap({ children }: { children: React.ReactNode }) {
 
 function BookingForm() {
   const params = useSearchParams();
-  const presetService = allServices.includes(params.get("service") ?? "") ? params.get("service")! : "";
+  const presetService = presetServiceFor(params.get("service"));
   const presetProfessional = professionalOptions.includes(params.get("professional") ?? "") ? params.get("professional")! : "";
 
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const availabilityRef = useRef<HTMLInputElement>(null);
+
+  const value = (form: HTMLFormElement, key: string) =>
+    (form.elements.namedItem(key) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).value.trim();
 
   function validate(form: HTMLFormElement) {
     const errs: Record<string, string> = {};
-    const name = (form.elements.namedItem("name") as HTMLInputElement).value.trim();
-    const email = (form.elements.namedItem("email") as HTMLInputElement).value.trim();
-    const service = (form.elements.namedItem("service") as HTMLSelectElement).value;
-    if (!name) errs.name = "Please enter your name.";
+    const name = value(form, "name");
+    const age = value(form, "age");
+    const phone = value(form, "phone");
+    const email = value(form, "email");
+    const service = value(form, "service");
+    if (!name) errs.name = "Please enter your full name.";
+    if (age && (!/^\d{1,3}$/.test(age) || Number(age) < 1 || Number(age) > 120)) errs.age = "Please enter a valid age, or leave this blank.";
+    if (phone && (!/^[+\d][\d\s\-().]*$/.test(phone) || phone.replace(/\D/g, "").length < 7))
+      errs.phone = "Please enter a valid phone or WhatsApp number, or leave this blank.";
     if (!email || !/\S+@\S+\.\S+/.test(email)) errs.email = "Please enter a valid email.";
     if (!service) errs.service = "Please select a service.";
     return errs;
@@ -102,14 +126,47 @@ function BookingForm() {
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
       // Move focus to the first invalid field
-      const first = ["name", "email", "service"].find((k) => errs[k]);
+      const first = fieldOrder.find((k) => errs[k]);
       if (first) (form.elements.namedItem(first) as HTMLElement | null)?.focus();
       return;
     }
     setErrors({});
     setServerError("");
     setSubmitting(true);
-    const data = Object.fromEntries(new FormData(form).entries());
+
+    const age = value(form, "age");
+    const country = value(form, "country");
+    const language = value(form, "language");
+    const sessionType = (new FormData(form).get("sessionType") as string | null) ?? "";
+
+    // The appointments API currently stores name, email, phone, service, professional and message only.
+    // Until it (and the database) gain fields for the extra details below, they are also written at the top of the
+    // message so nothing the visitor enters is lost. Remove this block once the backend stores them separately.
+    const extraDetails = [
+      ["Age", age],
+      ["Country", country],
+      ["Preferred language", language],
+      ["Session type", sessionType],
+    ]
+      .filter(([, v]) => v)
+      .map(([k, v]) => `${k}: ${v}`)
+      .join("\n");
+    const message = [extraDetails, value(form, "message")].filter(Boolean).join("\n\n");
+
+    const data = {
+      name: value(form, "name"),
+      email: value(form, "email"),
+      phone: value(form, "phone"),
+      service: value(form, "service"),
+      professional: value(form, "professional"),
+      message,
+      // Sent separately too, ready for when the API starts storing them.
+      age,
+      country,
+      language,
+      sessionType,
+    };
+
     try {
       const res = await fetch("/api/appointments", {
         method: "POST",
@@ -130,13 +187,16 @@ function BookingForm() {
     }
   }
 
-  function addAvailability(chip: string) {
-    const el = availabilityRef.current;
-    if (!el) return;
-    const parts = el.value.split(",").map((p) => p.trim()).filter(Boolean);
-    if (!parts.includes(chip)) parts.push(chip);
-    el.value = parts.join(", ");
-    el.focus();
+  // Clear a field's error as soon as the visitor edits it.
+  function handleChange(e: React.FormEvent<HTMLFormElement>) {
+    const key = (e.target as HTMLInputElement).name;
+    if (key && errors[key]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+    }
   }
 
   const fieldError = (key: string) =>
@@ -206,56 +266,114 @@ function BookingForm() {
         <div className={`${wrap} grid items-start gap-10 lg:grid-cols-[1.75fr_1fr] lg:gap-12`}>
           {/* Form */}
           <div className={`${card} p-6 sm:p-10`}>
-            <form onSubmit={handleSubmit} className="space-y-8" noValidate>
-              <Fieldset step={1} legend="About you">
+            <p className="mb-8 text-[0.9rem] text-text-muted">
+              Fields marked <span className="text-brand">*</span> are required.
+            </p>
+            <form onSubmit={handleSubmit} onChange={handleChange} className="space-y-8" noValidate>
+              <Fieldset step={1} legend="Personal Information">
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
                     <label className={formLabel} htmlFor="book-name">
-                      Full name <span className="text-brand">*</span>
+                      Full Name <span className="text-brand">*</span>
                     </label>
-                    <input id="book-name" name="name" type="text" autoComplete="name" className={formInput} placeholder="Your name" {...invalidProps("name")} />
+                    <input
+                      id="book-name"
+                      name="name"
+                      type="text"
+                      maxLength={120}
+                      autoComplete="name"
+                      required
+                      className={formInput}
+                      placeholder="Your full name"
+                      {...invalidProps("name")}
+                    />
                     {fieldError("name")}
                   </div>
                   <div>
-                    <label className={formLabel} htmlFor="book-phone">
-                      Phone number <span className="font-normal text-text-muted">(optional)</span>
+                    <label className={formLabel} htmlFor="book-age">
+                      Age <span className="font-normal text-text-muted">(optional)</span>
                     </label>
-                    <input id="book-phone" name="phone" type="tel" autoComplete="tel" className={formInput} placeholder="Optional" />
+                    <input
+                      id="book-age"
+                      name="age"
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={3}
+                      autoComplete="off"
+                      className={formInput}
+                      {...invalidProps("age")}
+                    />
+                    {fieldError("age")}
                   </div>
-                </div>
-                <div>
-                  <label className={formLabel} htmlFor="book-email">
-                    Email address <span className="text-brand">*</span>
-                  </label>
-                  <input id="book-email" name="email" type="email" autoComplete="email" className={formInput} placeholder="you@example.com" {...invalidProps("email")} />
-                  {fieldError("email")}
+                  <div>
+                    <label className={formLabel} htmlFor="book-country">
+                      Country
+                    </label>
+                    <input id="book-country" name="country" type="text" maxLength={80} autoComplete="country-name" className={formInput} />
+                  </div>
+                  <div>
+                    <label className={formLabel} htmlFor="book-phone">
+                      Phone / WhatsApp
+                    </label>
+                    <input
+                      id="book-phone"
+                      name="phone"
+                      type="tel"
+                      maxLength={30}
+                      autoComplete="tel"
+                      className={formInput}
+                      {...invalidProps("phone")}
+                    />
+                    {fieldError("phone")}
+                  </div>
+                  <div>
+                    <label className={formLabel} htmlFor="book-email">
+                      Email <span className="text-brand">*</span>
+                    </label>
+                    <input
+                      id="book-email"
+                      name="email"
+                      type="email"
+                      maxLength={200}
+                      autoComplete="email"
+                      required
+                      className={formInput}
+                      placeholder="you@example.com"
+                      {...invalidProps("email")}
+                    />
+                    {fieldError("email")}
+                  </div>
+                  <div>
+                    <label className={formLabel} htmlFor="book-language">
+                      Preferred Language
+                    </label>
+                    <input id="book-language" name="language" type="text" maxLength={60} autoComplete="language" className={formInput} />
+                  </div>
                 </div>
               </Fieldset>
 
-              <Fieldset step={2} legend="Your session" hint="Choose what you are interested in — you can change this later.">
+              <Fieldset step={2} legend="Service Required">
                 <div>
                   <label className={formLabel} htmlFor="book-service">
-                    Service of interest <span className="text-brand">*</span>
+                    Service Required <span className="text-brand">*</span>
                   </label>
                   <SelectWrap>
-                    <select id="book-service" name="service" className={formSelect} defaultValue={presetService} {...invalidProps("service")}>
+                    <select
+                      id="book-service"
+                      name="service"
+                      required
+                      className={formSelect}
+                      defaultValue={presetService}
+                      {...invalidProps("service")}
+                    >
                       <option value="" disabled>
                         Select a service…
                       </option>
-                      <optgroup label="Counselling">
-                        {counsellingServices.map((s) => (
-                          <option key={s} value={s}>
-                            {s}
-                          </option>
-                        ))}
-                      </optgroup>
-                      <optgroup label="Yoga & Wellbeing">
-                        {yogaServices.map((s) => (
-                          <option key={s} value={s}>
-                            {s}
-                          </option>
-                        ))}
-                      </optgroup>
+                      {serviceOptions.map((s) => (
+                        <option key={s} value={s}>
+                          {s}
+                        </option>
+                      ))}
                     </select>
                   </SelectWrap>
                   {fieldError("service")}
@@ -263,14 +381,17 @@ function BookingForm() {
 
                 <div>
                   <label className={formLabel} htmlFor="book-professional">
-                    Preferred professional
+                    Preferred Professional
                   </label>
                   <SelectWrap>
                     <select id="book-professional" name="professional" className={formSelect} defaultValue={presetProfessional}>
-                      <option value="">No preference</option>
                       {professionalOptions.map((name) => (
-                        <option key={name}>{name}</option>
+                        <option key={name} value={name}>
+                          {name}
+                        </option>
                       ))}
+                      {/* Empty value keeps "no preference" stored as blank, as before. */}
+                      <option value="">{noPreferenceLabel}</option>
                     </select>
                   </SelectWrap>
                   <p className={formHint}>
@@ -281,45 +402,34 @@ function BookingForm() {
                     — or leave it to us.
                   </p>
                 </div>
+              </Fieldset>
 
-                <div>
-                  <label className={formLabel} htmlFor="book-availability">
-                    Preferred availability
-                  </label>
-                  <input
-                    ref={availabilityRef}
-                    id="book-availability"
-                    name="availability"
-                    type="text"
-                    className={formInput}
-                    placeholder="e.g. Weekday mornings, Saturday afternoons…"
-                  />
-                  <div className="mt-3 flex flex-wrap gap-2" aria-label="Quick add availability">
-                    {availabilityChips.map((c) => (
-                      <button
-                        key={c}
-                        type="button"
-                        onClick={() => addAvailability(c)}
-                        className="cursor-pointer rounded-full border border-border bg-ivory px-3 py-1.5 text-[0.8rem] text-text-muted transition-colors hover:border-brand-soft hover:bg-brand-mist hover:text-brand-deep"
-                      >
-                        + {c}
-                      </button>
-                    ))}
-                  </div>
+              <Fieldset step={3} legend="Session Type">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {sessionTypes.map((t) => (
+                    <label
+                      key={t}
+                      className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-border bg-paper px-4 py-3 text-charcoal transition-[border-color,background-color,box-shadow] duration-200 hover:border-sand has-[:checked]:border-brand has-[:checked]:bg-brand-mist/50 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-brand-soft/20"
+                    >
+                      <input type="radio" name="sessionType" value={t} className="h-4.5 w-4.5 shrink-0 cursor-pointer accent-brand" />
+                      <span>{t}</span>
+                    </label>
+                  ))}
                 </div>
               </Fieldset>
 
-              <Fieldset step={3} legend="Anything else">
+              <Fieldset step={4} legend="Message">
                 <div>
                   <label className={formLabel} htmlFor="book-message">
-                    Additional notes
+                    Message
                   </label>
                   <textarea
                     id="book-message"
                     name="message"
                     className={formTextarea}
                     rows={4}
-                    placeholder="Anything you would like us to know before we get in touch…"
+                    maxLength={1500}
+                    placeholder={messagePlaceholder}
                   />
                   <p className={formHint}>Only share what you feel comfortable with at this stage.</p>
                 </div>
@@ -334,7 +444,7 @@ function BookingForm() {
 
               <div className="border-t border-border pt-8">
                 <button type="submit" disabled={submitting} className={`${btn.primary} w-full sm:w-auto sm:px-10`}>
-                  {submitting ? "Sending…" : "Submit Appointment Request"}
+                  {submitting ? "Sending…" : "REQUEST AN APPOINTMENT"}
                   {!submitting && <ArrowRightIcon size={16} className={btnArrow} aria-hidden />}
                 </button>
                 <p className="mt-4 flex items-center gap-2 text-[0.85rem] text-text-muted">
