@@ -4,36 +4,34 @@ import { counsellingServices, yogaServices } from "../lib/data";
 import CtaBand from "../components/ui/CtaBand";
 import PageHero from "../components/ui/PageHero";
 import Reveal from "../components/ui/Reveal";
-import { IconBadge, ServiceIcon } from "../components/ui/icons";
-import { card, cardHover, eyebrow, linkArrow, section, wrap } from "../components/ui/styles";
+import { ServiceIcon } from "../components/ui/icons";
+import { btn, btnArrow, section, wrap } from "../components/ui/styles";
 
 export const metadata = {
   title: "Services – HRLLEKHA CREATIONS",
-  description: "Explore our full range of counselling and yoga & wellbeing services.",
+  description: "Explore our counselling and yoga & wellbeing services.",
 };
 
-const groups = [
+const paths = [
   {
-    id: "counselling",
+    key: "counselling",
     label: "Counselling",
     title: "Counselling Services",
-    intro: "Professional, compassionate counselling for individuals, couples and families.",
+    desc: "Professional, compassionate counselling for individuals, couples and families.",
     href: "/services/counselling",
-    icon: ChatsCircleIcon,
     items: counsellingServices,
-    bg: "",
-    cardBg: "bg-paper",
+    icon: ChatsCircleIcon,
+    dark: false,
   },
   {
-    id: "yoga",
+    key: "yoga",
     label: "Yoga & Wellbeing",
-    title: "Yoga & Wellbeing Services",
-    intro: "Gentle, therapeutic practices to restore balance, ease stress and nurture your whole self.",
+    title: "Yoga & Wellbeing",
+    desc: "Gentle, therapeutic yoga and mindfulness practices to restore balance and ease stress.",
     href: "/services/yoga",
-    icon: PersonSimpleTaiChiIcon,
     items: yogaServices,
-    bg: "bg-butter-wash",
-    cardBg: "bg-paper",
+    icon: PersonSimpleTaiChiIcon,
+    dark: true,
   },
 ];
 
@@ -44,67 +42,65 @@ export default function ServicesPage() {
         crumbs={[{ label: "Services" }]}
         eyebrow="What we offer"
         title="Our Services"
-        intro="A range of counselling and yoga & wellbeing services — designed to support your unique needs, circumstances and goals."
-        aside={
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-            {groups.map((g) => (
-              <a
-                key={g.id}
-                href={`#${g.id}`}
-                className="group flex items-center gap-4 rounded-2xl border border-border bg-white/80 p-4 backdrop-blur transition-colors hover:border-brand-soft/60 hover:bg-paper"
-              >
-                <IconBadge>
-                  <g.icon size={22} weight="light" aria-hidden />
-                </IconBadge>
-                <span className="flex-1">
-                  <span className="block font-medium text-charcoal">{g.label}</span>
-                  <span className="block text-[0.82rem] text-text-muted">{g.items.length} services</span>
-                </span>
-                <ArrowRightIcon size={16} className="text-brand transition-transform group-hover:translate-x-0.5" aria-hidden />
-              </a>
-            ))}
-          </div>
-        }
+        intro="Professional counselling and therapeutic yoga — offered on their own or together, tailored to your circumstances."
       />
 
-      {groups.map((g) => (
-        <section key={g.id} id={g.id} className={`${section} ${g.bg}`}>
-          <div className={wrap}>
-            <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-              <div className="max-w-xl">
-                <p className={eyebrow}>{g.label}</p>
-                <h2 className="mt-4 text-[2rem] font-medium leading-tight text-charcoal sm:text-[2.4rem]">{g.title}</h2>
-                <p className="mt-3 text-[1.0625rem] text-text-muted">{g.intro}</p>
+      <section className={section}>
+        <div className={`${wrap} grid gap-6 lg:grid-cols-2`}>
+          {paths.map((path, i) => (
+            <Reveal
+              key={path.key}
+              delay={i * 100}
+              className={`flex flex-col rounded-[1.75rem] border p-7 sm:p-10 ${
+                path.dark ? "border-brand-deep bg-brand-deep text-white" : "border-border bg-paper shadow-soft"
+              }`}
+            >
+              <div className="flex items-center gap-4">
+                <span
+                  className={`inline-flex h-14 w-14 items-center justify-center rounded-full ${
+                    path.dark ? "bg-white/10 text-butter" : "bg-brand-mist text-brand-deep"
+                  }`}
+                >
+                  <path.icon size={26} weight="light" aria-hidden />
+                </span>
+                <p className={`text-xs font-semibold uppercase tracking-[0.16em] ${path.dark ? "text-butter" : "text-brand"}`}>
+                  {path.label}
+                </p>
               </div>
-              <Link href={g.href} className={`${linkArrow} shrink-0`}>
-                View details <ArrowRightIcon size={16} aria-hidden />
-              </Link>
-            </div>
+              <h2 className={`mt-7 text-[1.75rem] font-medium sm:text-3xl ${path.dark ? "text-white" : "text-charcoal"}`}>{path.title}</h2>
+              <p className={`mt-3 max-w-md leading-relaxed ${path.dark ? "text-white/70" : "text-text-muted"}`}>{path.desc}</p>
 
-            <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {g.items.map((s, i) => (
-                <Reveal as="li" key={s.slug} delay={(i % 4) * 60}>
-                  <Link
-                    href={`${g.href}#${s.slug}`}
-                    id={s.slug}
-                    className={`${card} ${cardHover} ${g.cardBg} group flex h-full flex-col p-6`}
-                  >
-                    <IconBadge>
-                      <ServiceIcon slug={s.slug} size={22} />
-                    </IconBadge>
-                    <h3 className="mt-5 text-[1.15rem] font-medium leading-snug text-charcoal">{s.title}</h3>
-                    <p className="mt-2 flex-1 text-[0.9rem] leading-relaxed text-text-muted">{s.summary}</p>
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-[0.85rem] font-medium text-brand">
-                      Learn more
-                      <ArrowRightIcon size={14} className="transition-transform group-hover:translate-x-0.5" aria-hidden />
-                    </span>
-                  </Link>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ))}
+              <ul className={`mt-8 grid flex-1 gap-x-6 sm:grid-cols-2 ${path.dark ? "divide-white/10" : "divide-border"}`}>
+                {path.items.map((s) => (
+                  <li key={s.slug}>
+                    <Link
+                      href={`${path.href}#${s.slug}`}
+                      className={`group flex items-center gap-3 border-b py-3.5 text-[0.95rem] transition-colors ${
+                        path.dark ? "border-white/10 text-white/85 hover:text-white" : "border-border text-charcoal hover:text-brand-deep"
+                      }`}
+                    >
+                      <ServiceIcon slug={s.slug} size={20} className={path.dark ? "text-butter" : "text-brand"} />
+                      <span className="flex-1">{s.title}</span>
+                      <ArrowRightIcon
+                        size={14}
+                        className="-translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                        aria-hidden
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-9">
+                <Link href={path.href} className={path.dark ? btn.butter : btn.outline}>
+                  Explore {path.label}
+                  <ArrowRightIcon size={16} className={btnArrow} aria-hidden />
+                </Link>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
 
       <CtaBand
         title="Not sure which service is right for you?"

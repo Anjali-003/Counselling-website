@@ -20,15 +20,7 @@ const navItems: NavItem[] = [
       { label: "Why Choose Us", href: "/why-us", desc: "What sets our care apart" },
     ],
   },
-  {
-    label: "Services",
-    href: "/services",
-    children: [
-      { label: "All Services", href: "/services", desc: "Everything we offer" },
-      { label: "Counselling", href: "/services/counselling", desc: "Individuals, couples & families" },
-      { label: "Yoga & Wellbeing", href: "/services/yoga", desc: "Breath, movement & stillness" },
-    ],
-  },
+  { label: "Services", href: "/services" },
   { label: "Our Team", href: "/professionals" },
   { label: "How It Works", href: "/how-it-works" },
   { label: "FAQ", href: "/faq" },
