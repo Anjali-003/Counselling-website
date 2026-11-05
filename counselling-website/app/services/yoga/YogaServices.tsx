@@ -11,15 +11,9 @@ const index = [...yogaServices.map((s) => ({ id: s.slug, label: s.title })), { i
 export default function YogaServices() {
   return (
     <>
-      <section id="yoga" className={`${section} scroll-mt-20`}>
+      <section id="yoga" className="scroll-mt-28 pt-8">
         <div className={wrap}>
-          <SectionHeading
-            eyebrow="Yoga"
-            title="Yoga & Wellbeing"
-            intro="Yoga, breathing, relaxation and mindfulness-based wellbeing support designed to promote balance, flexibility and general wellbeing."
-          />
-
-          <div className={`${split} mt-12`}>
+          <div className={split}>
             <ServiceIndex label="Yoga and wellbeing services" items={index} />
             <div className={`${card} min-w-0 divide-y divide-line px-6 sm:px-8`}>
               {yogaServices.map((s) => (

@@ -45,7 +45,7 @@ export default function LegalPage({
                     href={l.href}
                     aria-current={l.href === href ? "page" : undefined}
                     className={`block rounded-full px-4 py-2 text-[0.9375rem] transition-colors ${
-                      l.href === href ? "bg-tint font-medium text-primary" : "text-muted hover:bg-surface hover:text-ink"
+                      l.href === href ? "bg-primary font-medium text-white" : "text-muted hover:bg-surface hover:text-ink"
                     }`}
                   >
                     {l.label}
@@ -54,7 +54,7 @@ export default function LegalPage({
               ))}
             </ul>
           </nav>
-          <article className="max-w-3xl rounded-card bg-surface p-6 leading-[1.75] text-muted shadow-card sm:p-10">
+          <article className="max-w-3xl rounded-card border border-line bg-surface p-6 leading-[1.75] text-muted shadow-card sm:p-10">
             {blocks.map((b, i) => (
               <div key={i} className={i > 0 ? "mt-10" : ""}>
                 {b.heading && <h2 className={`${h3} mb-3 text-ink`}>{b.heading}</h2>}

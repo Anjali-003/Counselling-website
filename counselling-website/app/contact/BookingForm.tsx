@@ -55,7 +55,7 @@ function Fieldset({ step, legend, hint, children }: { step: number; legend: stri
     <div className="border-t border-line pt-8 first:border-t-0 first:pt-0">
       <fieldset className="m-0 min-w-0 border-0 p-0">
         <legend className="flex items-center gap-3 p-0">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-tint text-[0.9375rem] font-semibold text-primary">{step}</span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-[0.9375rem] font-semibold text-white">{step}</span>
           <span className={`${h4} text-ink`}>{legend}</span>
         </legend>
         {hint && <p className="mt-2 text-[0.9375rem] text-muted sm:pl-11">{hint}</p>}
@@ -189,7 +189,7 @@ function Form({ presetService, presetProfessional }: { presetService: string; pr
         className={`${card} p-7 sm:p-12`}
         role="status"
       >
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-tint text-primary">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white">
           <CheckCircleIcon size={36} weight="light" aria-hidden />
         </span>
         <h3 className={`${h2} mt-7 text-ink`}>Request received</h3>

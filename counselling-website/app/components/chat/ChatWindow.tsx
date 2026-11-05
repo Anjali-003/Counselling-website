@@ -50,7 +50,7 @@ export default function ChatWindow({
     >
       <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4 text-ink">
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-tint text-primary">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white">
             <ChatCircleDotsIcon size={20} weight="light" aria-hidden />
           </span>
           <div className="leading-tight">

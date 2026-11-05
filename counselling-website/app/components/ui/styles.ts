@@ -31,7 +31,7 @@ const btnSmall = `${btnShape} min-h-10 px-5 py-2 text-[0.9375rem]`;
 
 const tone = {
   primary: "border-ink bg-ink text-white hover:bg-ink/85",
-  outline: "border-line-strong bg-transparent text-ink hover:border-ink hover:bg-surface",
+  outline: "border-ink/45 bg-transparent text-ink hover:border-ink hover:bg-surface",
 };
 
 export const btn = {
@@ -48,13 +48,13 @@ export const linkArrow = `group/link inline-flex items-center gap-1.5 font-mediu
 export const textLink = "font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:text-primary-deep hover:decoration-primary";
 
 /* Surfaces */
-export const card = "rounded-card bg-surface shadow-card";
+export const card = "rounded-card border border-line bg-surface shadow-card";
 export const cardHover = `transition-[transform,box-shadow] duration-300 ${ease} hover:-translate-y-1 hover:shadow-lift`;
 /** Small rounded square that holds an icon. */
-export const iconTile = "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tint text-primary";
+export const iconTile = "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-white";
 
 /* Small parts */
-export const chip = "rounded-full bg-canvas px-3.5 py-1.5 text-sm leading-snug text-ink";
+export const chip = "rounded-full bg-tint px-3.5 py-1.5 text-sm font-medium leading-snug text-primary-deep";
 export const bullet = "mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-primary";
 
 /* Forms */

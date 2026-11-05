@@ -12,7 +12,7 @@ export default function Accordion({ items, defaultOpen = null }: { items: Item[]
   const base = useId();
 
   return (
-    <div className="divide-y divide-line rounded-card bg-surface px-5 shadow-card sm:px-7">
+    <div className="divide-y divide-line rounded-card border border-line bg-surface px-5 shadow-card sm:px-7">
       {items.map((item, i) => {
         const isOpen = open === i;
         const btnId = `${base}-q${i}`;

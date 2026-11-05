@@ -48,7 +48,7 @@ export default function Home() {
         <div className="mx-auto max-w-4xl text-center">
           <h1 className={`${display} ${rise} text-ink`}>
             Counselling &amp; Yoga for{" "}
-            <span className="rounded-2xl bg-tint box-decoration-clone px-3 text-primary">Emotional Wellbeing</span> and a Healthier Life
+            <span className="rounded-2xl bg-primary box-decoration-clone px-3 text-white">Emotional Wellbeing</span> and a Healthier Life
           </h1>
           <p className={`${lead} ${rise} mx-auto mt-6 max-w-2xl [animation-delay:100ms]`}>
             A supportive space to understand yourself, work through life’s challenges and move towards emotional wellbeing, healthier
@@ -79,7 +79,7 @@ export default function Home() {
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
             {offers.map((o, i) => (
               <Reveal key={o.title} delay={i * 90} className={`${card} ${cardHover} grid items-center gap-6 p-6 sm:grid-cols-[10rem_minmax(0,1fr)] sm:p-8`}>
-                <span className="flex aspect-square w-32 items-center justify-center rounded-2xl bg-tint text-primary sm:w-full">
+                <span className="flex aspect-square w-32 items-center justify-center rounded-2xl bg-primary text-white sm:w-full">
                   <o.icon size={72} weight="duotone" aria-hidden />
                 </span>
                 <div>

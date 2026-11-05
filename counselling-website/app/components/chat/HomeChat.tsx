@@ -47,7 +47,7 @@ export default function HomeChat() {
     <div ref={rootRef} className="mx-auto w-full max-w-3xl">
       <h2 className="mb-5 text-center text-xl font-semibold text-ink sm:text-2xl">How Can We Help You Today?</h2>
 
-      <div className="overflow-hidden rounded-card bg-surface shadow-lift transition-shadow duration-300 focus-within:ring-2 focus-within:ring-primary/25">
+      <div className="overflow-hidden rounded-card border border-line bg-surface shadow-lift transition-shadow duration-300 focus-within:ring-2 focus-within:ring-primary/25">
         {/* Conversation: collapsed until the first message, then grows open */}
         <div
           className={`grid transition-[grid-template-rows] duration-500 ease-calm motion-reduce:transition-none ${
@@ -84,7 +84,7 @@ export default function HomeChat() {
             onClick={submit}
             disabled={loading || !draft.trim()}
             aria-label="Send message"
-            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-ink text-white transition-all duration-300 hover:bg-ink/85 active:scale-95 disabled:cursor-default disabled:opacity-40 sm:h-12 sm:w-12"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-ink text-white transition-all duration-300 hover:bg-ink/85 active:scale-95 disabled:cursor-default disabled:opacity-50 sm:h-12 sm:w-12"
           >
             <ArrowUpIcon size={20} weight="bold" aria-hidden />
           </button>

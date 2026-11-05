@@ -5,6 +5,7 @@ import PageHero from "../components/ui/PageHero";
 import { btn, btnArrow } from "../components/ui/styles";
 import CounsellingServices from "./counselling/CounsellingServices";
 import HowItWorks from "./HowItWorks";
+import ServicesSwitch from "./ServicesSwitch";
 import YogaServices from "./yoga/YogaServices";
 
 export const metadata = {
@@ -34,8 +35,7 @@ export default function ServicesPage() {
           </>
         }
       />
-      <CounsellingServices />
-      <YogaServices />
+      <ServicesSwitch counselling={<CounsellingServices />} yoga={<YogaServices />} />
       <HowItWorks />
       <CtaBand />
     </>

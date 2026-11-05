@@ -84,14 +84,14 @@ export default function Header() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={`relative whitespace-nowrap rounded-full px-4 py-2 text-[0.9375rem] transition-colors duration-200 ${
-                    active ? "font-medium text-primary" : "text-muted hover:text-ink"
+                    active ? "font-medium text-white" : "text-muted hover:text-ink"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="nav-active"
                       transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                      className="absolute inset-0 rounded-full bg-tint"
+                      className="absolute inset-0 rounded-full bg-primary"
                       aria-hidden
                     />
                   )}

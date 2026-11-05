@@ -45,7 +45,7 @@ export default function PageHero({
           </ol>
         </nav>
       )}
-      <p className={`${rise} inline-block rounded-full bg-tint px-3.5 py-1 text-sm font-medium text-primary`}>{eyebrow}</p>
+      <p className={`${rise} inline-block rounded-full bg-primary px-3.5 py-1 text-sm font-medium text-white`}>{eyebrow}</p>
       <h1 className={`${display} ${rise} mx-auto mt-5 max-w-3xl text-ink [animation-delay:80ms]`}>{title}</h1>
       {intro && <div className={`${lead} ${rise} mx-auto mt-5 max-w-2xl [animation-delay:160ms]`}>{intro}</div>}
       {actions && <div className={`${rise} mt-8 flex flex-wrap justify-center gap-3 [animation-delay:240ms]`}>{actions}</div>}
