@@ -1,7 +1,6 @@
-import type { Icon } from "@phosphor-icons/react";
 import Monogram from "../components/ui/Monogram";
 import Reveal from "../components/ui/Reveal";
-import { body, bullet, card, chip, h2, h3, iconTile, section, split, stickyColumn, wrap } from "../components/ui/styles";
+import { body, bullet, card, cardPad, chip, h2, h3, section, split, stickyColumn, wrap } from "../components/ui/styles";
 
 /** One professional on the About page: portrait and name stay in view while the details scroll beside them. */
 export function ProfileSection({
@@ -23,11 +22,11 @@ export function ProfileSection({
     <section id={id} aria-labelledby={titleId} className={`${section} scroll-mt-20`}>
       <div className={`${wrap} ${split}`}>
         <Reveal className={stickyColumn}>
-          <Monogram name={name} image={image} className="h-28 w-28 rounded-full" textClass="text-3xl" sizes="112px" />
+          <Monogram name={name} image={image} className="h-24 w-24 rounded-full" textClass="text-3xl" sizes="96px" />
           <h2 id={titleId} className={`${h2} mt-5 text-ink`}>
             {name}
           </h2>
-          <p className="mt-2 font-medium leading-snug text-primary">{role}</p>
+          <p className="mt-3 leading-snug text-muted">{role}</p>
         </Reveal>
 
         <div className="grid min-w-0 gap-5">{children}</div>
@@ -37,25 +36,11 @@ export function ProfileSection({
 }
 
 /** A titled block of a profile. */
-export function ProfilePanel({ icon: I, title, children }: { icon: Icon; title: string; children: React.ReactNode }) {
+export function ProfilePanel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <Reveal className={`${card} p-6 sm:p-8`}>
-      <div className="flex items-center gap-3.5">
-        <span className={iconTile}>
-          <I size={22} aria-hidden />
-        </span>
-        <h3 className={`${h3} text-ink`}>{title}</h3>
-      </div>
+    <Reveal className={`${card} ${cardPad}`}>
+      <h3 className={`${h3} text-ink`}>{title}</h3>
       <div className="mt-5">{children}</div>
-    </Reveal>
-  );
-}
-
-/** A profile's opening statement. */
-export function ProfileIntro({ children }: { children: React.ReactNode }) {
-  return (
-    <Reveal className={`${card} p-6 sm:p-8`}>
-      <p className="text-xl font-medium leading-normal text-ink">{children}</p>
     </Reveal>
   );
 }

@@ -1,15 +1,13 @@
 // Shared content from the client's website.docx.
 
-// Team summaries for the home page (Page 1 — Meet Our Team). Wording kept as supplied.
+// Team summaries for the home page, drawn from the client's website.docx. Each card lists four points so the three match.
 // Full profiles live in app/about/*Profile.tsx; approved chatbot facts in app/lib/chatbot/knowledge.ts.
 export type ProfessionalProfile = {
   slug: string; // also the anchor of the full profile on /about
   name: string;
   role: string;
   image: string | null;
-  bio: string[];
-  highlightsLead?: string;
-  highlights?: string[];
+  points: string[];
 };
 
 export const professionals: ProfessionalProfile[] = [
@@ -18,8 +16,11 @@ export const professionals: ProfessionalProfile[] = [
     name: "Aravind",
     role: "Counselling | Medical & Psychiatric Social Work",
     image: null, // [CONTENT NEEDED: photo]
-    bio: [
-      "Aravind holds an MSW and a Postgraduate Diploma in Health Science in Violence and Trauma from Auckland University of Technology. His professional background includes rehabilitation counselling, therapeutic care, child and family support and mental-health-related work.",
+    points: [
+      "MSW and Postgraduate Diploma in Health Science in Violence and Trauma",
+      "Auckland University of Technology",
+      "Rehabilitation counselling and therapeutic care",
+      "Child and family support and mental-health-related work",
     ],
   },
   {
@@ -27,21 +28,24 @@ export const professionals: ProfessionalProfile[] = [
     name: "Jyoti Varma",
     role: "Counselling | M.A. Psychology | Yoga",
     image: null, // [CONTENT NEEDED: photo]
-    bio: ["Jyoti has an M.A. in Psychology and extensive experience in rehabilitation counselling and online psychological and counselling support."],
-    highlightsLead: "She has also completed:",
-    highlights: ["Diploma in Psychology and Counselling — The Career Academy", "500-Hour International Yoga Teacher Training"],
+    points: [
+      "M.A. in Psychology",
+      "Rehabilitation counselling and online psychological and counselling support",
+      "Diploma in Psychology and Counselling — The Career Academy",
+      "500-Hour International Yoga Teacher Training",
+    ],
   },
   {
     slug: "lekha-sarojini-amma",
     name: "Lekha Sarojini Amma",
     role: "Yoga & Naturopathy",
     image: null, // [CONTENT NEEDED: photo]
-    bio: [
-      "Lekha has more than 20 years of yoga teaching experience and has taught more than 500 students, including younger and older adults. Her experience includes yoga postures, breathing practices, meditation and relaxation.",
-      "She also has qualifications in yoga, meditation, yoga therapy and naturopathy-related studies.",
+    points: [
+      "More than 20 years of yoga teaching experience",
+      "More than 500 students, including younger and older adults",
+      "500-Hour International Yoga Teacher Training",
+      "Gold Medalist — Diploma in Naturopathy",
     ],
-    highlightsLead: "Additional qualifications:",
-    highlights: ["500-Hour International Yoga Teacher Training", "Gold Medalist — Diploma in Naturopathy"],
   },
 ];
 

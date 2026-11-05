@@ -7,19 +7,14 @@ export type CounsellingService = {
   title: string;
   /** Opening line(s) from the client document. */
   description: string;
-  /** Optional label shown above the bullet list. */
-  listLabel?: string;
-  points?: string[];
-  /** Professional-experience references from the client document, shown in their own panel. */
-  experience?: string[];
+  points: string[];
 };
 
 export const counsellingServices: CounsellingService[] = [
   {
     slug: "individual",
     title: "Individual Counselling",
-    description: "Support for people experiencing emotional, personal or everyday life difficulties.",
-    listLabel: "Areas may include:",
+    description: "Support for emotional, personal or everyday life difficulties:",
     points: [
       "Stress",
       "Emotional difficulties",
@@ -55,8 +50,8 @@ export const counsellingServices: CounsellingService[] = [
       "Relationship difficulties within families",
       "Emotional concerns affecting family relationships",
       "Major changes within the family",
+      "Aravind’s experience: case management and family-therapy-related work",
     ],
-    experience: ["Aravind’s rehabilitation work included case management and family-therapy-related responsibilities."],
   },
   {
     slug: "parenting",
@@ -69,9 +64,7 @@ export const counsellingServices: CounsellingService[] = [
       "Family relationships",
       "Parenting stress",
       "Supporting children through difficult experiences",
-    ],
-    experience: [
-      "Aravind’s New Zealand therapeutic-care experience included working with children and families, trauma-informed care, psychoeducation and self-regulation support.",
+      "Aravind’s experience: trauma-informed care, psychoeducation and self-regulation support",
     ],
   },
   {
@@ -109,10 +102,14 @@ export const counsellingServices: CounsellingService[] = [
   {
     slug: "rehabilitation",
     title: "Rehabilitation & Psychosocial Support",
-    description: "Both Aravind and Jyoti have substantial rehabilitation backgrounds.",
-    experience: [
-      "Jyoti’s work included individual and group counselling, psychosocial rehabilitation planning, psychoeducation and independent-living support.",
-      "Aravind also worked as a Rehabilitation Counsellor within a mental-health rehabilitation setting.",
+    description: "Support including:",
+    points: [
+      "Both Aravind and Jyoti have substantial rehabilitation backgrounds",
+      "Individual and group counselling",
+      "Psychosocial rehabilitation planning",
+      "Psychoeducation",
+      "Independent-living support",
+      "Rehabilitation counselling in a mental-health rehabilitation setting",
     ],
   },
 ];

@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowRightIcon, CaretDownIcon, CheckCircleIcon, LockKeyIcon, SpinnerGapIcon, WarningCircleIcon } from "@phosphor-icons/react";
-import { btn, btnArrow, card, formError, formHint, formInput, formLabel, formSelect, formTextarea, h2, h4, lead, textLink } from "../components/ui/styles";
+import { CaretDownIcon, CheckCircleIcon, LockKeyIcon, SpinnerGapIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { btn, card, cardPad, formError, formHint, formInput, formLabel, formSelect, formTextarea, h2, h4, lead, textLink } from "../components/ui/styles";
 
 // Booking form options, exactly as supplied in the client's website.docx (Page 4 — Contact & Booking → Booking Form).
 const serviceOptions = [
@@ -52,14 +52,14 @@ const fieldOrder = ["name", "age", "phone", "email", "service"];
 
 function Fieldset({ step, legend, hint, children }: { step: number; legend: string; hint?: string; children: React.ReactNode }) {
   return (
-    <div className="border-t border-line pt-8 first:border-t-0 first:pt-0">
+    <div className="border-t border-line pt-7 first:border-t-0 first:pt-0">
       <fieldset className="m-0 min-w-0 border-0 p-0">
         <legend className="flex items-center gap-3 p-0">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-[0.9375rem] font-semibold text-white">{step}</span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line-strong text-sm text-ink">{step}</span>
           <span className={`${h4} text-ink`}>{legend}</span>
         </legend>
         {hint && <p className="mt-2 text-[0.9375rem] text-muted sm:pl-11">{hint}</p>}
-        <div className="mt-6 space-y-5">{children}</div>
+        <div className="mt-5 space-y-5">{children}</div>
       </fieldset>
     </div>
   );
@@ -69,7 +69,7 @@ function SelectWrap({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative">
       {children}
-      <CaretDownIcon size={16} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
+      <CaretDownIcon size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
     </div>
   );
 }
@@ -186,10 +186,10 @@ function Form({ presetService, presetProfessional }: { presetService: string; pr
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
-        className={`${card} p-7 sm:p-12`}
+        className={`${card} ${cardPad}`}
         role="status"
       >
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-tint text-primary-deep">
           <CheckCircleIcon size={36} weight="light" aria-hidden />
         </span>
         <h3 className={`${h2} mt-7 text-ink`}>Request received</h3>
@@ -210,11 +210,11 @@ function Form({ presetService, presetProfessional }: { presetService: string; pr
   }
 
   return (
-    <div ref={rootRef} className={`${card} p-6 sm:p-10`}>
-      <p className="mb-8 text-[0.9375rem] text-muted">
+    <div ref={rootRef} className={`${card} ${cardPad}`}>
+      <p className="mb-7 text-[0.9375rem] text-muted">
         Fields marked <span className="text-primary">*</span> are required.
       </p>
-      <form onSubmit={handleSubmit} onChange={handleChange} className="space-y-8" noValidate>
+      <form onSubmit={handleSubmit} onChange={handleChange} className="space-y-7" noValidate>
         <Fieldset step={1} legend="Personal Information">
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
@@ -347,7 +347,7 @@ function Form({ presetService, presetProfessional }: { presetService: string; pr
             {sessionTypes.map((t) => (
               <label
                 key={t}
-                className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-line-strong bg-surface px-4 py-3 text-ink transition-[border-color,background-color,box-shadow] duration-200 hover:border-primary-soft has-[:checked]:border-primary has-[:checked]:bg-tint has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-primary-soft/20"
+                className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-line-strong bg-surface px-4 py-3 text-ink transition-[border-color,background-color,box-shadow] duration-200 hover:border-subtle has-[:checked]:border-primary has-[:checked]:bg-tint has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-primary/15"
               >
                 <input type="radio" name="sessionType" value={t} className="h-4.5 w-4.5 shrink-0 cursor-pointer accent-primary" />
                 <span>{t}</span>
@@ -358,7 +358,7 @@ function Form({ presetService, presetProfessional }: { presetService: string; pr
 
         <Fieldset step={4} legend="Message">
           <div>
-            <label className={formLabel} htmlFor="book-message">
+            <label className="sr-only" htmlFor="book-message">
               Message
             </label>
             <textarea id="book-message" name="message" className={formTextarea} rows={4} maxLength={1500} placeholder={messagePlaceholder} />
@@ -373,11 +373,10 @@ function Form({ presetService, presetProfessional }: { presetService: string; pr
           </div>
         )}
 
-        <div className="border-t border-line pt-8">
+        <div className="border-t border-line pt-7">
           <button type="submit" disabled={submitting} className={`${btn.primary} w-full sm:w-auto sm:px-10`}>
             {submitting && <SpinnerGapIcon size={18} className="animate-spin motion-reduce:animate-none" aria-hidden />}
             {submitting ? "Sending…" : "Request an Appointment"}
-            {!submitting && <ArrowRightIcon size={16} className={btnArrow} aria-hidden />}
           </button>
           <p className="mt-4 flex items-center gap-2 text-sm text-muted">
             <LockKeyIcon size={16} aria-hidden className="shrink-0 text-primary" /> Your details are kept confidential.

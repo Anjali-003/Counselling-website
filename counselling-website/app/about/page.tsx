@@ -1,5 +1,4 @@
 import CtaBand from "../components/ui/CtaBand";
-import PageHero from "../components/ui/PageHero";
 import AravindProfile from "./AravindProfile";
 import JyotiProfile from "./JyotiProfile";
 import LekhaProfile from "./LekhaProfile";
@@ -15,7 +14,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHero crumbs={[{ label: "About Us" }]} eyebrow="Who we are" title="About Us" />
+      <h1 className="sr-only">About Us</h1>
       <OurStory />
       <AravindProfile />
       <JyotiProfile />

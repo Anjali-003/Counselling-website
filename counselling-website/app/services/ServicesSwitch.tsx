@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { CaretDownIcon, ChatsCircleIcon, PersonSimpleTaiChiIcon } from "@phosphor-icons/react";
-import { card, cardHover, h3, rise, small, wrap } from "../components/ui/styles";
+import { card, cardHover, cardPad, h3, iconSage, iconWarm, rise, small, wrap } from "../components/ui/styles";
 import { counsellingServices } from "./counselling/counsellingContent";
-import { clearHash, goToHash, takeQuiet, useHash } from "./useHash";
+import { clearHash, goToHash, useHash } from "./useHash";
 import { yogaServices } from "./yoga/yogaContent";
 
 type Tab = "counselling" | "yoga";
@@ -40,11 +40,10 @@ export default function ServicesSwitch({ counselling, yoga }: { counselling: Rea
   const wanted = tabFor(hash);
   if (wanted && wanted !== open) setOpen(wanted);
 
-  // Keep the cards in view above the details; a link to one yoga service goes straight to it.
+  // Choosing a card keeps both cards in view above the details; a link to one service goes straight to it.
   useEffect(() => {
-    if (takeQuiet() || !tabFor(hash)) return;
-    const toCards = counsellingIds.has(hash) || hash === "yoga";
-    document.getElementById(toCards ? "service-cards" : hash)?.scrollIntoView();
+    if (!tabFor(hash)) return;
+    document.getElementById(hash === "counselling" || hash === "yoga" ? "service-cards" : hash)?.scrollIntoView();
   }, [hash]);
 
   function choose(id: Tab) {
@@ -69,15 +68,15 @@ export default function ServicesSwitch({ counselling, yoga }: { counselling: Rea
                 onClick={() => choose(c.id)}
                 aria-expanded={active}
                 aria-controls={`${c.id}-details`}
-                className={`${card} ${cardHover} grid cursor-pointer items-center gap-6 p-6 text-left sm:grid-cols-[9rem_minmax(0,1fr)] sm:p-8 ${active ? "ring-2 ring-primary" : ""}`}
+                className={`${card} ${cardHover} ${cardPad} flex cursor-pointer flex-col gap-5 text-left ${active ? "ring-1 ring-primary" : ""}`}
               >
-                <span className="flex aspect-square w-28 items-center justify-center rounded-2xl bg-primary text-white sm:w-full">
-                  <c.icon size={64} weight="duotone" aria-hidden />
+                <span className={c.id === "yoga" ? iconSage : iconWarm}>
+                  <c.icon size={22} weight="light" aria-hidden />
                 </span>
                 <span className="block">
-                  <span className={`${h3} block text-ink sm:text-2xl`}>{c.title}</span>
-                  <span className={`${small} mt-2 block`}>{c.desc}</span>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-primary">
+                  <span className={`${h3} block text-ink`}>{c.title}</span>
+                  <span className={`${small} mt-2.5 block`}>{c.desc}</span>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-primary">
                     {c.cta}
                     <CaretDownIcon size={15} className={`transition-transform duration-300 ease-calm ${active ? "rotate-180" : ""}`} aria-hidden />
                   </span>

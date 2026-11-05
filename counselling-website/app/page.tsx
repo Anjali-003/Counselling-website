@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRightIcon, ChatsCircleIcon, PersonSimpleTaiChiIcon, SealCheckIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRightIcon, ChatsCircleIcon, PersonSimpleTaiChiIcon } from "@phosphor-icons/react/dist/ssr";
 import { professionals } from "./lib/data";
 import { bookingHref } from "./lib/site";
 import ChatButton from "./components/chat/ChatButton";
@@ -8,7 +8,7 @@ import CtaBand from "./components/ui/CtaBand";
 import Monogram from "./components/ui/Monogram";
 import Reveal from "./components/ui/Reveal";
 import SectionHeading from "./components/ui/SectionHeading";
-import { btn, btnArrow, bullet, card, cardHover, display, h3, h4, iconTile, lead, linkArrow, rise, section, small, wrap } from "./components/ui/styles";
+import { btn, bullet, card, cardHover, cardPad, display, h3, h4, heroTop, iconSage, iconWarm, lead, linkArrow, rise, section, small, wrap } from "./components/ui/styles";
 
 // Copy on this page is from the client's website.docx (Page 1 — Home). Wording kept as supplied.
 const offers = [
@@ -44,26 +44,24 @@ export default function Home() {
   return (
     <>
       {/* Hero + chatbot. Its entrance is CSS only: the hero and chatbot must be visible before any JavaScript loads. */}
-      <section className={`${wrap} pb-6 pt-14 sm:pt-20`}>
+      <section className={`${wrap} ${heroTop}`}>
         <div className="mx-auto max-w-4xl text-center">
           <h1 className={`${display} ${rise} text-ink`}>
-            Counselling &amp; Yoga for{" "}
-            <span className="rounded-2xl bg-primary box-decoration-clone px-3 text-white">Emotional Wellbeing</span> and a Healthier Life
+            Counselling &amp; Yoga for Emotional Wellbeing and a Healthier Life
           </h1>
-          <p className={`${lead} ${rise} mx-auto mt-6 max-w-2xl [animation-delay:100ms]`}>
+          <p className={`${lead} ${rise} mx-auto mt-5 max-w-2xl [animation-delay:100ms]`}>
             A supportive space to understand yourself, work through life’s challenges and move towards emotional wellbeing, healthier
             relationships and personal growth.
           </p>
         </div>
 
-        <div className={`${rise} mt-12 [animation-delay:200ms]`}>
+        <div className={`${rise} mt-10 [animation-delay:200ms]`}>
           <HomeChat />
         </div>
 
         <div className={`${rise} mx-auto mt-10 flex max-w-3xl flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap [animation-delay:300ms]`}>
           <Link href={bookingHref()} className={btn.primary}>
             Book a Session
-            <ArrowRightIcon size={16} className={btnArrow} aria-hidden />
           </Link>
           <ChatButton className={btn.outline} />
           <Link href="/services" className={btn.outline}>
@@ -78,14 +76,14 @@ export default function Home() {
           <SectionHeading title="What We Offer" />
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
             {offers.map((o, i) => (
-              <Reveal key={o.title} delay={i * 90} className={`${card} ${cardHover} grid items-center gap-6 p-6 sm:grid-cols-[10rem_minmax(0,1fr)] sm:p-8`}>
-                <span className="flex aspect-square w-32 items-center justify-center rounded-2xl bg-primary text-white sm:w-full">
-                  <o.icon size={72} weight="duotone" aria-hidden />
+              <Reveal key={o.title} delay={i * 90} className={`${card} ${cardHover} ${cardPad} flex flex-col gap-5`}>
+                <span className={i === 0 ? iconWarm : iconSage}>
+                  <o.icon size={22} weight="light" aria-hidden />
                 </span>
                 <div>
                   <h3 className={`${h3} text-ink`}>{o.title}</h3>
-                  <p className={`${small} mt-2`}>{o.desc}</p>
-                  <Link href={o.href} className={`${linkArrow} mt-4 text-[0.9375rem]`}>
+                  <p className={`${small} mt-2.5`}>{o.desc}</p>
+                  <Link href={o.href} className={`${linkArrow} mt-5 text-[0.9375rem]`}>
                     {o.cta}
                     <ArrowRightIcon size={15} aria-hidden />
                   </Link>
@@ -103,32 +101,22 @@ export default function Home() {
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
             {professionals.map((p, i) => (
               <Reveal key={p.slug} delay={i * 80}>
-                <Link href={`/about#${p.slug}`} className={`${card} ${cardHover} flex h-full flex-col p-6 sm:p-7`}>
+                <Link href={`/about#${p.slug}`} className={`${card} ${cardHover} ${cardPad} flex h-full flex-col`}>
                   <div className="flex items-center gap-4">
                     <Monogram name={p.name} image={p.image} className="h-14 w-14 shrink-0 rounded-full" textClass="text-lg" sizes="56px" />
                     <div className="min-w-0">
                       <h3 className={`${h4} text-ink`}>{p.name}</h3>
-                      <p className="mt-0.5 text-sm leading-snug text-primary">{p.role}</p>
+                      <p className="mt-1 text-sm leading-snug text-muted">{p.role}</p>
                     </div>
                   </div>
-                  <div className={`${small} mt-5 flex-1 space-y-3`}>
-                    {p.bio.map((para) => (
-                      <p key={para}>{para}</p>
+                  <ul className={`${small} mt-5 flex-1 space-y-2`}>
+                    {p.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2.5">
+                        <span className={bullet} aria-hidden />
+                        <span>{point}</span>
+                      </li>
                     ))}
-                    {p.highlights && (
-                      <div>
-                        <p className="font-medium text-ink">{p.highlightsLead}</p>
-                        <ul className="mt-2 space-y-1.5">
-                          {p.highlights.map((h) => (
-                            <li key={h} className="flex items-start gap-2.5">
-                              <span className={bullet} aria-hidden />
-                              <span>{h}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
+                  </ul>
                   <span className={`${linkArrow} mt-5 text-[0.9375rem]`}>
                     View profile <ArrowRightIcon size={15} aria-hidden />
                   </span>
@@ -139,7 +127,6 @@ export default function Home() {
           <div className="mt-10 text-center">
             <Link href="/about" className={btn.outline}>
               Learn More About Us
-              <ArrowRightIcon size={16} className={btnArrow} aria-hidden />
             </Link>
           </div>
         </div>
@@ -151,11 +138,8 @@ export default function Home() {
           <SectionHeading title="Why Choose Us" />
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {reasons.map((r, i) => (
-              <Reveal as="li" key={r} delay={(i % 3) * 70} className={`${card} flex items-center gap-4 p-5`}>
-                <span className={iconTile}>
-                  <SealCheckIcon size={22} aria-hidden />
-                </span>
-                <span className="text-[0.9375rem] font-medium leading-snug text-ink">{r}</span>
+              <Reveal as="li" key={r} delay={(i % 3) * 70} className={`${card} ${cardPad}`}>
+                <span className="leading-snug text-ink">{r}</span>
               </Reveal>
             ))}
           </ul>

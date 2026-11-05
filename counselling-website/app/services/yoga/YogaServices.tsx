@@ -1,41 +1,41 @@
-import Reveal from "../../components/ui/Reveal";
-import SectionHeading from "../../components/ui/SectionHeading";
-import { card, h3, section, split, wrap } from "../../components/ui/styles";
-import ServiceIndex from "../ServiceIndex";
+import { FlowerLotusIcon } from "@phosphor-icons/react/dist/ssr";
+import { cardPad, h3, iconWarm, wrap } from "../../components/ui/styles";
 import YogaServiceCard from "./YogaServiceCard";
 import { yogaServices, yogaStyles } from "./yogaContent";
 
-const index = [...yogaServices.map((s) => ({ id: s.slug, label: s.title })), { id: "yoga-styles", label: yogaStyles.title }];
-
-/** Section B of the Services page: the 7 services with a quick-jump list beside them, then yoga styles. */
+/** Section B of the Services page: the 7 services as a grid of cards, then yoga styles. */
 export default function YogaServices() {
   return (
-    <>
-      <section id="yoga" className="scroll-mt-28 pt-8">
-        <div className={wrap}>
-          <div className={split}>
-            <ServiceIndex label="Yoga and wellbeing services" items={index} />
-            <div className={`${card} min-w-0 divide-y divide-line px-6 sm:px-8`}>
-              {yogaServices.map((s) => (
-                <YogaServiceCard key={s.slug} service={s} />
-              ))}
+    <section id="yoga" className="scroll-mt-28 pt-5">
+      <div className={wrap}>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {yogaServices.map((s) => (
+            <YogaServiceCard key={s.slug} service={s} />
+          ))}
+        </div>
+
+        <div id="yoga-styles" className={`${cardPad} mt-5 grid scroll-mt-28 items-center gap-5 rounded-card border border-terracotta/25 bg-terracotta/5 md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)]`}>
+          <div className="flex items-center gap-4">
+            <span className={iconWarm}>
+              <FlowerLotusIcon size={22} weight="light" aria-hidden />
+            </span>
+            <div>
+              <p className="text-sm text-muted">Lekha’s experience</p>
+              <h3 className={`${h3} text-ink`}>{yogaStyles.title}</h3>
             </div>
           </div>
+          <div>
+            <p className="text-[0.9375rem] leading-[1.6] text-ink/80">{yogaStyles.description}</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {yogaStyles.styles.map((name) => (
+                <li key={name} className="rounded-full border border-terracotta/25 bg-surface px-3 py-1 text-sm text-ink">
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </section>
-
-      <section id="yoga-styles" className={`${section} scroll-mt-20`}>
-        <div className={wrap}>
-          <SectionHeading eyebrow="Lekha’s experience" title={yogaStyles.title} intro={yogaStyles.description} />
-          <ul className="mt-10 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
-            {yogaStyles.styles.map((name, i) => (
-              <Reveal as="li" key={name} delay={i * 70} className={`${card} flex items-center justify-center px-4 py-9 text-center`}>
-                <span className={`${h3} text-ink`}>{name}</span>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

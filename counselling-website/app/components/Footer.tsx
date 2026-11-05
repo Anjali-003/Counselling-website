@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  ArrowRightIcon,
   ClockIcon,
   EnvelopeSimpleIcon,
   FacebookLogoIcon,
@@ -15,7 +14,7 @@ import {
 import { bookingHref, site } from "../lib/site";
 import Logo from "./ui/Logo";
 import Pending from "./ui/Pending";
-import { btn, btnArrow, card, wrap } from "./ui/styles";
+import { btn, wrap } from "./ui/styles";
 
 const linkCls = "text-[0.9375rem] text-muted transition-colors duration-200 hover:text-primary";
 const headingCls = "mb-5 text-[0.9375rem] font-semibold text-ink";
@@ -86,10 +85,9 @@ export default function Footer() {
     .map((k) => ({ ...socialIcons[k], href: social[k] as string }));
 
   return (
-    <footer className="mt-auto pb-4 text-muted sm:pb-6">
+    <footer className="mt-auto border-t border-line text-muted">
       <div className={wrap}>
-        <div className={`${card} px-6 sm:px-10`}>
-        <div className="grid gap-12 py-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr] lg:gap-16 lg:py-12">
+        <div className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr] lg:gap-16">
           {/* Brand */}
           <div className="max-w-sm md:col-span-2 lg:col-span-1">
             <Logo />
@@ -98,7 +96,6 @@ export default function Footer() {
             </p>
             <Link href={bookingHref()} className={`${btn.primarySm} mt-7`}>
               Book a Session
-              <ArrowRightIcon size={15} className={btnArrow} aria-hidden />
             </Link>
           </div>
 
@@ -191,7 +188,6 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-        </div>
         </div>
       </div>
     </footer>

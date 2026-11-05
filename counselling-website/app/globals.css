@@ -2,29 +2,33 @@
 
 /* Design tokens — HRLLEKHA CREATIONS.
    Component styling lives in Tailwind utilities (see app/components/ui/styles.ts).
-   One neutral page colour, white cards, black actions and a single green accent. */
+   Warm cream page, white cards, terracotta actions and sage accents. */
 @theme {
-  --color-ink: #0b1014; /* text, primary buttons */
-  --color-primary: #04705a; /* the one accent: solid tiles, links, highlights (≈ 6:1 on white) */
-  --color-primary-deep: #03563f; /* link hover */
-  --color-primary-soft: #9fdccb; /* logo */
-  --color-tint: #e3f6f0; /* icon tiles, highlights */
-  --color-canvas: #f3f4f3; /* page background */
+  --color-ink: #2a2825; /* headings, body text */
+  --color-canvas: #f9f6f0; /* page background */
   --color-surface: #ffffff; /* cards */
-  --color-muted: #3f4852; /* secondary text (≈ 9:1 on white) */
-  --color-subtle: #6b7480; /* placeholders */
-  --color-line: #dcdfe2;
-  --color-line-strong: #aeb5bb;
-  --color-danger: #c0392b;
+  --color-cream: #faf7f2; /* text on terracotta */
+  --color-terracotta: #c86d51; /* primary actions, counselling */
+  --color-terracotta-deep: #b25a40; /* hover */
+  --color-sage: #6b8e7b; /* yoga, soft fills */
+  --color-amber: #d99b56; /* bullets */
+  --color-primary: #4e6b5b; /* deep sage: links and small text, where terracotta is too light to read */
+  --color-primary-deep: #3d5548; /* link hover */
+  --color-tint: #e9eeeb; /* avatars, quiet highlights */
+  --color-muted: #6e6a63; /* secondary text */
+  --color-subtle: #7a756c; /* placeholders */
+  --color-line: #e2ddd4;
+  --color-line-strong: #cfc8bb;
+  --color-danger: #b5392a;
 
   /* Admin panel only — keep stable */
   --color-sage: #7a9e7e;
   --color-sage-light: #a8c5aa;
 
-  --shadow-card: 0 1px 3px rgb(15 20 25 / 0.1), 0 6px 16px -8px rgb(15 20 25 / 0.14);
-  --shadow-lift: 0 10px 25px -8px rgb(15 20 25 / 0.14), 0 4px 8px -4px rgb(15 20 25 / 0.08);
+    --shadow-card: 0 1px 2px rgb(42 40 37 / 0.05);
+  --shadow-lift: 0 18px 30px -18px rgb(42 40 37 / 0.22);
 
-  --radius-card: 1.5rem;
+  --radius-card: 1.75rem;
 
   --ease-calm: cubic-bezier(0.32, 0.72, 0, 1);
 
@@ -38,6 +42,7 @@
 }
 
 @theme inline {
+  --font-serif: var(--font-newsreader), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 

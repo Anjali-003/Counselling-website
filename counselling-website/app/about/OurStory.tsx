@@ -1,6 +1,6 @@
 import Reveal from "../components/ui/Reveal";
 import SectionHeading from "../components/ui/SectionHeading";
-import { body, card, section, wrap } from "../components/ui/styles";
+import { body, heroTop, wrap } from "../components/ui/styles";
 
 // Our Story, as supplied in the client's website.docx (Page 3 — About Us). Wording kept exactly.
 // The first paragraph is split only so its opening sentence can be set larger; read together it is unchanged.
@@ -18,17 +18,17 @@ export default function OurStory() {
   const [rest, aim, whole] = story.paragraphs;
 
   return (
-    <section id="our-story" aria-labelledby="our-story-title" className={`${section} scroll-mt-20`}>
+    <section id="our-story" aria-labelledby="our-story-title" className={`${heroTop} scroll-mt-20`}>
       <div className={wrap}>
         <SectionHeading id="our-story-title" title={story.title} />
 
-        <Reveal className={`${card} mx-auto mt-10 max-w-3xl p-6 sm:p-10`}>
+        <Reveal className="mx-auto mt-10 max-w-2xl text-center">
           <p>
-            <span className="block text-2xl font-semibold leading-snug tracking-[-0.01em] text-ink">{story.lead}</span>{" "}
+            <span className="block font-serif text-[1.75rem] leading-[1.3] text-primary-deep sm:text-[2rem]">{story.lead}</span>{" "}
             <span className={`${body} mt-4 block`}>{rest}</span>
           </p>
           <p className={`${body} mt-4`}>{aim}</p>
-          <p className="mt-6 border-t border-line pt-6 font-medium leading-[1.6] text-ink">{whole}</p>
+          <p className="mt-8 border-t border-line pt-8 font-serif text-[1.375rem] leading-[1.45] text-ink">{whole}</p>
         </Reveal>
       </div>
     </section>

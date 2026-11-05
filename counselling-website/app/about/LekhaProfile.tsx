@@ -1,5 +1,4 @@
-import { BriefcaseIcon, CertificateIcon } from "@phosphor-icons/react/dist/ssr";
-import { ChipList, CredentialList, ProfileIntro, ProfilePanel, ProfileSection, ProfileText } from "./ProfileSection";
+import { ChipList, CredentialList, ProfilePanel, ProfileSection, ProfileText } from "./ProfileSection";
 
 // Lekha Sarojini Amma's profile, as supplied in the client's website.docx (Page 3 — About Us → Lekha Sarojini Amma).
 // Wording kept exactly. Mirrors AravindProfile.tsx and JyotiProfile.tsx. Self-contained on purpose: app/lib/data.ts and
@@ -40,14 +39,13 @@ const profile = {
 export default function LekhaProfile() {
   return (
     <ProfileSection id="lekha-sarojini-amma" titleId="lekha-title" name={profile.name} role={profile.role} image={profile.image}>
-      <ProfileIntro>{profile.intro}</ProfileIntro>
-
-      <ProfilePanel icon={CertificateIcon} title="Qualifications">
+      <ProfilePanel title="Qualifications">
         <CredentialList items={profile.qualifications} />
       </ProfilePanel>
 
-      <ProfilePanel icon={BriefcaseIcon} title="Experience">
-        <ProfileText>{profile.experienceLead}</ProfileText>
+      <ProfilePanel title="Experience">
+        <ProfileText>{profile.intro}</ProfileText>
+        <ProfileText className="mt-5">{profile.experienceLead}</ProfileText>
         <ChipList items={profile.experience} className="mt-4" />
       </ProfilePanel>
     </ProfileSection>

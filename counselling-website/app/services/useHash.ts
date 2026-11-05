@@ -2,11 +2,10 @@
 
 import { useSyncExternalStore } from "react";
 
-// The URL hash decides which service is open, so links like /services#family keep working.
+// The URL hash decides which details are open, so links like /services#family keep working.
 
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
-let quiet = false;
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
@@ -31,13 +30,6 @@ export function useHash() {
   );
 }
 
-/** Updates the hash without moving the page: for choosing a service from a list already on screen. */
-export function selectQuietly(id: string) {
-  quiet = true;
-  window.history.replaceState(window.history.state, "", `#${id}`);
-  emit();
-}
-
 /** Sets the hash as a normal step in history, so the back button returns to the previous choice. */
 export function goToHash(id: string) {
   window.history.pushState(window.history.state, "", `#${id}`);
@@ -48,11 +40,4 @@ export function goToHash(id: string) {
 export function clearHash() {
   window.history.replaceState(window.history.state, "", window.location.pathname);
   emit();
-}
-
-/** True once after selectQuietly, so the caller can skip scrolling. */
-export function takeQuiet() {
-  const was = quiet;
-  quiet = false;
-  return was;
 }

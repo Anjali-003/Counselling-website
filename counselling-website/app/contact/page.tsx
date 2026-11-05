@@ -10,16 +10,18 @@ import {
 import { faqs } from "../lib/data";
 import { site } from "../lib/site";
 import Accordion from "../components/ui/Accordion";
-import PageHero from "../components/ui/PageHero";
 import Pending from "../components/ui/Pending";
 import SectionHeading from "../components/ui/SectionHeading";
-import { card, h4, iconTile, section, split, stickyColumn, textLink, wrap } from "../components/ui/styles";
+import { card, cardPad, h4, heroTop, iconWarm, section, textLink, wrap } from "../components/ui/styles";
 import BookingForm from "./BookingForm";
 
 export const metadata = {
   title: "Contact & Booking – HRLLEKHA CREATIONS",
   description: "Request an appointment for counselling or yoga, contact us by WhatsApp, phone or email, and read our FAQs.",
 };
+
+// The form, contact options and FAQ share one width, so their edges line up down the page.
+const column = "mx-auto w-full max-w-3xl";
 
 type ContactOption = {
   icon: typeof PhoneIcon;
@@ -70,22 +72,21 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHero
-        crumbs={[{ label: "Contact & Booking" }]}
-        eyebrow="Contact & Booking"
-        title="Talk to Us"
-        intro="Whether you are looking for counselling, relationship support, family support, emotional wellbeing guidance or yoga, contact us and we will help guide you towards the appropriate service."
-      />
+      <h1 className="sr-only">Talk to Us</h1>
 
-      <section id="booking" className={`${section} scroll-mt-20`}>
-        <div className={`${wrap} ${split}`}>
+      <section id="booking" className={`${heroTop} scroll-mt-20`}>
+        <div className={wrap}>
           <SectionHeading
             title="Booking Form"
-            intro="This is a request, not a confirmed booking. We will get back to you to confirm availability."
-            align="left"
-            className={stickyColumn}
+            intro={
+              <>
+                Whether you are looking for counselling, relationship support, family support, emotional wellbeing guidance or yoga, contact us
+                and we will help guide you towards the appropriate service.
+                <span className="mt-3 block">This is a request, not a confirmed booking. We will get back to you to confirm availability.</span>
+              </>
+            }
           />
-          <div className="min-w-0">
+          <div className={`${column} mt-10`}>
             <Suspense fallback={null}>
               <BookingForm />
             </Suspense>
@@ -96,11 +97,11 @@ export default function ContactPage() {
       <section id="contact-options" className={`${section} scroll-mt-20`}>
         <div className={wrap}>
           <SectionHeading title="Contact Options" />
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className={`${column} mt-10 grid gap-5 sm:grid-cols-2`}>
             {[...visible, ...centre].map(({ icon: I, label, value, href, external, note }) => (
-              <li key={label} className={`${card} p-6`}>
-                <span className={iconTile}>
-                  <I size={22} aria-hidden />
+              <li key={label} className={`${card} ${cardPad}`}>
+                <span className={iconWarm}>
+                  <I size={22} weight="light" aria-hidden />
                 </span>
                 <h3 className={`${h4} mt-5 text-ink`}>{label}</h3>
                 <p className="mt-1 break-words text-[0.9375rem] text-muted">
@@ -123,9 +124,11 @@ export default function ContactPage() {
       </section>
 
       <section id="faq" className={`${section} scroll-mt-20`}>
-        <div className={`${wrap} ${split}`}>
-          <SectionHeading align="left" title="FAQ" className={stickyColumn} />
-          <Accordion items={faqs} defaultOpen={0} />
+        <div className={wrap}>
+          <SectionHeading title="FAQ" />
+          <div className={`${column} mt-10`}>
+            <Accordion items={faqs} defaultOpen={0} />
+          </div>
         </div>
       </section>
     </>

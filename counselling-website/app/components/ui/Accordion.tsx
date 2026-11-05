@@ -12,7 +12,7 @@ export default function Accordion({ items, defaultOpen = null }: { items: Item[]
   const base = useId();
 
   return (
-    <div className="divide-y divide-line rounded-card border border-line bg-surface px-5 shadow-card sm:px-7">
+    <div className="divide-y divide-line border-y border-line">
       {items.map((item, i) => {
         const isOpen = open === i;
         const btnId = `${base}-q${i}`;
@@ -31,7 +31,7 @@ export default function Accordion({ items, defaultOpen = null }: { items: Item[]
                 <span>{item.q}</span>
                 <span
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ease-calm ${
-                    isOpen ? "rotate-45 border-ink bg-ink text-white" : "border-line-strong text-ink group-hover:border-ink"
+                    isOpen ? "rotate-45 border-ink text-ink" : "border-line-strong text-ink group-hover:border-ink"
                   }`}
                   aria-hidden
                 >

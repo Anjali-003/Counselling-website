@@ -40,5 +40,5 @@ const serviceIcons: Record<string, Icon> = {
 
 export function ServiceIcon({ slug, size = 22, className }: { slug: string; size?: number; className?: string }) {
   const I = serviceIcons[slug] ?? LeafIcon;
-  return <I size={size} className={className} aria-hidden />;
+  return <I size={size} weight="light" className={className} aria-hidden />;
 }

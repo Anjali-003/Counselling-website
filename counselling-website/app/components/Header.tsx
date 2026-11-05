@@ -4,10 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { ArrowRightIcon, ListIcon, XIcon } from "@phosphor-icons/react";
+import { ListIcon, XIcon } from "@phosphor-icons/react";
 import { bookingHref } from "../lib/site";
 import Logo from "./ui/Logo";
-import { btn, btnArrow, wrap } from "./ui/styles";
+import { btn, wrap } from "./ui/styles";
 
 type NavItem = { label: string; href: string };
 
@@ -65,13 +65,11 @@ export default function Header() {
       </a>
 
       <header
-        className="sticky top-3 z-40 mt-3 sm:top-4 sm:mt-4"
+        className={`sticky top-0 z-40 border-b bg-canvas/90 backdrop-blur-md transition-colors duration-300 ${scrolled ? "border-line" : "border-transparent"}`}
       >
         <div className={wrap}>
           <div
-            className={`flex h-[4.5rem] items-center justify-between gap-6 rounded-card bg-surface/95 px-4 backdrop-blur-md transition-shadow duration-300 sm:px-7 ${
-              scrolled ? "shadow-lift" : "shadow-card"
-            }`}
+            className="flex h-[4.5rem] items-center justify-between gap-6"
           >
           <Logo />
 
@@ -84,14 +82,14 @@ export default function Header() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={`relative whitespace-nowrap rounded-full px-4 py-2 text-[0.9375rem] transition-colors duration-200 ${
-                    active ? "font-medium text-white" : "text-muted hover:text-ink"
+                    active ? "text-ink" : "text-muted hover:text-ink"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="nav-active"
                       transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                      className="absolute inset-0 rounded-full bg-primary"
+                      className="absolute inset-x-4 bottom-0.5 h-px bg-terracotta"
                       aria-hidden
                     />
                   )}
@@ -175,7 +173,6 @@ export default function Header() {
           <div className="border-t border-line p-5">
             <Link href={bookingHref()} onClick={close} className={`${btn.primary} w-full`}>
               Book a Session
-              <ArrowRightIcon size={16} className={btnArrow} aria-hidden />
             </Link>
           </div>
         </div>

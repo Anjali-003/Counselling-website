@@ -7,6 +7,12 @@ import { useChatContext } from "./ChatProvider";
 
 export const HOME_CHAT_INPUT_ID = "home-chat-input";
 
+/** Brings the chatbot into view with the cursor ready in its input. */
+export function focusHomeChat() {
+  document.getElementById("chat")?.scrollIntoView({ block: "center" });
+  document.getElementById(HOME_CHAT_INPUT_ID)?.focus({ preventScroll: true });
+}
+
 /**
  * Large inline chat that lives inside the homepage hero. Starts as a prompt box with quick replies and
  * grows into the full conversation once the visitor sends a message.
@@ -18,6 +24,11 @@ export default function HomeChat() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const hasUserMessage = messages.some((m) => m.role === "user");
+
+  // Arriving from another page's chat button (/#chat).
+  useEffect(() => {
+    if (window.location.hash === "#chat") focusHomeChat();
+  }, []);
 
   // Tell the floating launcher to step aside while this section is on screen.
   useEffect(() => {
@@ -44,8 +55,8 @@ export default function HomeChat() {
   }
 
   return (
-    <div ref={rootRef} className="mx-auto w-full max-w-3xl">
-      <h2 className="mb-5 text-center text-xl font-semibold text-ink sm:text-2xl">How Can We Help You Today?</h2>
+    <div ref={rootRef} id="chat" className="mx-auto w-full max-w-3xl">
+      <h2 className="mb-5 text-center font-serif text-2xl font-normal text-ink sm:text-[1.75rem]">How Can We Help You Today?</h2>
 
       <div className="overflow-hidden rounded-card border border-line bg-surface shadow-lift transition-shadow duration-300 focus-within:ring-2 focus-within:ring-primary/25">
         {/* Conversation: collapsed until the first message, then grows open */}
@@ -84,7 +95,7 @@ export default function HomeChat() {
             onClick={submit}
             disabled={loading || !draft.trim()}
             aria-label="Send message"
-            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-ink text-white transition-all duration-300 hover:bg-ink/85 active:scale-95 disabled:cursor-default disabled:opacity-50 sm:h-12 sm:w-12"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-terracotta text-cream transition-all duration-300 hover:bg-terracotta-deep active:scale-95 disabled:cursor-default disabled:opacity-50 sm:h-12 sm:w-12"
           >
             <ArrowUpIcon size={20} weight="bold" aria-hidden />
           </button>
@@ -106,12 +117,12 @@ export default function HomeChat() {
           </button>
         </div>
       ) : (
-        <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+        <div className="mt-5 flex flex-wrap justify-center gap-2.5">
           <QuickReplies onSend={send} />
         </div>
       )}
 
-      <SafetyNote className="mx-auto mt-7 max-w-xl justify-center text-center" />
+      <SafetyNote className="mx-auto mt-6 max-w-xl justify-center text-center" />
     </div>
   );
 }

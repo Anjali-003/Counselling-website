@@ -19,7 +19,7 @@ export default function SiteChrome({
     <MotionConfig reducedMotion="user">
       <ChatProvider>
         {header}
-        <main id="main" tabIndex={-1} className="flex-1 outline-none">
+        <main id="main" tabIndex={-1} className="flex-1 pb-18 outline-none md:pb-24">
           {children}
         </main>
         {footer}
