@@ -3,10 +3,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CHAT_OPTIONS } from "./options";
 import { buildCta, decideRecommendation } from "./recommendations";
+import { FRESH_STATE } from "./state";
 import { detectTopic } from "./topics";
 
 const firstMessage = (content: string) =>
-  decideRecommendation({ topic: detectTopic(content), messages: [{ role: "user", content }], concern: false });
+  decideRecommendation({ topic: detectTopic([content]), messages: [{ role: "user", content }], concern: false, state: FRESH_STATE });
 
 test("each guided option leads straight to a professional and the booking form", () => {
   const guided = CHAT_OPTIONS.filter((o) => o.guide);

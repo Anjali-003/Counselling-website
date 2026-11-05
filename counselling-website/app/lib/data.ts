@@ -1,13 +1,15 @@
 // Shared content from the client's website.docx.
 
 // Team summaries for the home page, drawn from the client's website.docx. Each card lists four points so the three match.
-// Full profiles live in app/about/*Profile.tsx; approved chatbot facts in app/lib/chatbot/knowledge.ts.
+// Full profiles live in app/about/*Profile.tsx. `line` and `facts` are the approved chatbot facts, read by app/lib/chatbot/knowledge.ts.
 export type ProfessionalProfile = {
   slug: string; // also the anchor of the full profile on /about
   name: string;
   role: string;
   image: string | null;
   points: string[];
+  line: string; // one-line summary on the chatbot's card
+  facts: string[]; // given to the chatbot model
 };
 
 export const professionals: ProfessionalProfile[] = [
@@ -22,6 +24,13 @@ export const professionals: ProfessionalProfile[] = [
       "Rehabilitation counselling and therapeutic care",
       "Child and family support and mental-health-related work",
     ],
+    line: "Child and family support, trauma-informed care and rehabilitation counselling.",
+    facts: [
+      "Master of Social Work (MSW) and Bachelor of Social Work (BSW), School of Social Work, Roshni Nilaya, Mangalore.",
+      "Postgraduate Diploma in Health Science (Violence and Trauma), Auckland University of Technology, New Zealand (Pass with Merit).",
+      "Experience: rehabilitation counselling, therapeutic care, child and family support, trauma-informed support, psychoeducation, mental-health rehabilitation, family-related support.",
+      "Best suited topics: family, parenting, children, trauma-informed and rehabilitation support, relationships.",
+    ],
   },
   {
     slug: "jyoti-varma",
@@ -34,6 +43,12 @@ export const professionals: ProfessionalProfile[] = [
       "Diploma in Psychology and Counselling — The Career Academy",
       "500-Hour International Yoga Teacher Training",
     ],
+    line: "Counselling and emotional wellbeing, with experience in online psychological support and rehabilitation.",
+    facts: [
+      "M.A. and B.A. in Psychology; Diploma in Psychology and Counselling; Diploma in Special Education; 500-Hour International Yoga Teacher Training.",
+      "Experience: online consultant psychologist (Manochikitsa online platform); several years as Senior Rehabilitation Counsellor (individual and group counselling, psychosocial rehabilitation, psychoeducation, independent-living support).",
+      "Best suited topics: stress, emotional wellbeing, personal growth, life changes, individual and relationship counselling, rehabilitation and psychosocial support.",
+    ],
   },
   {
     slug: "lekha-sarojini-amma",
@@ -45,6 +60,13 @@ export const professionals: ProfessionalProfile[] = [
       "More than 500 students, including younger and older adults",
       "500-Hour International Yoga Teacher Training",
       "Gold Medalist — Diploma in Naturopathy",
+    ],
+    line: "Over 20 years teaching yoga, breathing, meditation and relaxation to beginners and older adults.",
+    facts: [
+      "More than 20 years of yoga teaching experience; has taught more than 500 students, younger and older adults.",
+      "500-Hour International Yoga Teacher Training; Gold Medalist, Diploma in Naturopathy; yoga therapy and meditation qualifications.",
+      "Styles: Hatha, Ashtanga, Kundalini, Kriya. Also breathing practices, meditation, relaxation, beginner yoga, yoga for older adults.",
+      "Best suited topics: yoga, breathing, meditation, relaxation, beginners, older adults.",
     ],
   },
 ];

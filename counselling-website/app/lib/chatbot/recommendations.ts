@@ -3,6 +3,7 @@ import { CHAT_CONFIG } from "./config";
 import { getProfessional } from "./knowledge";
 import { isGuidedOption } from "./options";
 import type { TopicId } from "./topics";
+import type { ChatState } from "./state";
 import type { ChatTurn, Cta, CtaProfessional } from "./types";
 
 // Service titles must be booking-form options or names that form maps onto them (app/contact/BookingForm.tsx).
@@ -53,8 +54,9 @@ export function decideRecommendation(input: {
   topic: TopicId;
   messages: ChatTurn[]; // includes the latest visitor message as the last item
   concern: boolean;
+  state: ChatState; // trusted (signed) state: how many AI replies so far, and when a card last appeared
 }): Recommendation | null {
-  const { topic, messages, concern } = input;
+  const { topic, messages, concern, state } = input;
   const latest = messages[messages.length - 1].content;
   const recentUserText = messages
     .filter((m) => m.role === "user")
@@ -62,17 +64,8 @@ export function decideRecommendation(input: {
     .map((m) => m.content)
     .join(" ");
 
-  const assistantIdx = messages
-    .map((m, i) => (m.role === "assistant" ? i : -1))
-    .filter((i) => i >= 0);
-  const assistantTurns = assistantIdx.length;
-
-  // how many assistant replies since the last one that showed a card
-  let lastSuggestedPos = -1;
-  assistantIdx.forEach((msgIdx, pos) => {
-    if (messages[msgIdx].suggested) lastSuggestedPos = pos;
-  });
-  const turnsSince = lastSuggestedPos === -1 ? Infinity : assistantTurns - 1 - lastSuggestedPos;
+  const assistantTurns = state.n;
+  const turnsSince = state.last === 0 ? Infinity : state.n - state.last;
 
   const explicitAsk = ASK_RE.test(latest);
   const needsHuman = concern || HIGH_RISK_RE.test(recentUserText);
