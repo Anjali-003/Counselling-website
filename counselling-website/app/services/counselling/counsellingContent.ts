@@ -1,5 +1,5 @@
 // Counselling services content, taken from the client's website.docx (Page 2 — A. Counselling Services).
-// Wording is kept as supplied. Edit here to change what appears on /services/counselling.
+// Wording is kept as supplied. Edit here to change the Counselling section of /services.
 
 export type CounsellingService = {
   /** Anchor id; also matches the slugs used by the home page links and service icons. */

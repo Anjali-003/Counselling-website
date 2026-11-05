@@ -12,7 +12,7 @@ export default function Accordion({ items, defaultOpen = null }: { items: Item[]
   const base = useId();
 
   return (
-    <div className="divide-y divide-border border-y border-border">
+    <div className="divide-y divide-line rounded-card bg-surface px-5 shadow-card sm:px-7">
       {items.map((item, i) => {
         const isOpen = open === i;
         const btnId = `${base}-q${i}`;
@@ -26,12 +26,12 @@ export default function Accordion({ items, defaultOpen = null }: { items: Item[]
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="group flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left text-[1.0625rem] font-medium text-charcoal transition-colors hover:text-brand-deep"
+                className="group flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left font-medium text-ink transition-colors hover:text-primary"
               >
                 <span>{item.q}</span>
                 <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                    isOpen ? "rotate-45 border-brand bg-brand text-white" : "border-border text-brand group-hover:border-brand-soft"
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ease-calm ${
+                    isOpen ? "rotate-45 border-ink bg-ink text-white" : "border-line-strong text-ink group-hover:border-ink"
                   }`}
                   aria-hidden
                 >
@@ -43,13 +43,13 @@ export default function Accordion({ items, defaultOpen = null }: { items: Item[]
               id={panelId}
               role="region"
               aria-labelledby={btnId}
-              className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none ${
+              className={`grid transition-[grid-template-rows] duration-500 ease-calm motion-reduce:transition-none ${
                 isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
               }`}
               inert={!isOpen}
             >
               <div className="overflow-hidden">
-                <p className="max-w-2xl pb-7 pr-12 leading-relaxed text-text-muted">
+                <p className="max-w-2xl pb-6 pr-12 leading-[1.7] text-muted">
                   <Pending value={item.a} fallback="Please get in touch and we will be happy to explain." />
                 </p>
               </div>

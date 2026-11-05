@@ -1,9 +1,11 @@
+import { bookingHref } from "../site";
 import { CHAT_CONFIG } from "./config";
 import { getProfessional } from "./knowledge";
+import { isGuidedOption } from "./options";
 import type { TopicId } from "./topics";
 import type { ChatTurn, Cta, CtaProfessional } from "./types";
 
-// Service titles MUST match the option values in app/booking/page.tsx.
+// Service titles must be booking-form options or names that form maps onto them (app/contact/BookingForm.tsx).
 type Target = { slugs: string[]; service: string };
 
 function targetFor(topic: TopicId, text: string): Target {
@@ -81,7 +83,7 @@ export function decideRecommendation(input: {
     target: targetFor(topic, recentUserText),
   });
 
-  if (explicitAsk) return make("direct");
+  if (explicitAsk || isGuidedOption(latest)) return make("direct");
   if (needsHuman) return turnsSince >= 2 ? make("direct") : null;
 
   if (
@@ -100,11 +102,6 @@ export function buildCta(rec: Recommendation): Cta {
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
     .map((p) => ({ slug: p.slug, name: p.name, title: p.title, line: p.line }));
 
-  const params = new URLSearchParams();
-  if (rec.target.service) params.set("service", rec.target.service);
-  if (professionals.length === 1) params.set("professional", professionals[0].name);
-  const qs = params.toString();
-
   const wa = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
   const waText = `Hello, I'd like to know more about ${rec.target.service || "your services"}${
     professionals.length === 1 ? ` with ${professionals[0].name}` : ""
@@ -113,7 +110,10 @@ export function buildCta(rec: Recommendation): Cta {
   return {
     mode: rec.mode,
     professionals,
-    bookingHref: qs ? `/booking?${qs}` : "/booking",
+    bookingHref: bookingHref({
+      service: rec.target.service,
+      professional: professionals.length === 1 ? professionals[0].name : undefined,
+    }),
     whatsappHref: wa ? `https://wa.me/${wa}?text=${encodeURIComponent(waText)}` : null,
   };
 }

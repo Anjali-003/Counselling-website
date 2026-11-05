@@ -1,12 +1,12 @@
 // Yoga & Wellbeing content, taken from the client's website.docx (Page 2 — B. Yoga & Wellbeing).
-// Wording is kept as supplied. Edit here to change what appears on /services/yoga.
+// Wording is kept as supplied. Edit here to change the Yoga & Wellbeing section of /services.
 
 export type YogaService = {
   /** Anchor id; also picks the service icon. */
   slug: string;
   title: string;
   description: string;
-  /** Existing booking-form option to pre-select (the form lists these names; see app/booking/page.tsx). */
+  /** Existing booking-form option to pre-select (the form lists these names; see app/contact/BookingForm.tsx). */
   bookingService: string;
   /** Extra anchor ids kept so older links (e.g. the home page's #older-adults) still land on this card. */
   aliases?: string[];

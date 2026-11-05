@@ -1,12 +1,12 @@
-// Central place for business details and imagery.
+// Central place for business details.
 // Every `null` below is content the practice has not supplied yet. The UI hides
 // or softens these gracefully — fill them in here and they appear site-wide.
 
 export const site = {
   name: "HRLLEKHA CREATIONS",
-  tagline: "Counselling & Wellbeing",
+  tagline: "Counselling & Yoga",
   description:
-    "A compassionate space for counselling, yoga and wellbeing. Supporting individuals, couples and families on their journey toward healing and growth.",
+    "A supportive space to understand yourself, work through life’s challenges and move towards emotional wellbeing, healthier relationships and personal growth.",
 
   contact: {
     address: null as string | null, // [CONTENT NEEDED: practice address]
@@ -26,14 +26,11 @@ export const site = {
   },
 };
 
-// Image slots. Drop photographs in /public/images and set the path, e.g.
-// hero: { src: "/images/hero.jpg", alt: "A calm counselling room with soft daylight" }
-export type SiteImage = { src: string; alt: string } | null;
-
-export const images: Record<"hero" | "about" | "approach" | "yoga" | "counselling", SiteImage> = {
-  hero: null, // [CONTENT NEEDED: hero photograph]
-  about: null, // [CONTENT NEEDED: about image]
-  approach: null,
-  counselling: null,
-  yoga: null,
-};
+/** Link to the booking form on the Contact & Booking page; pass a service or professional to pre-select it. */
+export function bookingHref({ service, professional }: { service?: string; professional?: string } = {}) {
+  const params = new URLSearchParams();
+  if (service) params.set("service", service);
+  if (professional) params.set("professional", professional);
+  const qs = params.toString();
+  return `/contact${qs ? `?${qs}` : ""}#booking`;
+}

@@ -12,16 +12,17 @@ import {
   WhatsappLogoIcon,
   YoutubeLogoIcon,
 } from "@phosphor-icons/react/dist/ssr";
-import { site } from "../lib/site";
+import { bookingHref, site } from "../lib/site";
+import Logo from "./ui/Logo";
 import Pending from "./ui/Pending";
-import { btnArrow, wrap } from "./ui/styles";
+import { btn, btnArrow, card, wrap } from "./ui/styles";
 
-const linkCls = "text-[0.92rem] text-white/70 transition-colors duration-200 hover:text-butter";
-const headingCls = "mb-5 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-white/90";
+const linkCls = "text-[0.9375rem] text-muted transition-colors duration-200 hover:text-primary";
+const headingCls = "mb-5 text-[0.9375rem] font-semibold text-ink";
 
 const exploreLinks = [
   { label: "Home", href: "/" },
-  { label: "Counselling & Yoga Services", href: "/services" },
+  { label: "Services", href: "/services" },
   { label: "About Us", href: "/about" },
   { label: "Contact & Booking", href: "/contact" },
 ];
@@ -85,22 +86,19 @@ export default function Footer() {
     .map((k) => ({ ...socialIcons[k], href: social[k] as string }));
 
   return (
-    <footer className="mt-auto bg-brand-ink text-white/70">
+    <footer className="mt-auto pb-4 text-muted sm:pb-6">
       <div className={wrap}>
-        <div className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr] lg:gap-16 lg:py-16">
+        <div className={`${card} px-6 sm:px-10`}>
+        <div className="grid gap-12 py-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr] lg:gap-16 lg:py-12">
           {/* Brand */}
           <div className="max-w-sm md:col-span-2 lg:col-span-1">
-            <p className="font-serif text-[1.65rem] font-semibold tracking-[0.02em] text-white">{site.name}</p>
-            <p className="mt-1.5 text-[0.7rem] font-medium uppercase tracking-[0.24em] text-butter">Counselling &amp; Yoga</p>
-            <p className="mt-5 text-[0.95rem] leading-relaxed text-white/70">
-              A calm, respectful space for counselling, yoga and wellbeing — supporting you on your journey towards healing and growth.
+            <Logo />
+            <p className="mt-6 text-[0.9375rem] leading-[1.7] text-muted">
+              A supportive space for counselling, yoga and emotional wellbeing.
             </p>
-            <Link
-              href="/booking"
-              className="group/btn mt-7 inline-flex items-center gap-2 rounded-full bg-butter px-6 py-3 text-[0.95rem] font-medium text-brand-deep transition-colors hover:bg-[#ffe97a]"
-            >
+            <Link href={bookingHref()} className={`${btn.primarySm} mt-7`}>
               Book a Session
-              <ArrowRightIcon size={16} className={btnArrow} aria-hidden />
+              <ArrowRightIcon size={15} className={btnArrow} aria-hidden />
             </Link>
           </div>
 
@@ -124,8 +122,8 @@ export default function Footer() {
             {visibleRows.length > 0 ? (
               <ul className="space-y-3.5">
                 {visibleRows.map(({ key, icon: I, label, value, href, note }) => (
-                  <li key={key} className="flex items-start gap-3 text-[0.92rem]">
-                    <I size={18} weight="light" className="mt-0.5 shrink-0 text-butter" aria-hidden />
+                  <li key={key} className="flex items-start gap-3 text-[0.9375rem]">
+                    <I size={18} weight="light" className="mt-0.5 shrink-0 text-primary" aria-hidden />
                     {href && value ? (
                       <a
                         href={href}
@@ -135,9 +133,9 @@ export default function Footer() {
                         {value}
                       </a>
                     ) : value ? (
-                      <span className="text-white/70">{value}</span>
+                      <span className="text-muted">{value}</span>
                     ) : (
-                      <span className="text-white/50">
+                      <span className="text-muted">
                         {label}: <Pending value={null} note={note} />
                       </span>
                     )}
@@ -145,9 +143,9 @@ export default function Footer() {
                 ))}
               </ul>
             ) : (
-              <p className="text-[0.92rem] leading-relaxed text-white/70">
+              <p className="text-[0.9375rem] leading-[1.7] text-muted">
                 Send us a message through our{" "}
-                <Link href="/contact" className="text-butter underline decoration-butter/40 underline-offset-4 transition-colors hover:text-white">
+                <Link href="/contact" className="text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:text-primary">
                   contact page
                 </Link>{" "}
                 and a member of our team will be in touch.
@@ -163,7 +161,7 @@ export default function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={label}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors duration-200 hover:border-butter hover:text-butter"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-primary hover:text-primary"
                     >
                       <I size={19} weight="light" aria-hidden />
                     </a>
@@ -172,27 +170,28 @@ export default function Footer() {
               </ul>
             )}
 
-            <p className="mt-6 flex items-start gap-2.5 text-[0.85rem] leading-relaxed text-white/60">
-              <ShieldCheckIcon size={18} weight="light" className="mt-0.5 shrink-0 text-butter" aria-hidden />
+            <p className="mt-6 flex items-start gap-2.5 text-sm leading-normal text-muted">
+              <ShieldCheckIcon size={18} weight="light" className="mt-0.5 shrink-0 text-primary" aria-hidden />
               All enquiries and sessions are handled with strict confidentiality.
             </p>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col gap-4 border-t border-white/10 py-7 text-[0.8rem] text-white/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-line py-5 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legalLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="transition-colors duration-200 hover:text-butter">
+                <Link href={l.href} className="transition-colors duration-200 hover:text-primary">
                   {l.label}
                 </Link>
               </li>
             ))}
           </ul>
+        </div>
         </div>
       </div>
     </footer>

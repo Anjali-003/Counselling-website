@@ -1,5 +1,6 @@
 import Reveal from "../components/ui/Reveal";
-import { section, wrap } from "../components/ui/styles";
+import SectionHeading from "../components/ui/SectionHeading";
+import { body, card, section, wrap } from "../components/ui/styles";
 
 // Our Story, as supplied in the client's website.docx (Page 3 — About Us). Wording kept exactly.
 // The first paragraph is split only so its opening sentence can be set larger; read together it is unchanged.
@@ -18,23 +19,16 @@ export default function OurStory() {
 
   return (
     <section id="our-story" aria-labelledby="our-story-title" className={`${section} scroll-mt-20`}>
-      <div className={`${wrap} grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-20`}>
-        <Reveal className="lg:sticky lg:top-32 lg:self-start">
-          <span className="mb-6 block h-px w-14 bg-brand-soft" aria-hidden />
-          <h2 id="our-story-title" className="text-[2.25rem] font-medium leading-[1.1] text-charcoal sm:text-5xl">
-            {story.title}
-          </h2>
-        </Reveal>
+      <div className={wrap}>
+        <SectionHeading id="our-story-title" title={story.title} />
 
-        <Reveal delay={100} className="max-w-2xl">
+        <Reveal className={`${card} mx-auto mt-10 max-w-3xl p-6 sm:p-10`}>
           <p>
-            <span className="block font-serif text-[1.65rem] leading-snug text-brand-deep sm:text-[2.1rem]">{story.lead}</span>{" "}
-            <span className="mt-5 block text-[1.0625rem] leading-[1.8] text-text-muted">{rest}</span>
+            <span className="block text-2xl font-semibold leading-snug tracking-[-0.01em] text-ink">{story.lead}</span>{" "}
+            <span className={`${body} mt-4 block`}>{rest}</span>
           </p>
-          <p className="mt-6 text-[1.0625rem] leading-[1.8] text-text-muted">{aim}</p>
-          <p className="mt-10 border-l-2 border-brand-soft pl-6 font-serif text-[1.2rem] leading-relaxed text-charcoal sm:text-[1.35rem]">
-            {whole}
-          </p>
+          <p className={`${body} mt-4`}>{aim}</p>
+          <p className="mt-6 border-t border-line pt-6 font-medium leading-[1.6] text-ink">{whole}</p>
         </Reveal>
       </div>
     </section>
