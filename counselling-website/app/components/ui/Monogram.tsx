@@ -30,11 +30,11 @@ export default function Monogram({
 
   return (
     <div
-      className={`relative flex items-center justify-center overflow-hidden bg-tint ${className}`}
+      className={`relative flex items-center justify-center overflow-hidden bg-brand-tint ${className}`}
       role="img"
       aria-label={`${name} — photograph coming soon`}
     >
-      <span className={`relative font-serif text-primary-deep ${textClass}`} aria-hidden>
+      <span className={`relative font-semibold text-brand-dark ${textClass}`} aria-hidden>
         {initials}
       </span>
     </div>

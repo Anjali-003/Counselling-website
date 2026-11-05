@@ -11,16 +11,16 @@ export default function ProfessionalCard({ cta }: { cta: Cta }) {
       {cta.professionals.map((p) => (
         <div key={p.slug} className="rounded-xl bg-canvas px-3.5 py-3">
           <div className="font-semibold text-ink">{p.name}</div>
-          <div className="text-[0.8rem] text-primary">{p.title}</div>
+          <div className="text-[0.8rem] text-brand">{p.title}</div>
           <div className="mt-1 text-[0.85rem] text-muted">{p.line}</div>
         </div>
       ))}
       <div className="flex flex-wrap gap-x-5 gap-y-2 text-[0.88rem] font-semibold">
-        <Link href={cta.bookingHref} className="text-primary underline-offset-4 hover:underline">
+        <Link href={cta.bookingHref} className="text-brand underline-offset-4 hover:underline">
           Request an appointment
         </Link>
         {cta.whatsappHref && (
-          <a href={cta.whatsappHref} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline">
+          <a href={cta.whatsappHref} target="_blank" rel="noopener noreferrer" className="text-brand underline-offset-4 hover:underline">
             Message on WhatsApp
           </a>
         )}

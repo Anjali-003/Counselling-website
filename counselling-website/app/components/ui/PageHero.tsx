@@ -12,9 +12,9 @@ export default function PageHero({
 }) {
   return (
     <section className={`${wrap} ${heroTop} text-center`}>
-      <h1 className={`${display} ${rise} mx-auto max-w-3xl text-ink`}>{title}</h1>
-      {intro && <div className={`${lead} ${rise} mx-auto mt-5 max-w-2xl [animation-delay:160ms]`}>{intro}</div>}
-      {actions && <div className={`${rise} mt-8 flex flex-wrap justify-center gap-3 [animation-delay:240ms]`}>{actions}</div>}
+      <h1 className={`${display} ${rise} mx-auto max-w-[680px]`}>{title}</h1>
+      {intro && <div className={`${lead} ${rise} mx-auto mt-5 max-w-2xl [animation-delay:80ms]`}>{intro}</div>}
+      {actions && <div className={`${rise} mt-8 flex flex-wrap justify-center gap-3 [animation-delay:160ms]`}>{actions}</div>}
     </section>
   );
 }

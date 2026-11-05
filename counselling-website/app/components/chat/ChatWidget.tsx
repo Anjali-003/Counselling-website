@@ -31,7 +31,7 @@ export default function ChatWidget() {
           href={`https://wa.me/${wa}`}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${inlineVisible ? "max-sm:hidden" : ""} inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-surface text-[0.9375rem] font-medium text-ink shadow-lift transition-colors hover:bg-canvas sm:h-auto sm:w-auto sm:px-4 sm:py-2`}
+          className={`${inlineVisible ? "max-sm:hidden" : ""} inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-surface text-base font-medium text-ink shadow-lift transition-colors hover:bg-canvas sm:h-auto sm:w-auto sm:px-4 sm:py-2`}
         >
           <WhatsappLogoIcon size={20} aria-hidden />
           <span className="max-sm:sr-only">WhatsApp</span>
@@ -42,7 +42,7 @@ export default function ChatWidget() {
         <button
           type="button"
           onClick={openChat}
-          className="inline-flex h-14 w-14 cursor-pointer items-center justify-center gap-2 rounded-full border border-terracotta bg-terracotta text-[0.9375rem] font-medium text-cream shadow-lift transition-[background-color,transform] duration-300 ease-calm hover:-translate-y-0.5 hover:bg-terracotta-deep active:scale-[0.97] sm:h-auto sm:w-auto sm:py-3 sm:pl-4 sm:pr-5"
+          className="inline-flex h-14 w-14 cursor-pointer items-center justify-center gap-2 rounded-full border border-brand bg-brand text-base font-medium text-white shadow-lift transition-[background-color,transform] duration-300 ease-calm hover:-translate-y-0.5 hover:bg-brand-dark active:scale-[0.97] sm:h-auto sm:w-auto sm:py-3 sm:pl-4 sm:pr-5"
         >
           <ChatCircleDotsIcon size={24} aria-hidden />
           <span className="max-sm:sr-only">Chat With Us</span>

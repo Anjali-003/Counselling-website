@@ -83,6 +83,7 @@ export const faqs = [
   { q: "How can I cancel or reschedule?", a: "[CONTENT NEEDED: cancellation and rescheduling policy]" },
   {
     q: "Do you provide emergency mental-health services?",
+    pinned: true,
     a: "No. We do not provide emergency mental-health services. If you or someone else is in immediate danger, please call 112 or your local emergency number.",
   },
 ];

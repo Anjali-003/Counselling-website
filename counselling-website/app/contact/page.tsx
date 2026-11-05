@@ -12,7 +12,7 @@ import { site } from "../lib/site";
 import Accordion from "../components/ui/Accordion";
 import Pending from "../components/ui/Pending";
 import SectionHeading from "../components/ui/SectionHeading";
-import { card, cardPad, h4, heroTop, iconWarm, section, textLink, wrap } from "../components/ui/styles";
+import { band, card, cardPad, h4, heroTop, iconTile, section, textLink, wrap } from "../components/ui/styles";
 import BookingForm from "./BookingForm";
 
 export const metadata = {
@@ -74,7 +74,7 @@ export default function ContactPage() {
     <>
       <h1 className="sr-only">Talk to Us</h1>
 
-      <section id="booking" className={`${heroTop} scroll-mt-20`}>
+      <section id="booking" className={`${heroTop} scroll-mt-32 pb-20 lg:pb-24`}>
         <div className={wrap}>
           <SectionHeading
             title="Booking Form"
@@ -86,7 +86,7 @@ export default function ContactPage() {
               </>
             }
           />
-          <div className={`${column} mt-10`}>
+          <div className={`${column} mt-12`}>
             <Suspense fallback={null}>
               <BookingForm />
             </Suspense>
@@ -94,17 +94,17 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section id="contact-options" className={`${section} scroll-mt-20`}>
+      <section id="contact-options" className={`${section} ${band} scroll-mt-20`}>
         <div className={wrap}>
           <SectionHeading title="Contact Options" />
-          <ul className={`${column} mt-10 grid gap-5 sm:grid-cols-2`}>
+          <ul className={`${column} mt-12 grid gap-5 sm:grid-cols-2`}>
             {[...visible, ...centre].map(({ icon: I, label, value, href, external, note }) => (
               <li key={label} className={`${card} ${cardPad}`}>
-                <span className={iconWarm}>
+                <span className={iconTile}>
                   <I size={22} weight="light" aria-hidden />
                 </span>
                 <h3 className={`${h4} mt-5 text-ink`}>{label}</h3>
-                <p className="mt-1 break-words text-[0.9375rem] text-muted">
+                <p className="mt-1 break-words text-base text-muted">
                   {href && value ? (
                     <a
                       href={href}
@@ -126,7 +126,7 @@ export default function ContactPage() {
       <section id="faq" className={`${section} scroll-mt-20`}>
         <div className={wrap}>
           <SectionHeading title="FAQ" />
-          <div className={`${column} mt-10`}>
+          <div className={`${column} mt-12`}>
             <Accordion items={faqs} defaultOpen={0} />
           </div>
         </div>

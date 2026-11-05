@@ -27,7 +27,7 @@ export default function Pending({
   if (process.env.NODE_ENV !== "production") {
     return (
       <span
-        className={`inline-block rounded-md border border-dashed border-primary bg-tint/70 px-2 py-0.5 text-[0.85em] text-ink ${className}`}
+        className={`inline-block rounded-md border border-dashed border-brand bg-brand-tint/70 px-2 py-0.5 text-[0.85em] text-ink ${className}`}
         data-content-needed={label}
       >
         {label}

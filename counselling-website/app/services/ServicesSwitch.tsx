@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CaretDownIcon, ChatsCircleIcon, PersonSimpleTaiChiIcon } from "@phosphor-icons/react";
-import { card, cardHover, cardPad, h3, iconSage, iconWarm, rise, small, wrap } from "../components/ui/styles";
+import { card, cardHover, cardPad, h3, iconTile, rise, small, wrap } from "../components/ui/styles";
 import { counsellingServices } from "./counselling/counsellingContent";
 import { clearHash, goToHash, useHash } from "./useHash";
 import { yogaServices } from "./yoga/yogaContent";
@@ -57,7 +57,7 @@ export default function ServicesSwitch({ counselling, yoga }: { counselling: Rea
 
   return (
     <>
-      <section id="service-cards" className={`${wrap} scroll-mt-28 pt-10`}>
+      <section id="service-cards" className={`${wrap} scroll-mt-32 pt-12`}>
         <div className="grid gap-5 lg:grid-cols-2">
           {cards.map((c) => {
             const active = open === c.id;
@@ -68,15 +68,15 @@ export default function ServicesSwitch({ counselling, yoga }: { counselling: Rea
                 onClick={() => choose(c.id)}
                 aria-expanded={active}
                 aria-controls={`${c.id}-details`}
-                className={`${card} ${cardHover} ${cardPad} flex cursor-pointer flex-col gap-5 text-left ${active ? "ring-1 ring-primary" : ""}`}
+                className={`${card} ${cardHover} ${cardPad} flex cursor-pointer flex-col gap-5 text-left ${active ? "border-brand-border ring-1 ring-brand-border" : ""}`}
               >
-                <span className={c.id === "yoga" ? iconSage : iconWarm}>
+                <span className={iconTile}>
                   <c.icon size={22} weight="light" aria-hidden />
                 </span>
                 <span className="block">
                   <span className={`${h3} block text-ink`}>{c.title}</span>
                   <span className={`${small} mt-2.5 block`}>{c.desc}</span>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-primary">
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-base font-medium text-brand">
                     {c.cta}
                     <CaretDownIcon size={15} className={`transition-transform duration-300 ease-calm ${active ? "rotate-180" : ""}`} aria-hidden />
                   </span>
@@ -93,6 +93,7 @@ export default function ServicesSwitch({ counselling, yoga }: { counselling: Rea
       <div id="yoga-details" hidden={open !== "yoga"} className={rise}>
         {yoga}
       </div>
+      <div className="pb-20 lg:pb-24" />
     </>
   );
 }

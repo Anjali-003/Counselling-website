@@ -6,7 +6,7 @@ import ServiceDetail from "./ServiceDetail";
 export default function CounsellingServices() {
   return (
     <section id="counselling" className="scroll-mt-28 pt-5">
-      <div className={`${wrap} grid gap-5 sm:grid-cols-2 lg:grid-cols-4`}>
+      <div className={`${wrap} grid gap-5 sm:grid-cols-2 xl:grid-cols-4`}>
         {counsellingServices.map((s) => (
           <ServiceDetail key={s.slug} service={s} />
         ))}

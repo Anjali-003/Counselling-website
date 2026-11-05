@@ -55,10 +55,10 @@ function Fieldset({ step, legend, hint, children }: { step: number; legend: stri
     <div className="border-t border-line pt-7 first:border-t-0 first:pt-0">
       <fieldset className="m-0 min-w-0 border-0 p-0">
         <legend className="flex items-center gap-3 p-0">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line-strong text-sm text-ink">{step}</span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-rule text-sm text-ink">{step}</span>
           <span className={`${h4} text-ink`}>{legend}</span>
         </legend>
-        {hint && <p className="mt-2 text-[0.9375rem] text-muted sm:pl-11">{hint}</p>}
+        {hint && <p className="mt-2 text-base text-muted sm:pl-11">{hint}</p>}
         <div className="mt-5 space-y-5">{children}</div>
       </fieldset>
     </div>
@@ -189,7 +189,7 @@ function Form({ presetService, presetProfessional }: { presetService: string; pr
         className={`${card} ${cardPad}`}
         role="status"
       >
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-tint text-primary-deep">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-tint text-brand-dark">
           <CheckCircleIcon size={36} weight="light" aria-hidden />
         </span>
         <h3 className={`${h2} mt-7 text-ink`}>Request received</h3>
@@ -211,15 +211,15 @@ function Form({ presetService, presetProfessional }: { presetService: string; pr
 
   return (
     <div ref={rootRef} className={`${card} ${cardPad}`}>
-      <p className="mb-7 text-[0.9375rem] text-muted">
-        Fields marked <span className="text-primary">*</span> are required.
+      <p className="mb-7 text-base text-muted">
+        Fields marked <span className="text-brand">*</span> are required.
       </p>
       <form onSubmit={handleSubmit} onChange={handleChange} className="space-y-7" noValidate>
         <Fieldset step={1} legend="Personal Information">
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label className={formLabel} htmlFor="book-name">
-                Full Name <span className="text-primary">*</span>
+                Full Name <span className="text-brand">*</span>
               </label>
               <input
                 id="book-name"
@@ -273,7 +273,7 @@ function Form({ presetService, presetProfessional }: { presetService: string; pr
             </div>
             <div>
               <label className={formLabel} htmlFor="book-email">
-                Email <span className="text-primary">*</span>
+                Email <span className="text-brand">*</span>
               </label>
               <input
                 id="book-email"
@@ -300,7 +300,7 @@ function Form({ presetService, presetProfessional }: { presetService: string; pr
         <Fieldset step={2} legend="Service Required">
           <div>
             <label className={formLabel} htmlFor="book-service">
-              Service Required <span className="text-primary">*</span>
+              Service Required <span className="text-brand">*</span>
             </label>
             <SelectWrap>
               <select id="book-service" name="service" required className={formSelect} defaultValue={presetService} {...invalidProps("service")}>
@@ -347,9 +347,9 @@ function Form({ presetService, presetProfessional }: { presetService: string; pr
             {sessionTypes.map((t) => (
               <label
                 key={t}
-                className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-line-strong bg-surface px-4 py-3 text-ink transition-[border-color,background-color,box-shadow] duration-200 hover:border-subtle has-[:checked]:border-primary has-[:checked]:bg-tint has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-primary/15"
+                className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-rule bg-surface px-4 py-3 text-ink transition-[border-color,background-color,box-shadow] duration-200 hover:border-muted has-[:checked]:border-brand has-[:checked]:bg-brand-tint has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-brand/15"
               >
-                <input type="radio" name="sessionType" value={t} className="h-4.5 w-4.5 shrink-0 cursor-pointer accent-primary" />
+                <input type="radio" name="sessionType" value={t} className="h-4.5 w-4.5 shrink-0 cursor-pointer accent-brand" />
                 <span>{t}</span>
               </label>
             ))}
@@ -379,7 +379,7 @@ function Form({ presetService, presetProfessional }: { presetService: string; pr
             {submitting ? "Sending…" : "Request an Appointment"}
           </button>
           <p className="mt-4 flex items-center gap-2 text-sm text-muted">
-            <LockKeyIcon size={16} aria-hidden className="shrink-0 text-primary" /> Your details are kept confidential.
+            <LockKeyIcon size={16} aria-hidden className="shrink-0 text-brand" /> Your details are kept confidential.
           </p>
         </div>
       </form>

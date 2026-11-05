@@ -38,7 +38,7 @@ const profile = {
 
 export default function LekhaProfile() {
   return (
-    <ProfileSection id="lekha-sarojini-amma" titleId="lekha-title" name={profile.name} role={profile.role} image={profile.image}>
+    <ProfileSection id="lekha-sarojini-amma" titleId="lekha-title" name={profile.name} role={profile.role} image={profile.image} isBand>
       <ProfilePanel title="Qualifications">
         <CredentialList items={profile.qualifications} />
       </ProfilePanel>

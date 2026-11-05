@@ -16,8 +16,8 @@ import Logo from "./ui/Logo";
 import Pending from "./ui/Pending";
 import { btn, wrap } from "./ui/styles";
 
-const linkCls = "text-[0.9375rem] text-muted transition-colors duration-200 hover:text-primary";
-const headingCls = "mb-5 text-[0.9375rem] font-semibold text-ink";
+const linkCls = "text-base text-muted transition-colors duration-200 hover:text-brand";
+const headingCls = "mb-5 text-base font-semibold text-ink";
 
 const exploreLinks = [
   { label: "Home", href: "/" },
@@ -85,13 +85,13 @@ export default function Footer() {
     .map((k) => ({ ...socialIcons[k], href: social[k] as string }));
 
   return (
-    <footer className="mt-auto border-t border-line text-muted">
+    <footer className="mt-auto border-t border-line bg-surface text-muted">
       <div className={wrap}>
         <div className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr] lg:gap-16">
           {/* Brand */}
           <div className="max-w-sm md:col-span-2 lg:col-span-1">
             <Logo />
-            <p className="mt-6 text-[0.9375rem] leading-[1.7] text-muted">
+            <p className="mt-6 text-base leading-[1.7] text-muted">
               A supportive space for counselling, yoga and emotional wellbeing.
             </p>
             <Link href={bookingHref()} className={`${btn.primarySm} mt-7`}>
@@ -119,8 +119,8 @@ export default function Footer() {
             {visibleRows.length > 0 ? (
               <ul className="space-y-3.5">
                 {visibleRows.map(({ key, icon: I, label, value, href, note }) => (
-                  <li key={key} className="flex items-start gap-3 text-[0.9375rem]">
-                    <I size={18} weight="light" className="mt-0.5 shrink-0 text-primary" aria-hidden />
+                  <li key={key} className="flex items-start gap-3 text-base">
+                    <I size={18} weight="light" className="mt-0.5 shrink-0 text-brand" aria-hidden />
                     {href && value ? (
                       <a
                         href={href}
@@ -140,9 +140,9 @@ export default function Footer() {
                 ))}
               </ul>
             ) : (
-              <p className="text-[0.9375rem] leading-[1.7] text-muted">
+              <p className="text-base leading-[1.7] text-muted">
                 Send us a message through our{" "}
-                <Link href="/contact" className="text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:text-primary">
+                <Link href="/contact" className="text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:text-brand">
                   contact page
                 </Link>{" "}
                 and a member of our team will be in touch.
@@ -158,7 +158,7 @@ export default function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={label}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-primary hover:text-primary"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-brand hover:text-brand"
                     >
                       <I size={19} weight="light" aria-hidden />
                     </a>
@@ -168,7 +168,7 @@ export default function Footer() {
             )}
 
             <p className="mt-6 flex items-start gap-2.5 text-sm leading-normal text-muted">
-              <ShieldCheckIcon size={18} weight="light" className="mt-0.5 shrink-0 text-primary" aria-hidden />
+              <ShieldCheckIcon size={18} weight="light" className="mt-0.5 shrink-0 text-brand" aria-hidden />
               All enquiries and sessions are handled with strict confidentiality.
             </p>
           </div>
@@ -182,7 +182,7 @@ export default function Footer() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legalLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="transition-colors duration-200 hover:text-primary">
+                <Link href={l.href} className="transition-colors duration-200 hover:text-brand">
                   {l.label}
                 </Link>
               </li>

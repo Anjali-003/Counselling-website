@@ -56,9 +56,9 @@ export default function HomeChat() {
 
   return (
     <div ref={rootRef} id="chat" className="mx-auto w-full max-w-3xl">
-      <h2 className="mb-5 text-center font-serif text-2xl font-normal text-ink sm:text-[1.75rem]">How Can We Help You Today?</h2>
+      <h2 className="mb-5 text-center text-2xl font-bold tracking-[-0.02em] text-ink">How Can We Help You Today?</h2>
 
-      <div className="overflow-hidden rounded-card border border-line bg-surface shadow-lift transition-shadow duration-300 focus-within:ring-2 focus-within:ring-primary/25">
+      <div className="overflow-hidden rounded-card border border-line bg-surface shadow-lift transition-shadow duration-300 focus-within:ring-2 focus-within:ring-brand/25">
         {/* Conversation: collapsed until the first message, then grows open */}
         <div
           className={`grid transition-[grid-template-rows] duration-500 ease-calm motion-reduce:transition-none ${
@@ -78,7 +78,7 @@ export default function HomeChat() {
         </div>
 
         <div className="flex items-center gap-3 p-2.5 pl-5 sm:p-3 sm:pl-6">
-          <ChatCircleDotsIcon size={24} weight="light" className="hidden shrink-0 text-primary sm:block" aria-hidden />
+          <ChatCircleDotsIcon size={24} weight="light" className="hidden shrink-0 text-brand sm:block" aria-hidden />
           <input
             id={HOME_CHAT_INPUT_ID}
             ref={inputRef}
@@ -88,14 +88,14 @@ export default function HomeChat() {
             maxLength={800}
             placeholder={hasUserMessage ? "Type your reply…" : "Tell us what you are going through…"}
             aria-label="Your message"
-            className="min-h-12 min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-subtle focus-visible:outline-none"
+            className="min-h-12 min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-muted focus-visible:outline-none"
           />
           <button
             type="button"
             onClick={submit}
             disabled={loading || !draft.trim()}
             aria-label="Send message"
-            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-terracotta text-cream transition-all duration-300 hover:bg-terracotta-deep active:scale-95 disabled:cursor-default disabled:opacity-50 sm:h-12 sm:w-12"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-brand text-white transition-all duration-300 hover:bg-brand-dark active:scale-95 disabled:cursor-default disabled:opacity-50 sm:h-12 sm:w-12"
           >
             <ArrowUpIcon size={20} weight="bold" aria-hidden />
           </button>
@@ -110,7 +110,7 @@ export default function HomeChat() {
               reset();
               inputRef.current?.focus();
             }}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-tint"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-brand transition-colors hover:bg-brand-tint"
           >
             <ArrowCounterClockwiseIcon size={16} aria-hidden />
             Start a new conversation

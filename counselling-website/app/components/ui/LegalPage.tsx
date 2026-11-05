@@ -42,7 +42,7 @@ export default function LegalPage({
                   <Link
                     href={l.href}
                     aria-current={l.href === href ? "page" : undefined}
-                    className={`block rounded-full px-4 py-2 text-[0.9375rem] transition-colors ${
+                    className={`block rounded-full px-4 py-2 text-base transition-colors ${
                       l.href === href ? "font-medium text-ink" : "text-muted hover:bg-surface hover:text-ink"
                     }`}
                   >

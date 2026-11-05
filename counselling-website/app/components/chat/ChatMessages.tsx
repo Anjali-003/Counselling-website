@@ -8,7 +8,7 @@ import ProfessionalCard from "./ProfessionalCard";
 import type { UiMessage } from "./useChat";
 
 export const chip =
-  "cursor-pointer rounded-full border border-line-strong bg-surface px-3.5 py-1.5 text-left text-sm leading-snug text-ink transition-[background-color,border-color,transform] duration-200 hover:border-ink active:scale-[0.97]";
+  "cursor-pointer rounded-full border border-rule bg-surface px-3.5 py-1.5 text-left text-sm leading-snug text-ink transition-[background-color,border-color,transform] duration-200 hover:border-ink active:scale-[0.97]";
 
 export function MessageBubbles({ messages }: { messages: UiMessage[] }) {
   return (
@@ -22,8 +22,8 @@ export function MessageBubbles({ messages }: { messages: UiMessage[] }) {
           className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
         >
           <div
-            className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-[0.9375rem] leading-[1.6] ${
-              m.role === "user" ? "rounded-br-md bg-primary text-white" : "rounded-bl-md border border-line bg-surface text-ink"
+            className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-base leading-[1.6] ${
+              m.role === "user" ? "rounded-br-md bg-brand text-white" : "rounded-bl-md border border-line bg-surface text-ink"
             }`}
           >
             {m.content}
@@ -43,9 +43,9 @@ export function TypingDots() {
   return (
     <div className="flex justify-start" role="status" aria-label="Typing">
       <div className="flex gap-1.5 rounded-2xl rounded-bl-md border border-line bg-surface px-4 py-3.5">
-        <span className="h-2 w-2 animate-bounce rounded-full bg-terracotta motion-reduce:animate-none" />
-        <span className="h-2 w-2 animate-bounce rounded-full bg-terracotta [animation-delay:150ms] motion-reduce:animate-none" />
-        <span className="h-2 w-2 animate-bounce rounded-full bg-terracotta [animation-delay:300ms] motion-reduce:animate-none" />
+        <span className="h-2 w-2 animate-pulse rounded-full bg-brand motion-reduce:animate-none" />
+        <span className="h-2 w-2 animate-pulse rounded-full bg-brand [animation-delay:150ms] motion-reduce:animate-none" />
+        <span className="h-2 w-2 animate-pulse rounded-full bg-brand [animation-delay:300ms] motion-reduce:animate-none" />
       </div>
     </div>
   );
@@ -73,7 +73,7 @@ export function QuickReplies({ onSend }: { onSend: (text: string) => void }) {
 export function SafetyNote({ className = "" }: { className?: string }) {
   return (
     <p className={`flex items-start gap-2 text-[0.8125rem] leading-snug text-muted ${className}`}>
-      <ShieldCheckIcon size={16} className="mt-px shrink-0 text-primary" aria-hidden />
+      <ShieldCheckIcon size={16} className="mt-px shrink-0 text-brand" aria-hidden />
       <span>
         The chatbot provides general information and helps visitors navigate the services. It is not a substitute for professional
         assessment, diagnosis, medical advice or emergency mental-health support. This is an AI assistant: if you are in danger, please

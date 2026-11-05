@@ -18,17 +18,17 @@ export default function OurStory() {
   const [rest, aim, whole] = story.paragraphs;
 
   return (
-    <section id="our-story" aria-labelledby="our-story-title" className={`${heroTop} scroll-mt-20`}>
+    <section id="our-story" aria-labelledby="our-story-title" className={`${heroTop} scroll-mt-20 pb-20 lg:pb-24`}>
       <div className={wrap}>
         <SectionHeading id="our-story-title" title={story.title} />
 
-        <Reveal className="mx-auto mt-10 max-w-2xl text-center">
+        <Reveal className="mx-auto mt-12 max-w-2xl text-center">
           <p>
-            <span className="block font-serif text-[1.75rem] leading-[1.3] text-primary-deep sm:text-[2rem]">{story.lead}</span>{" "}
+            <span className="block font-semibold text-[1.75rem] leading-[1.3] text-ink sm:text-[2rem]">{story.lead}</span>{" "}
             <span className={`${body} mt-4 block`}>{rest}</span>
           </p>
           <p className={`${body} mt-4`}>{aim}</p>
-          <p className="mt-8 border-t border-line pt-8 font-serif text-[1.375rem] leading-[1.45] text-ink">{whole}</p>
+          <p className="mt-8 border-t border-line pt-8 font-semibold text-[1.375rem] leading-[1.45] text-ink">{whole}</p>
         </Reveal>
       </div>
     </section>

@@ -1,24 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import "@fontsource-variable/geist";
 import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import SiteChrome from "./components/SiteChrome";
 import { site } from "./lib/site";
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  axes: ["opsz"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "HRLLEKHA CREATIONS – Counselling & Yoga",
@@ -26,12 +12,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f9f6f0",
+  themeColor: "#7a35ff",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${inter.variable}`}>
+    <html lang="en">
       <body className="flex min-h-screen flex-col">
         <SiteChrome header={<Header />} footer={<Footer />}>
           {children}

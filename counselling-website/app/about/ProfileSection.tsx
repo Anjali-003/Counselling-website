@@ -1,6 +1,6 @@
 import Monogram from "../components/ui/Monogram";
 import Reveal from "../components/ui/Reveal";
-import { body, bullet, card, cardPad, chip, h2, h3, section, split, stickyColumn, wrap } from "../components/ui/styles";
+import { band, body, bullet, card, cardPad, chip, h2, h3, section, split, stickyColumn, wrap } from "../components/ui/styles";
 
 /** One professional on the About page: portrait and name stay in view while the details scroll beside them. */
 export function ProfileSection({
@@ -9,6 +9,7 @@ export function ProfileSection({
   name,
   role,
   image,
+  isBand = false,
   children,
 }: {
   id: string;
@@ -16,10 +17,11 @@ export function ProfileSection({
   name: string;
   role: string;
   image: string | null;
+  isBand?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={titleId} className={`${section} scroll-mt-20`}>
+    <section id={id} aria-labelledby={titleId} className={`${section} ${isBand ? band : ""} scroll-mt-20`}>
       <div className={`${wrap} ${split}`}>
         <Reveal className={stickyColumn}>
           <Monogram name={name} image={image} className="h-24 w-24 rounded-full" textClass="text-3xl" sizes="96px" />
@@ -56,8 +58,8 @@ export function CredentialList({ items }: { items: { title: string; institution?
       {items.map((e) => (
         <li key={e.title}>
           <p className="font-medium leading-snug text-ink">{e.title}</p>
-          {e.institution && <p className="mt-1 text-[0.9375rem] leading-normal text-muted">{e.institution}</p>}
-          {e.note && <p className="mt-0.5 text-[0.9375rem] leading-normal text-primary">{e.note}</p>}
+          {e.institution && <p className="mt-1 text-base leading-normal text-muted">{e.institution}</p>}
+          {e.note && <p className="mt-0.5 text-base leading-normal text-brand">{e.note}</p>}
         </li>
       ))}
     </ul>

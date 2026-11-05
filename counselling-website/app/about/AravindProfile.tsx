@@ -48,7 +48,7 @@ const profile = {
 
 export default function AravindProfile() {
   return (
-    <ProfileSection id="aravind" titleId="aravind-title" name={profile.name} role={profile.role} image={profile.image}>
+    <ProfileSection id="aravind" titleId="aravind-title" name={profile.name} role={profile.role} image={profile.image} isBand>
       <ProfilePanel title="Education">
         <CredentialList items={profile.education} />
         <ProfileText className="mt-6">{profile.educationNote}</ProfileText>

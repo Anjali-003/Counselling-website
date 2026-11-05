@@ -1,6 +1,6 @@
 import Reveal from "../components/ui/Reveal";
 import SectionHeading from "../components/ui/SectionHeading";
-import { h3, section, small, stepCard, stepNumber, wrap } from "../components/ui/styles";
+import { h3, small, stepCard, stepNumber, wrap } from "../components/ui/styles";
 
 // Our Approach, as supplied in the client's website.docx (Page 3 — About Us → Our Approach). Wording kept exactly.
 const principles = [
@@ -24,11 +24,11 @@ const principles = [
 
 export default function OurApproach() {
   return (
-    <section id="our-approach" aria-labelledby="our-approach-title" className={`${section} scroll-mt-20`}>
+    <section id="our-approach" aria-labelledby="our-approach-title" className="scroll-mt-20 pt-20 lg:pt-24">
       <div className={wrap}>
         <SectionHeading id="our-approach-title" title="Our Approach" />
 
-        <ol className="mt-10 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-12 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
           {principles.map((p, i) => (
             <Reveal as="li" key={p.title} delay={i * 80} className={stepCard}>
               <span className={stepNumber} aria-hidden>

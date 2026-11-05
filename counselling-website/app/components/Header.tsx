@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { ListIcon, XIcon } from "@phosphor-icons/react";
 import { bookingHref } from "../lib/site";
 import Logo from "./ui/Logo";
 import { btn, wrap } from "./ui/styles";
@@ -26,30 +25,19 @@ function isActive(pathname: string, item: NavItem) {
 export default function Header() {
   const pathname = usePathname() ?? "/";
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const openRef = useRef<HTMLButtonElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Lock scroll + Escape to close while the mobile menu is open; focus returns to the menu button afterwards.
+  // Lock scroll and let Escape close while the menu is open.
   useEffect(() => {
     if (!menuOpen) return;
     const prev = document.body.style.overflow;
-    const opener = openRef.current;
     document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
+    toggleRef.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
-      opener?.focus();
     };
   }, [menuOpen]);
 
@@ -59,123 +47,108 @@ export default function Header() {
     <>
       <a
         href="#main"
-        className="sr-only z-[70] rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-[80] rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         Skip to content
       </a>
 
-      <header
-        className={`sticky top-0 z-40 border-b bg-canvas/90 backdrop-blur-md transition-colors duration-300 ${scrolled ? "border-line" : "border-transparent"}`}
-      >
+      <header className={`sticky top-6 mt-6 ${menuOpen ? "z-[70]" : "z-40"}`}>
         <div className={wrap}>
-          <div
-            className="flex h-[4.5rem] items-center justify-between gap-6"
-          >
-          <Logo />
+          <div className="flex h-16 items-center justify-between gap-6 rounded-full border border-line bg-white/75 pl-6 pr-3 shadow-nav backdrop-blur-xl">
+            <Logo onClick={close} />
 
-          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-            {navItems.map((item) => {
-              const active = isActive(pathname, item);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`relative whitespace-nowrap rounded-full px-4 py-2 text-[0.9375rem] transition-colors duration-200 ${
-                    active ? "text-ink" : "text-muted hover:text-ink"
+            <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+              {navItems.map((item) => {
+                const active = isActive(pathname, item);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative whitespace-nowrap rounded-full px-4 py-2 text-base transition-colors duration-500 ease-calm ${
+                      active ? "font-medium text-brand" : "text-body hover:text-ink"
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="nav-active"
+                        transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
+                        className="absolute inset-0 rounded-full bg-brand-tint"
+                        aria-hidden
+                      />
+                    )}
+                    <span className="relative">{item.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="flex items-center gap-2">
+              <Link href={bookingHref()} className={`${btn.primarySm} max-sm:hidden`}>
+                Book a Session
+              </Link>
+              <button
+                ref={toggleRef}
+                type="button"
+                onClick={() => setMenuOpen((v) => !v)}
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-menu"
+                className="relative h-11 w-11 cursor-pointer rounded-full transition-colors duration-500 ease-calm hover:bg-canvas lg:hidden"
+              >
+                <span
+                  className={`absolute left-1/2 top-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full bg-ink transition-transform duration-500 ease-calm ${
+                    menuOpen ? "rotate-45" : "-translate-y-1"
                   }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="nav-active"
-                      transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                      className="absolute inset-x-4 bottom-0.5 h-px bg-terracotta"
-                      aria-hidden
-                    />
-                  )}
-                  <span className="relative">{item.label}</span>
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <Link href={bookingHref()} className={`${btn.primarySm} max-sm:hidden`}>
-              Book a Session
-            </Link>
-            <button
-              ref={openRef}
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              aria-label="Open menu"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:bg-canvas lg:hidden"
-            >
-              <ListIcon size={22} aria-hidden />
-            </button>
-          </div>
+                  aria-hidden
+                />
+                <span
+                  className={`absolute left-1/2 top-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full bg-ink transition-transform duration-500 ease-calm ${
+                    menuOpen ? "-rotate-45" : "translate-y-1"
+                  }`}
+                  aria-hidden
+                />
+              </button>
+            </div>
           </div>
         </div>
       </header>
 
-      {/* Mobile menu */}
-      <div className={`fixed inset-0 z-[65] lg:hidden transition-[visibility] duration-0 ${menuOpen ? "visible" : "invisible delay-500"}`} aria-hidden={!menuOpen}>
-        <div
-          onClick={close}
-          className={`absolute inset-0 bg-ink/40 backdrop-blur-sm transition-opacity duration-300 ${menuOpen ? "opacity-100" : "opacity-0"}`}
-        />
-        <div
-          id="mobile-menu"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site menu"
-          className={`absolute inset-y-0 right-0 flex w-full max-w-sm flex-col bg-surface shadow-lift transition-transform duration-500 ease-calm motion-reduce:transition-none ${
-            menuOpen ? "translate-x-0" : "translate-x-full"
-          }`}
-        >
-          <div className="flex h-18 items-center justify-between border-b border-line px-5">
-            <Logo onClick={close} />
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={close}
-              aria-label="Close menu"
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:bg-canvas"
-            >
-              <XIcon size={20} aria-hidden />
-            </button>
-          </div>
-
-          <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 py-6">
-            <ul className="divide-y divide-line">
-              {navItems.map((item) => {
-                const active = isActive(pathname, item);
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={close}
-                      aria-current={active ? "page" : undefined}
-                      className={`flex items-center justify-between py-4 text-xl font-medium leading-tight transition-colors hover:text-primary ${
-                        active ? "text-primary" : "text-ink"
-                      }`}
-                    >
-                      {item.label}
-                      {active && <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-
-          <div className="border-t border-line p-5">
-            <Link href={bookingHref()} onClick={close} className={`${btn.primary} w-full`}>
-              Book a Session
-            </Link>
-          </div>
-        </div>
+      {/* Full-screen menu */}
+      <div
+        id="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+        inert={!menuOpen}
+        className={`fixed inset-0 z-[65] flex flex-col bg-white/90 px-6 pb-8 pt-32 backdrop-blur-xl transition-[opacity,visibility] duration-500 ease-calm lg:hidden ${
+          menuOpen ? "visible opacity-100" : "invisible opacity-0"
+        }`}
+      >
+        <nav aria-label="Mobile" className="flex-1 overflow-y-auto">
+          <ul className="space-y-2">
+            {navItems.map((item) => {
+              const active = isActive(pathname, item);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={close}
+                    aria-current={active ? "page" : undefined}
+                    className={`block py-2 text-3xl font-bold tracking-[-0.02em] transition-colors duration-500 ease-calm ${
+                      active ? "text-brand" : "text-ink hover:text-brand"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        <Link href={bookingHref()} onClick={close} className={`${btn.primary} w-full`}>
+          Book a Session
+        </Link>
       </div>
     </>
   );

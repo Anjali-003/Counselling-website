@@ -8,7 +8,7 @@ import CtaBand from "./components/ui/CtaBand";
 import Monogram from "./components/ui/Monogram";
 import Reveal from "./components/ui/Reveal";
 import SectionHeading from "./components/ui/SectionHeading";
-import { btn, bullet, card, cardHover, cardPad, display, h3, h4, heroTop, iconSage, iconWarm, lead, linkArrow, rise, section, small, wrap } from "./components/ui/styles";
+import { band, btn, bullet, card, cardHover, cardPad, display, h3, h4, heroTop, iconTile, lead, linkArrow, rise, section, small, wrap } from "./components/ui/styles";
 
 // Copy on this page is from the client's website.docx (Page 1 — Home). Wording kept as supplied.
 const offers = [
@@ -44,9 +44,9 @@ export default function Home() {
   return (
     <>
       {/* Hero + chatbot. Its entrance is CSS only: the hero and chatbot must be visible before any JavaScript loads. */}
-      <section className={`${wrap} ${heroTop}`}>
+      <section className={`${wrap} ${heroTop} pb-20 lg:pb-24`}>
         <div className="mx-auto max-w-4xl text-center">
-          <h1 className={`${display} ${rise} text-ink`}>
+          <h1 className={`${display} ${rise} mx-auto max-w-[680px]`}>
             Counselling &amp; Yoga for Emotional Wellbeing and a Healthier Life
           </h1>
           <p className={`${lead} ${rise} mx-auto mt-5 max-w-2xl [animation-delay:100ms]`}>
@@ -71,19 +71,19 @@ export default function Home() {
       </section>
 
       {/* What we offer */}
-      <section className={section}>
+      <section className={`${section} ${band}`}>
         <div className={wrap}>
           <SectionHeading title="What We Offer" />
-          <div className="mt-10 grid gap-5 lg:grid-cols-2">
+          <div className="mt-12 grid gap-5 lg:grid-cols-2">
             {offers.map((o, i) => (
               <Reveal key={o.title} delay={i * 90} className={`${card} ${cardHover} ${cardPad} flex flex-col gap-5`}>
-                <span className={i === 0 ? iconWarm : iconSage}>
+                <span className={iconTile}>
                   <o.icon size={22} weight="light" aria-hidden />
                 </span>
                 <div>
                   <h3 className={`${h3} text-ink`}>{o.title}</h3>
                   <p className={`${small} mt-2.5`}>{o.desc}</p>
-                  <Link href={o.href} className={`${linkArrow} mt-5 text-[0.9375rem]`}>
+                  <Link href={o.href} className={`${linkArrow} mt-5 text-base`}>
                     {o.cta}
                     <ArrowRightIcon size={15} aria-hidden />
                   </Link>
@@ -98,7 +98,7 @@ export default function Home() {
       <section id="team" className={`${section} scroll-mt-20`}>
         <div className={wrap}>
           <SectionHeading title="Meet Our Team" />
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {professionals.map((p, i) => (
               <Reveal key={p.slug} delay={i * 80}>
                 <Link href={`/about#${p.slug}`} className={`${card} ${cardHover} ${cardPad} flex h-full flex-col`}>
@@ -117,7 +117,7 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
-                  <span className={`${linkArrow} mt-5 text-[0.9375rem]`}>
+                  <span className={`${linkArrow} mt-5 text-base`}>
                     View profile <ArrowRightIcon size={15} aria-hidden />
                   </span>
                 </Link>
@@ -133,10 +133,10 @@ export default function Home() {
       </section>
 
       {/* Why choose us */}
-      <section id="why-choose-us" className={`${section} scroll-mt-20`}>
+      <section id="why-choose-us" className={`${section} ${band} scroll-mt-20`}>
         <div className={wrap}>
           <SectionHeading title="Why Choose Us" />
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {reasons.map((r, i) => (
               <Reveal as="li" key={r} delay={(i % 3) * 70} className={`${card} ${cardPad}`}>
                 <span className="leading-snug text-ink">{r}</span>
