@@ -1,39 +1,15 @@
-// Shared data for counselling services and professionals
+// Shared content from the client's website.docx.
 
-export const counsellingServices = [
-  { slug: "individual", title: "Individual Counselling", icon: "🌱", summary: "A safe, confidential space to explore personal challenges, emotions and goals at your own pace." },
-  { slug: "relationship", title: "Relationship & Marriage", icon: "💛", summary: "Strengthen communication, rebuild trust and navigate relationship difficulties together." },
-  { slug: "family", title: "Family Counselling", icon: "🏡", summary: "Address family dynamics, conflict and transitions in a supportive, structured setting." },
-  { slug: "parenting", title: "Parenting Support", icon: "🤝", summary: "Guidance for parents navigating the challenges of raising children at every stage." },
-  { slug: "stress", title: "Stress & Emotional Wellbeing", icon: "🌿", summary: "Learn practical tools to manage stress, anxiety and difficult emotions in daily life." },
-  { slug: "life-changes", title: "Life Changes & Adjustment", icon: "🦋", summary: "Support through major transitions such as loss, career change, relocation or illness." },
-  { slug: "personal-growth", title: "Personal Growth & Self-Understanding", icon: "✨", summary: "Deepen self-awareness, clarify values and move towards a more fulfilling life." },
-  { slug: "rehabilitation", title: "Rehabilitation & Psychosocial Support", icon: "💪", summary: "Integrated support for recovery, rebuilding daily functioning and social participation." },
-];
-
-export const yogaServices = [
-  { slug: "individual-yoga", title: "Individual Yoga", icon: "🧘", summary: "Personalised yoga sessions tailored to your body, goals and experience level." },
-  { slug: "relaxation", title: "Relaxation", icon: "🌙", summary: "Gentle practices designed to release physical tension and calm the nervous system." },
-  { slug: "breathing", title: "Breathing Techniques", icon: "💨", summary: "Pranayama and breathwork to reduce stress, improve focus and support mental clarity." },
-  { slug: "stress-management", title: "Stress Management", icon: "🌊", summary: "Therapeutic yoga practices that help regulate the stress response and restore balance." },
-  { slug: "meditation", title: "Meditation & Mindfulness", icon: "🕯️", summary: "Guided meditation and mindfulness practices to cultivate presence and inner peace." },
-  { slug: "general-wellbeing", title: "General Wellbeing", icon: "☀️", summary: "Holistic sessions that nourish body, mind and spirit for overall health and vitality." },
-  { slug: "beginners", title: "Beginners Yoga", icon: "🌸", summary: "A welcoming introduction to yoga with gentle pacing, clear guidance and no prior experience needed." },
-  { slug: "older-adults", title: "Yoga for Older Adults", icon: "🌺", summary: "Gentle, adapted yoga practices designed to support mobility, strength and wellbeing in later years." },
-];
-
-// Professional details mirror the approved facts in app/lib/chatbot/knowledge.ts.
-// Keep both in sync when anything changes.
+// Team summaries for the home page, drawn from the client's website.docx. Each card lists four points so the three match.
+// Full profiles live in app/about/*Profile.tsx. `line` and `facts` are the approved chatbot facts, read by app/lib/chatbot/knowledge.ts.
 export type ProfessionalProfile = {
-  slug: string;
+  slug: string; // also the anchor of the full profile on /about
   name: string;
   role: string;
   image: string | null;
-  bio: string;
-  specialisms: string[];
-  qualifications: string[];
-  experience: string[];
-  focus: "counselling" | "yoga" | "both";
+  points: string[];
+  line: string; // one-line summary on the chatbot's card
+  facts: string[]; // given to the chatbot model
 };
 
 export const professionals: ProfessionalProfile[] = [
@@ -42,96 +18,94 @@ export const professionals: ProfessionalProfile[] = [
     name: "Aravind",
     role: "Counselling | Medical & Psychiatric Social Work",
     image: null, // [CONTENT NEEDED: photo]
-    bio: "Child and family support, trauma-informed care and rehabilitation counselling.",
-    specialisms: ["Family", "Parenting", "Children", "Trauma-informed support", "Rehabilitation support", "Relationships"],
-    qualifications: [
-      "Master of Social Work (MSW) and Bachelor of Social Work (BSW), School of Social Work, Roshni Nilaya, Mangalore",
-      "Postgraduate Diploma in Health Science (Violence and Trauma), Auckland University of Technology, New Zealand (Pass with Merit)",
-    ],
-    experience: [
+    points: [
+      "MSW and Postgraduate Diploma in Health Science in Violence and Trauma",
+      "Auckland University of Technology",
       "Rehabilitation counselling and therapeutic care",
-      "Child and family support",
-      "Trauma-informed support",
-      "Psychoeducation and mental-health rehabilitation",
+      "Child and family support and mental-health-related work",
     ],
-    focus: "counselling",
+    line: "Child and family support, trauma-informed care and rehabilitation counselling.",
+    facts: [
+      "Master of Social Work (MSW) and Bachelor of Social Work (BSW), School of Social Work, Roshni Nilaya, Mangalore.",
+      "Postgraduate Diploma in Health Science (Violence and Trauma), Auckland University of Technology, New Zealand (Pass with Merit).",
+      "Experience: rehabilitation counselling, therapeutic care, child and family support, trauma-informed support, psychoeducation, mental-health rehabilitation, family-related support.",
+      "Best suited topics: family, parenting, children, trauma-informed and rehabilitation support, relationships.",
+    ],
   },
   {
     slug: "jyoti-varma",
     name: "Jyoti Varma",
     role: "Counselling | M.A. Psychology | Yoga",
     image: null, // [CONTENT NEEDED: photo]
-    bio: "Counselling and emotional wellbeing, with experience in online psychological support and rehabilitation.",
-    specialisms: ["Stress", "Emotional wellbeing", "Personal growth", "Life changes", "Individual & relationship counselling", "Rehabilitation & psychosocial support"],
-    qualifications: [
-      "M.A. and B.A. in Psychology",
-      "Diploma in Psychology and Counselling",
-      "Diploma in Special Education",
+    points: [
+      "M.A. in Psychology",
+      "Rehabilitation counselling and online psychological and counselling support",
+      "Diploma in Psychology and Counselling — The Career Academy",
       "500-Hour International Yoga Teacher Training",
     ],
-    experience: [
-      "Online consultant psychologist (Manochikitsa online platform)",
-      "Several years as Senior Rehabilitation Counsellor — individual and group counselling, psychosocial rehabilitation, psychoeducation and independent-living support",
+    line: "Counselling and emotional wellbeing, with experience in online psychological support and rehabilitation.",
+    facts: [
+      "M.A. and B.A. in Psychology; Diploma in Psychology and Counselling; Diploma in Special Education; 500-Hour International Yoga Teacher Training.",
+      "Experience: online consultant psychologist (Manochikitsa online platform); several years as Senior Rehabilitation Counsellor (individual and group counselling, psychosocial rehabilitation, psychoeducation, independent-living support).",
+      "Best suited topics: stress, emotional wellbeing, personal growth, life changes, individual and relationship counselling, rehabilitation and psychosocial support.",
     ],
-    focus: "both",
   },
   {
     slug: "lekha-sarojini-amma",
     name: "Lekha Sarojini Amma",
     role: "Yoga & Naturopathy",
     image: null, // [CONTENT NEEDED: photo]
-    bio: "Over 20 years teaching yoga, breathing, meditation and relaxation to beginners and older adults.",
-    specialisms: ["Yoga", "Breathing", "Meditation", "Relaxation", "Beginners", "Older adults"],
-    qualifications: [
-      "500-Hour International Yoga Teacher Training",
-      "Gold Medalist, Diploma in Naturopathy",
-      "Yoga therapy and meditation qualifications",
-    ],
-    experience: [
+    points: [
       "More than 20 years of yoga teaching experience",
-      "Has taught more than 500 students, younger and older adults",
-      "Styles: Hatha, Ashtanga, Kundalini, Kriya — plus breathing practices, meditation and relaxation",
+      "More than 500 students, including younger and older adults",
+      "500-Hour International Yoga Teacher Training",
+      "Gold Medalist — Diploma in Naturopathy",
     ],
-    focus: "yoga",
+    line: "Over 20 years teaching yoga, breathing, meditation and relaxation to beginners and older adults.",
+    facts: [
+      "More than 20 years of yoga teaching experience; has taught more than 500 students, younger and older adults.",
+      "500-Hour International Yoga Teacher Training; Gold Medalist, Diploma in Naturopathy; yoga therapy and meditation qualifications.",
+      "Styles: Hatha, Ashtanga, Kundalini, Kriya. Also breathing practices, meditation, relaxation, beginner yoga, yoga for older adults.",
+      "Best suited topics: yoga, breathing, meditation, relaxation, beginners, older adults.",
+    ],
   },
 ];
 
+// The 12 questions are the client's (Page 4 — FAQ); the document gives no answers. Answers below use only facts stated
+// elsewhere in the document. "[CONTENT NEEDED]" answers must come from the client: visitors see a "please get in touch" line.
 export const faqs = [
   {
-    q: "What happens in a first counselling session?",
-    a: "Your first session is a gentle introduction. You will have the opportunity to share what has brought you to counselling, ask questions and get a sense of how we work. There is no pressure to share more than you feel ready to.",
+    q: "Do you provide online counselling?",
+    a: "Yes. Online counselling is available. Choose “Online” as your session type when you request an appointment.",
   },
   {
-    q: "How long does counselling usually take?",
-    a: "The length of the counselling journey varies from person to person. Some people find benefit in a few focused sessions; others choose to work over a longer period. We will regularly review together what feels most useful.",
+    q: "Is counselling confidential?",
+    a: "Yes. Counselling is confidential, with limited exceptions required by professional ethics and the law. These are explained at the start.",
+  },
+  { q: "How long is one counselling session?", a: "[CONTENT NEEDED: length of one counselling session]" },
+  {
+    q: "Which professional should I choose?",
+    a: "Aravind and Jyoti Varma provide counselling, and Lekha Sarojini Amma provides yoga and wellbeing support. If you are not sure, use our chat or choose “No preference — please guide me” on the booking form and we will guide you.",
   },
   {
-    q: "Are sessions confidential?",
-    a: "Yes. Confidentiality is fundamental to our practice. There are limited exceptions as required by professional ethical guidelines and the law, which will be explained fully at the outset.",
+    q: "Do you provide relationship and marriage counselling?",
+    a: "Yes. We support couples and individuals with communication problems, conflicts, emotional distance, adjustment within marriage and family or cultural pressures.",
   },
   {
-    q: "Do I need prior yoga experience to join?",
-    a: "Not at all. Our yoga and wellbeing sessions are designed to welcome all levels, including complete beginners. Classes are adapted to individual needs.",
+    q: "Do you provide family and parenting support?",
+    a: "Yes. We offer family counselling and parenting support, including family communication, family conflicts, parent-child communication and parenting stress.",
   },
   {
-    q: "What is the difference between counselling and therapy?",
-    a: "[CONTENT NEEDED: explanation of how the practice differentiates these terms]",
+    q: "Can I book yoga separately?",
+    a: "Yes. Select “Yoga” or “Meditation / Relaxation” on the booking form. You do not need to book counselling as well.",
   },
+  { q: "Do you provide online yoga sessions?", a: "[CONTENT NEEDED: whether yoga sessions are available online]" },
+  { q: "Which languages are available?", a: "[CONTENT NEEDED: languages offered]" },
+  { q: "What are your session fees?", a: "[CONTENT NEEDED: session fees]" },
+  { q: "How can I cancel or reschedule?", a: "[CONTENT NEEDED: cancellation and rescheduling policy]" },
   {
-    q: "Are sessions online or in person?",
-    a: "Sessions can be online or in person, with in-person sessions offered when available. Let us know your preference when you request an appointment.",
-  },
-  {
-    q: "How do I book an appointment?",
-    a: "You can submit an appointment request using our online form. Once received, a member of our team will be in touch to confirm availability and arrange your session.",
+    q: "Do you provide emergency mental-health services?",
+    pinned: true,
+    a: "No. We do not provide emergency mental-health services. If you or someone else is in immediate danger, please call 112 or your local emergency number.",
   },
 ];
-
-// Booking form option labels (app/booking/page.tsx) differ from a few card titles.
-const bookingNames: Record<string, string> = {
-  relationship: "Relationship & Marriage Counselling",
-  "stress-management": "Stress Management (Yoga)",
-};
-export const bookingNameFor = (s: { slug: string; title: string }) => bookingNames[s.slug] ?? s.title;
-export const bookingHrefFor = (s: { slug: string; title: string }) =>
-  `/booking?service=${encodeURIComponent(bookingNameFor(s))}`;

@@ -1,66 +1,100 @@
 @import "tailwindcss";
 
-/* Design tokens — HRLLEKHA CREATIONS.
-   Component styling lives in Tailwind utilities (see app/components/ui/styles.ts).
-   Palette: Clay Brown #6B352A + Soft Butter #FFF1A6. */
-@theme {
-  /* Brand — Clay Brown family */
-  --color-brand: #6b352a; /* primary: buttons, links, icons (white text ≈ 10:1) */
-  --color-brand-deep: #52261d; /* hover, dark bands */
-  --color-brand-ink: #2f1813; /* footer / CTA background */
-  --color-brand-soft: #a8705f; /* borders, decorative lines */
-  --color-brand-mist: #f4e3d7; /* chips, selection */
-  /* Accent — Soft Butter family */
-  --color-butter: #fff1a6;
-  --color-butter-wash: #fff8d9; /* tinted section background */
-  /* Warm neutral surfaces */
-  --color-ivory: #fffbf1; /* page background */
-  --color-paper: #fffef9; /* cards */
-  --color-cream: #f8eedd; /* alternate sections */
-  --color-cream-dark: #efdfc6;
-  --color-sand: #e2cba8;
-  --color-warm-brown: #8b6f47;
-  --color-clay: #c08457;
-  /* Text — dark brown ink instead of black */
-  --color-charcoal: #2e1c17;
-  --color-text-muted: #6c5a50;
-  --color-border: #ecdcc6;
-  --color-danger: #a33a2a;
+/* Design tokens — HRLLEKHA CREATIONS. Defined once here; components use them through Tailwind (see app/components/ui/styles.ts). */
+:root {
+  --ink: #171a21; /* headings, strongest text */
+  --text: #3e4352; /* body text */
+  --muted: #5a6070; /* secondary text */
+  --line: #e3e6eb; /* card and section borders */
+  --rule: #d3d8df; /* stronger borders, inputs */
+  --bg: #f0f2f5; /* page background */
+  --surface: #ffffff; /* cards, white sections */
+  --brand: #7a35ff; /* buttons, links, eyebrows, icons */
+  --brand-dark: #6424e3; /* brand hover */
+  --brand-tint: #f1eaff; /* icon tiles, badges, active nav */
+  --brand-soft: #f8f4ff; /* very light violet surface */
+  --brand-border: #c4a6ff; /* highlighted card border */
+  --deep: #2a1260; /* final CTA background */
+  --success: #0f6d55; /* success messages only */
+  --warning: #a85b16; /* warnings only */
+  --danger: #c33b3b; /* errors only */
+}
 
+@theme inline {
+  --color-ink: var(--ink);
+  --color-body: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-rule: var(--rule);
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-border: var(--brand-border);
+  --color-deep: var(--deep);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
   /* Admin panel only — keep stable */
   --color-sage: #7a9e7e;
   --color-sage-light: #a8c5aa;
 
-  --shadow-soft: 0 1px 2px rgb(70 35 25 / 0.05), 0 10px 28px -14px rgb(70 35 25 / 0.2);
-  --shadow-lift: 0 2px 4px rgb(70 35 25 / 0.05), 0 26px 50px -22px rgb(70 35 25 / 0.3);
-  --shadow-button: 0 6px 18px -10px rgb(107 53 42 / 0.65);
+  --shadow-card: 0 1px 2px rgb(16 33 28 / 0.04);
+  --shadow-image: 0 1px 2px rgb(16 33 28 / 0.05), 0 32px 64px -24px rgb(16 33 28 / 0.24);
+  --shadow-card-hover: 0 24px 48px -24px rgb(122 53 255 / 0.35);
+  --shadow-nav: 0 8px 32px -12px rgb(23 26 33 / 0.18);
+  --shadow-lift: 0 8px 32px -12px rgb(23 26 33 / 0.18);
+  --shadow-focus: 0 0 0 3px rgb(122 53 255 / 0.15);
+
+  --radius-card: 1rem;
 
   --ease-calm: cubic-bezier(0.32, 0.72, 0, 1);
-}
 
-@theme inline {
-  --font-serif: var(--font-playfair), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Hero content appears at once with a small entrance. CSS only, so it needs no JavaScript. */
+  --animate-rise: rise 0.7s var(--ease-calm) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
 
 @layer base {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
   html {
     @apply scroll-smooth motion-reduce:scroll-auto;
   }
   body {
-    @apply bg-ivory font-sans leading-[1.7] text-charcoal antialiased;
+    @apply bg-canvas font-sans leading-[1.6] text-body antialiased;
   }
   h1, h2, h3, h4 {
-    @apply font-serif leading-[1.2] tracking-[-0.01em] text-balance;
+    @apply leading-[1.2] text-balance;
   }
   p {
     @apply text-pretty;
   }
   ::selection {
-    @apply bg-butter text-brand-deep;
+    @apply bg-brand-tint text-ink;
   }
   :focus-visible {
-    @apply rounded-md outline-2 outline-offset-3 outline-brand;
+    @apply rounded-md outline-2 outline-offset-2;
+    outline-color: var(--brand);
   }
   [id] {
     @apply scroll-mt-28;
@@ -77,6 +111,16 @@
 }
 
 @layer base {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
   .admin-root {
     font-family: var(--font-geist), system-ui, sans-serif;
     @apply leading-normal;

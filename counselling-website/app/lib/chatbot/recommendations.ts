@@ -1,9 +1,12 @@
+import { bookingHref } from "../site";
 import { CHAT_CONFIG } from "./config";
 import { getProfessional } from "./knowledge";
+import { isGuidedOption } from "./options";
 import type { TopicId } from "./topics";
+import type { ChatState } from "./state";
 import type { ChatTurn, Cta, CtaProfessional } from "./types";
 
-// Service titles MUST match the option values in app/booking/page.tsx.
+// Service titles must be booking-form options or names that form maps onto them (app/contact/BookingForm.tsx).
 type Target = { slugs: string[]; service: string };
 
 function targetFor(topic: TopicId, text: string): Target {
@@ -51,8 +54,9 @@ export function decideRecommendation(input: {
   topic: TopicId;
   messages: ChatTurn[]; // includes the latest visitor message as the last item
   concern: boolean;
+  state: ChatState; // trusted (signed) state: how many AI replies so far, and when a card last appeared
 }): Recommendation | null {
-  const { topic, messages, concern } = input;
+  const { topic, messages, concern, state } = input;
   const latest = messages[messages.length - 1].content;
   const recentUserText = messages
     .filter((m) => m.role === "user")
@@ -60,17 +64,8 @@ export function decideRecommendation(input: {
     .map((m) => m.content)
     .join(" ");
 
-  const assistantIdx = messages
-    .map((m, i) => (m.role === "assistant" ? i : -1))
-    .filter((i) => i >= 0);
-  const assistantTurns = assistantIdx.length;
-
-  // how many assistant replies since the last one that showed a card
-  let lastSuggestedPos = -1;
-  assistantIdx.forEach((msgIdx, pos) => {
-    if (messages[msgIdx].suggested) lastSuggestedPos = pos;
-  });
-  const turnsSince = lastSuggestedPos === -1 ? Infinity : assistantTurns - 1 - lastSuggestedPos;
+  const assistantTurns = state.n;
+  const turnsSince = state.last === 0 ? Infinity : state.n - state.last;
 
   const explicitAsk = ASK_RE.test(latest);
   const needsHuman = concern || HIGH_RISK_RE.test(recentUserText);
@@ -81,7 +76,7 @@ export function decideRecommendation(input: {
     target: targetFor(topic, recentUserText),
   });
 
-  if (explicitAsk) return make("direct");
+  if (explicitAsk || isGuidedOption(latest)) return make("direct");
   if (needsHuman) return turnsSince >= 2 ? make("direct") : null;
 
   if (
@@ -100,11 +95,6 @@ export function buildCta(rec: Recommendation): Cta {
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
     .map((p) => ({ slug: p.slug, name: p.name, title: p.title, line: p.line }));
 
-  const params = new URLSearchParams();
-  if (rec.target.service) params.set("service", rec.target.service);
-  if (professionals.length === 1) params.set("professional", professionals[0].name);
-  const qs = params.toString();
-
   const wa = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
   const waText = `Hello, I'd like to know more about ${rec.target.service || "your services"}${
     professionals.length === 1 ? ` with ${professionals[0].name}` : ""
@@ -113,7 +103,10 @@ export function buildCta(rec: Recommendation): Cta {
   return {
     mode: rec.mode,
     professionals,
-    bookingHref: qs ? `/booking?${qs}` : "/booking",
+    bookingHref: bookingHref({
+      service: rec.target.service,
+      professional: professionals.length === 1 ? professionals[0].name : undefined,
+    }),
     whatsappHref: wa ? `https://wa.me/${wa}?text=${encodeURIComponent(waText)}` : null,
   };
 }

@@ -42,26 +42,3 @@ export function ServiceIcon({ slug, size = 22, className }: { slug: string; size
   const I = serviceIcons[slug] ?? LeafIcon;
   return <I size={size} weight="light" className={className} aria-hidden />;
 }
-
-/** Soft circular badge around an icon. */
-export function IconBadge({
-  children,
-  tone = "mist",
-  size = "md",
-}: {
-  children: React.ReactNode;
-  tone?: "mist" | "cream" | "white";
-  size?: "sm" | "md" | "lg";
-}) {
-  const tones = {
-    mist: "bg-butter text-brand",
-    cream: "bg-cream text-brand-deep",
-    white: "bg-paper text-brand-deep ring-1 ring-border",
-  };
-  const sizes = { sm: "h-10 w-10", md: "h-12 w-12", lg: "h-14 w-14" };
-  return (
-    <span className={`inline-flex shrink-0 items-center justify-center rounded-full ${tones[tone]} ${sizes[size]}`}>
-      {children}
-    </span>
-  );
-}

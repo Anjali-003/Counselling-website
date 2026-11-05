@@ -1,26 +1,28 @@
-import { eyebrow as eyebrowCls } from "./styles";
+import { body, eyebrow as eyebrowCls, h2 } from "./styles";
 
+/** Section title, centred by default, with its eyebrow directly above. */
 export default function SectionHeading({
   eyebrow,
   title,
   intro,
+  id,
   align = "center",
   className = "",
-  as: H = "h2",
 }: {
   eyebrow?: string;
   title: React.ReactNode;
   intro?: React.ReactNode;
+  id?: string;
   align?: "center" | "left";
   className?: string;
-  as?: "h1" | "h2";
 }) {
-  const centered = align === "center";
   return (
-    <div className={`${centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"} ${className}`}>
-      {eyebrow && <p className={`${eyebrowCls} ${centered ? "justify-center" : ""}`}>{eyebrow}</p>}
-      <H className="mt-4 text-[2rem] font-medium leading-[1.15] text-charcoal sm:text-[2.5rem]">{title}</H>
-      {intro && <p className="mt-5 text-[1.0625rem] leading-relaxed text-text-muted">{intro}</p>}
+    <div className={`max-w-[672px] ${align === "center" ? "mx-auto text-center" : ""} ${className}`}>
+      {eyebrow && <p className={`${eyebrowCls} mb-2`}>{eyebrow}</p>}
+      <h2 id={id} className={`${h2} text-ink`}>
+        {title}
+      </h2>
+      {intro && <p className={`${body} mt-4`}>{intro}</p>}
     </div>
   );
 }

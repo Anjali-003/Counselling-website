@@ -1,8 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 
-/** Gentle fade-up as content enters the viewport. Respects reduced motion. */
+/** Slow fade-up as content enters the viewport, once only. Reduced motion is handled by MotionConfig in SiteChrome. */
 export default function Reveal({
   children,
   delay = 0,
@@ -14,15 +14,14 @@ export default function Reveal({
   className?: string;
   as?: "div" | "li" | "section";
 }) {
-  const reduce = useReducedMotion();
   const Comp = motion[as];
 
   return (
     <Comp
-      initial={reduce ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.7, delay: delay / 1000, ease: [0.32, 0.72, 0, 1] }}
+      initial={{ opacity: 0, y: 32, filter: "blur(8px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.9, delay: delay / 1000, ease: [0.32, 0.72, 0, 1] }}
       className={className}
     >
       {children}

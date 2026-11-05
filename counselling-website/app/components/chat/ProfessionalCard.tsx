@@ -9,10 +9,10 @@ export default function ProfessionalCard({ cta }: { cta: Cta }) {
   return (
     <div className="mt-3.5 space-y-3">
       {cta.professionals.map((p) => (
-        <div key={p.slug} className="rounded-xl bg-cream px-3.5 py-3">
-          <div className="font-semibold text-charcoal">{p.name}</div>
+        <div key={p.slug} className="rounded-xl bg-canvas px-3.5 py-3">
+          <div className="font-semibold text-ink">{p.name}</div>
           <div className="text-[0.8rem] text-brand">{p.title}</div>
-          <div className="mt-1 text-[0.85rem] text-text-muted">{p.line}</div>
+          <div className="mt-1 text-[0.85rem] text-muted">{p.line}</div>
         </div>
       ))}
       <div className="flex flex-wrap gap-x-5 gap-y-2 text-[0.88rem] font-semibold">
