@@ -145,7 +145,7 @@ export default function HomeChat() {
     <p className="mx-auto mt-7 flex max-w-xl items-start justify-center gap-2 text-center text-[0.8rem] leading-snug text-text-muted">
       <ShieldCheckIcon size={16} className="mt-px shrink-0 text-brand" aria-hidden />
       <span>
-        This is an AI assistant, not a counsellor, and it cannot help in an emergency.
+        This is an AI assistant, not a counsellor, and it cannot help in an emergency. If you are in danger, please call 112.
       </span>
     </p>
     </div>
