@@ -1,105 +1,80 @@
 import Link from "next/link";
-import {
-  ClockIcon,
-  EnvelopeSimpleIcon,
-  FacebookLogoIcon,
-  InstagramLogoIcon,
-  LinkedinLogoIcon,
-  MapPinIcon,
-  PhoneIcon,
-  ShieldCheckIcon,
-  WhatsappLogoIcon,
-  YoutubeLogoIcon,
-} from "@phosphor-icons/react/dist/ssr";
-import { bookingHref, site } from "../lib/site";
-import Logo from "./ui/Logo";
-import Pending from "./ui/Pending";
-import { btn, wrap } from "./ui/styles";
+import { ArrowRightIcon, ClockIcon, EnvelopeSimpleIcon, MapPinIcon, PhoneIcon, ShieldCheckIcon } from "@phosphor-icons/react/dist/ssr";
+import { site } from "../lib/site";
+import { counsellingServices, yogaServices } from "../lib/data";
+import Botanical from "./ui/Botanical";
+import { btnArrow, wrap } from "./ui/styles";
 
-const linkCls = "text-base text-muted transition-colors duration-200 hover:text-brand";
-const headingCls = "mb-5 text-base font-semibold text-ink";
+const linkCls = "text-[0.92rem] text-white/65 transition-colors duration-200 hover:text-butter";
+const headingCls = "mb-5 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-white/90";
 
 const exploreLinks = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
   { label: "About Us", href: "/about" },
-  { label: "Contact & Booking", href: "/contact" },
+  { label: "Our Approach", href: "/approach" },
+  { label: "Why Choose Us", href: "/why-us" },
+  { label: "Our Team", href: "/professionals" },
+  { label: "How It Works", href: "/how-it-works" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
 ];
-
-const legalLinks = [
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms & Conditions", href: "/terms" },
-  { label: "Disclaimer", href: "/disclaimer" },
-];
-
-const socialIcons = {
-  instagram: { label: "Instagram", icon: InstagramLogoIcon },
-  facebook: { label: "Facebook", icon: FacebookLogoIcon },
-  youtube: { label: "YouTube", icon: YoutubeLogoIcon },
-  linkedin: { label: "LinkedIn", icon: LinkedinLogoIcon },
-} as const;
-
-type Row = { key: string; icon: typeof PhoneIcon; label: string; value: string | null; href?: string; note: string };
 
 export default function Footer() {
-  const { contact, social } = site;
-  const isDev = process.env.NODE_ENV !== "production";
+  const { contact } = site;
+  const contactRows = [
+    { icon: MapPinIcon, value: contact.address },
+    { icon: PhoneIcon, value: contact.phone, href: contact.phone ? `tel:${contact.phone.replace(/\s/g, "")}` : undefined },
+    { icon: EnvelopeSimpleIcon, value: contact.email, href: contact.email ? `mailto:${contact.email}` : undefined },
+    { icon: ClockIcon, value: contact.hours },
+  ].filter((r) => r.value);
 
-  // Same source the floating WhatsApp button uses (digits only).
-  const wa = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
-
-  const rows: Row[] = [
-    {
-      key: "phone",
-      icon: PhoneIcon,
-      label: "Phone",
-      value: contact.phone,
-      href: contact.phone ? `tel:${contact.phone.replace(/\s/g, "")}` : undefined,
-      note: "phone number",
-    },
-    {
-      key: "whatsapp",
-      icon: WhatsappLogoIcon,
-      label: "WhatsApp",
-      value: wa ? "Message us on WhatsApp" : null,
-      href: wa ? `https://wa.me/${wa}` : undefined,
-      note: "WhatsApp number (NEXT_PUBLIC_WHATSAPP_NUMBER in .env)",
-    },
-    {
-      key: "email",
-      icon: EnvelopeSimpleIcon,
-      label: "Email",
-      value: contact.email,
-      href: contact.email ? `mailto:${contact.email}` : undefined,
-      note: "email address",
-    },
-    { key: "address", icon: MapPinIcon, label: "Address", value: contact.address, note: "practice address" },
-    { key: "hours", icon: ClockIcon, label: "Hours", value: contact.hours, note: "opening hours" },
+  const featuredServices = [
+    ...counsellingServices.slice(0, 4).map((s) => ({ ...s, href: `/services/counselling#${s.slug}` })),
+    ...yogaServices.filter((s) => ["meditation", "breathing"].includes(s.slug)).map((s) => ({ ...s, href: `/services/yoga#${s.slug}` })),
   ];
 
-  // Visitors only see details that exist; in development missing ones show a note.
-  const visibleRows = isDev ? rows.filter((r) => ["phone", "whatsapp", "email"].includes(r.key) || r.value) : rows.filter((r) => r.value);
-
-  const socialLinks = (Object.keys(socialIcons) as (keyof typeof socialIcons)[])
-    .filter((k) => social[k])
-    .map((k) => ({ ...socialIcons[k], href: social[k] as string }));
-
   return (
-    <footer className="mt-auto border-t border-line bg-surface text-muted">
-      <div className={wrap}>
-        <div className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr] lg:gap-16">
-          {/* Brand */}
-          <div className="max-w-sm md:col-span-2 lg:col-span-1">
-            <Logo />
-            <p className="mt-6 text-base leading-[1.7] text-muted">
-              A supportive space for counselling, yoga and emotional wellbeing.
+    <footer className="relative mt-auto overflow-hidden bg-brand-ink text-white/70">
+      <Botanical className="pointer-events-none absolute -right-20 -top-16 h-96 w-96 text-butter/[0.07]" />
+
+      <div className={`${wrap} relative`}>
+        {/* Top: brand + CTA */}
+        <div className="flex flex-col gap-8 border-b border-white/10 py-14 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-md">
+            <p className="font-serif text-[1.65rem] font-semibold tracking-[0.02em] text-white">{site.name}</p>
+            <p className="mt-1 text-[0.7rem] font-medium uppercase tracking-[0.24em] text-butter">{site.tagline}</p>
+            <p className="mt-5 text-[0.95rem] leading-relaxed text-white/65">
+              A compassionate space for counselling, yoga and wellbeing. Supporting you on your journey toward healing and growth.
             </p>
-            <Link href={bookingHref()} className={`${btn.primarySm} mt-7`}>
-              Book a Session
-            </Link>
+          </div>
+          <Link
+            href="/booking"
+            className="group/btn inline-flex items-center gap-2 self-start rounded-full bg-butter px-6 py-3 text-[0.95rem] font-medium text-brand-deep transition-colors hover:bg-[#ffe97a] md:self-auto"
+          >
+            Request an Appointment
+            <ArrowRightIcon size={16} className={btnArrow} aria-hidden />
+          </Link>
+        </div>
+
+        {/* Columns */}
+        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr]">
+          <div>
+            <h2 className={headingCls}>Services</h2>
+            <ul className="space-y-3">
+              {featuredServices.map((s) => (
+                <li key={s.slug}>
+                  <Link href={s.href} className={linkCls}>
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/services" className="inline-flex items-center gap-1.5 text-[0.92rem] font-medium text-butter hover:text-white">
+                  All services <ArrowRightIcon size={14} aria-hidden />
+                </Link>
+              </li>
+            </ul>
           </div>
 
-          {/* Explore */}
           <div>
             <h2 className={headingCls}>Explore</h2>
             <ul className="space-y-3">
@@ -113,80 +88,46 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
             <h2 className={headingCls}>Get in touch</h2>
-            {visibleRows.length > 0 ? (
+            {contactRows.length > 0 ? (
               <ul className="space-y-3.5">
-                {visibleRows.map(({ key, icon: I, label, value, href, note }) => (
-                  <li key={key} className="flex items-start gap-3 text-base">
-                    <I size={18} weight="light" className="mt-0.5 shrink-0 text-brand" aria-hidden />
-                    {href && value ? (
-                      <a
-                        href={href}
-                        className={linkCls}
-                        {...(key === "whatsapp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      >
+                {contactRows.map(({ icon: I, value, href }) => (
+                  <li key={value} className="flex items-start gap-3 text-[0.92rem]">
+                    <I size={18} weight="light" className="mt-0.5 shrink-0 text-butter" aria-hidden />
+                    {href ? (
+                      <a href={href} className="transition-colors hover:text-butter">
                         {value}
                       </a>
-                    ) : value ? (
-                      <span className="text-muted">{value}</span>
                     ) : (
-                      <span className="text-muted">
-                        {label}: <Pending value={null} note={note} />
-                      </span>
+                      <span>{value}</span>
                     )}
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-base leading-[1.7] text-muted">
+              <p className="text-[0.92rem] leading-relaxed text-white/65">
                 Send us a message through our{" "}
-                <Link href="/contact" className="text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:text-brand">
-                  contact page
+                <Link href="/contact" className="text-butter underline decoration-butter/40 underline-offset-4 hover:text-white">
+                  contact form
                 </Link>{" "}
                 and a member of our team will be in touch.
               </p>
             )}
-
-            {socialLinks.length > 0 && (
-              <ul className="mt-6 flex flex-wrap gap-2.5" aria-label="Social media">
-                {socialLinks.map(({ label, icon: I, href }) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-brand hover:text-brand"
-                    >
-                      <I size={19} weight="light" aria-hidden />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <p className="mt-6 flex items-start gap-2.5 text-sm leading-normal text-muted">
-              <ShieldCheckIcon size={18} weight="light" className="mt-0.5 shrink-0 text-brand" aria-hidden />
-              All enquiries and sessions are handled with strict confidentiality.
-            </p>
+            <div className="mt-7 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+              <ShieldCheckIcon size={20} weight="light" className="mt-0.5 shrink-0 text-butter" aria-hidden />
+              <p className="text-[0.85rem] leading-relaxed text-white/65">All enquiries and sessions are handled with strict confidentiality.</p>
+            </div>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col gap-4 border-t border-line py-5 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
-          </p>
+        <div className="flex flex-col gap-4 border-t border-white/10 py-7 text-[0.8rem] text-white/50 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {legalLinks.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="transition-colors duration-200 hover:text-brand">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
+            <li><Link href="/privacy" className="transition-colors hover:text-white">Privacy Policy</Link></li>
+            <li><Link href="/terms" className="transition-colors hover:text-white">Terms of Use</Link></li>
+            <li><Link href="/disclaimer" className="transition-colors hover:text-white">Disclaimer</Link></li>
           </ul>
         </div>
       </div>

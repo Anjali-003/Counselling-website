@@ -5,7 +5,6 @@ import { CaretDown, Check, CheckCircle, XCircle, ArrowUUpLeft, Trash, Envelope, 
 import { deleteAppointment, setAppointmentStatus } from "../../actions";
 import { STATUS_META, type StatusValue } from "../../lib/status";
 import { fmtDate, fmtDateTime } from "../../lib/format";
-import { SESSION_TYPE_LABELS } from "../../../lib/appointments";
 import { btnDanger, btnSmall, cardClass, linkFocus } from "../../lib/ui";
 import type { AppointmentRow } from "../../lib/types";
 
@@ -27,7 +26,7 @@ export default function AppointmentList({ rows, filtered }: { rows: AppointmentR
         {filtered ? (
           <Link href="/admin/appointments" className={btnSmall}>Clear filters</Link>
         ) : (
-          <Link href="/contact#booking" target="_blank" rel="noopener" className={btnSmall}>Open the booking form</Link>
+          <Link href="/booking" target="_blank" rel="noopener" className={btnSmall}>Open the booking form</Link>
         )}
       </div>
     );
@@ -78,7 +77,7 @@ function Row({ row, open, onToggle }: { row: AppointmentRow; open: boolean; onTo
       >
         <span className="min-w-0 flex-1">
           <span className="block truncate text-base font-semibold">{row.name}</span>
-          <span className="block truncate text-sm text-white/60">{row.service}{row.professional ? ` with ${row.professional}` : ""}{row.sessionType ? ` · ${SESSION_TYPE_LABELS[row.sessionType]}` : ""}</span>
+          <span className="block truncate text-sm text-white/60">{row.service}{row.professional ? ` with ${row.professional}` : ""}</span>
         </span>
         <span className="flex items-center gap-3">
           <span className="hidden text-sm text-white/60 sm:block">{fmtDate(row.createdAt)}</span>
@@ -95,8 +94,6 @@ function Row({ row, open, onToggle }: { row: AppointmentRow; open: boolean; onTo
         <div className="overflow-hidden">
           <div className="flex flex-col gap-6 p-4 pt-0">
             <dl className="grid gap-4 rounded-lg bg-adm-raised p-4 sm:grid-cols-2">
-              <Field label="Age">{row.age ?? <span className="text-white/40">Not provided</span>}</Field>
-              <Field label="Country">{row.country || <span className="text-white/40">Not provided</span>}</Field>
               <Field label="Email">
                 <a href={`mailto:${row.email}`} tabIndex={open ? 0 : -1} className={`inline-flex items-center gap-2 rounded text-sage-light hover:text-white ${linkFocus}`}>
                   <Envelope size={16} aria-hidden />{row.email}
@@ -109,11 +106,9 @@ function Row({ row, open, onToggle }: { row: AppointmentRow; open: boolean; onTo
                   </a>
                 ) : <span className="text-white/40">Not provided</span>}
               </Field>
-              <Field label="Preferred language">{row.language || <span className="text-white/40">Not provided</span>}</Field>
               <Field label="Service">{row.service}</Field>
               <Field label="Preferred professional">{row.professional || <span className="text-white/40">No preference</span>}</Field>
-              <Field label="Session type">{row.sessionType ? SESSION_TYPE_LABELS[row.sessionType] : <span className="text-white/40">Not provided</span>}</Field>
-              {row.availability && <Field label="Availability">{row.availability}</Field>}
+              <Field label="Availability">{row.availability || <span className="text-white/40">Not provided</span>}</Field>
               <Field label="Received">{fmtDateTime(row.createdAt)}</Field>
               <div className="sm:col-span-2">
                 <dt className="text-xs font-medium text-white/60">Message</dt>

@@ -14,8 +14,6 @@ export const dynamic = "force-dynamic";
 export default async function OverviewPage() {
   await requireAdmin();
 
-  // Server component: runs once per request, so reading the clock here is intended.
-  // eslint-disable-next-line react-hooks/purity
   const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
   const [pending, confirmed, unread, thisWeek, totalAppointments, recentAppointments, recentMessages, topServices] =
     await Promise.all([

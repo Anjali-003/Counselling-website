@@ -11,7 +11,6 @@ export function appointmentWhere(status?: StatusValue, q?: string): Prisma.Appoi
       { name: contains },
       { email: contains },
       { phone: contains },
-      { country: contains },
       { service: contains },
       { professional: contains },
     ];

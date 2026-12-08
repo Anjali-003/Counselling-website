@@ -11,7 +11,7 @@ type ChatContextValue = ReturnType<typeof useChat> & {
 
 const ChatContext = createContext<ChatContextValue | null>(null);
 
-/** The conversation, kept here so it survives moving between pages. */
+/** One conversation shared by the floating widget and the inline homepage chat. */
 export function ChatProvider({ children }: { children: React.ReactNode }) {
   const chat = useChat();
   const [inlineVisible, setInlineVisible] = useState(false);

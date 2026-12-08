@@ -6,11 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "test": "tsx --test app/lib/appointments.test.ts app/lib/chatbot/recommendations.test.ts"
+    "lint": "eslint"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.0",
     "@phosphor-icons/react": "^2.1.10",
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
