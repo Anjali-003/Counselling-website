@@ -1,4 +1,5 @@
 "use client";
+import { MotionConfig } from "motion/react";
 import { usePathname } from "next/navigation";
 import ChatWidget from "./chat/ChatWidget";
 import { ChatProvider } from "./chat/ChatProvider";
@@ -15,13 +16,15 @@ export default function SiteChrome({
   const pathname = usePathname();
   if (pathname?.startsWith("/admin")) return <>{children}</>;
   return (
-    <ChatProvider>
-      {header}
-      <main id="main" tabIndex={-1} className="flex-1 outline-none">
-        {children}
-      </main>
-      {footer}
-      <ChatWidget />
-    </ChatProvider>
+    <MotionConfig reducedMotion="user">
+      <ChatProvider>
+        {header}
+        <main id="main" tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </main>
+        {footer}
+        <ChatWidget />
+      </ChatProvider>
+    </MotionConfig>
   );
 }

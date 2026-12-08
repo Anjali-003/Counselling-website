@@ -1,11 +1,11 @@
 import LegalPage from "../components/ui/LegalPage";
 
-export const metadata = { title: "Terms of Use – HRLLEKHA CREATIONS" };
+export const metadata = { title: "Terms & Conditions – HRLLEKHA CREATIONS" };
 
 export default function TermsPage() {
   return (
     <LegalPage
-      title="Terms of Use"
+      title="Terms & Conditions"
       href="/terms"
       updated="[CONTENT NEEDED: date]"
       blocks={[

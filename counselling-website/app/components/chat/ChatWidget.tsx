@@ -1,29 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { ChatCircleDotsIcon, WhatsappLogoIcon } from "@phosphor-icons/react";
-import ChatWindow from "./ChatWindow";
+import { focusHomeChat } from "./HomeChat";
 import { useChatContext } from "./ChatProvider";
 
+/** Floating Chat With Us and WhatsApp buttons. Chat always leads to the homepage chatbot. */
 export default function ChatWidget() {
-  const [open, setOpen] = useState(false);
-  const { messages, loading, send, inlineVisible } = useChatContext();
+  const { inlineVisible } = useChatContext();
+  const pathname = usePathname();
+  const router = useRouter();
   const wa = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
 
-  // any "Chat With Us" button on the site can open the chat with:
-  //   window.dispatchEvent(new Event("open-chat"))
+  const openChat = useCallback(() => {
+    if (pathname === "/") focusHomeChat();
+    else router.push("/#chat");
+  }, [pathname, router]);
+
+  // Any "Chat With Us" button on the site uses this: window.dispatchEvent(new Event("open-chat"))
   useEffect(() => {
-    const handler = () => setOpen(true);
-    window.addEventListener("open-chat", handler);
-    return () => window.removeEventListener("open-chat", handler);
-  }, []);
-
-  if (open) {
-    return <ChatWindow messages={messages} loading={loading} onSend={send} onClose={() => setOpen(false)} />;
-  }
-
-  // the homepage has its own large inline chat; no need for the launcher while it is on screen
-  if (inlineVisible) return null;
+    window.addEventListener("open-chat", openChat);
+    return () => window.removeEventListener("open-chat", openChat);
+  }, [openChat]);
 
   return (
     <div className="fixed bottom-4 right-4 z-[60] flex flex-col items-end gap-2.5 sm:bottom-6 sm:right-6">
@@ -32,20 +31,23 @@ export default function ChatWidget() {
           href={`https://wa.me/${wa}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full border border-border bg-paper text-[0.88rem] sm:h-auto sm:w-auto sm:px-4 sm:py-2 font-medium text-brand-deep shadow-soft transition-colors hover:bg-brand-mist"
+          className={`${inlineVisible ? "max-sm:hidden" : ""} inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-surface text-base font-medium text-ink shadow-lift transition-colors hover:bg-canvas sm:h-auto sm:w-auto sm:px-4 sm:py-2`}
         >
-          <WhatsappLogoIcon size={20} aria-hidden /> 
+          <WhatsappLogoIcon size={20} aria-hidden />
           <span className="max-sm:sr-only">WhatsApp</span>
         </a>
       )}
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="inline-flex h-14 w-14 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand sm:h-auto sm:w-auto sm:py-3 sm:pl-4 sm:pr-5 text-[0.93rem] font-medium text-white shadow-lift transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-deep"
-      >
-        <ChatCircleDotsIcon size={24} weight="light" aria-hidden />
-        <span className="max-sm:sr-only">Chat with us</span>
-      </button>
+      {/* the homepage has its own large chat; no need for this launcher while that is on screen */}
+      {!inlineVisible && (
+        <button
+          type="button"
+          onClick={openChat}
+          className="inline-flex h-14 w-14 cursor-pointer items-center justify-center gap-2 rounded-full border border-brand bg-brand text-base font-medium text-white shadow-lift transition-[background-color,transform] duration-300 ease-calm hover:-translate-y-0.5 hover:bg-brand-dark active:scale-[0.97] sm:h-auto sm:w-auto sm:py-3 sm:pl-4 sm:pr-5"
+        >
+          <ChatCircleDotsIcon size={24} aria-hidden />
+          <span className="max-sm:sr-only">Chat With Us</span>
+        </button>
+      )}
     </div>
   );
 }

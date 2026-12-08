@@ -14,13 +14,22 @@ enum AppointmentStatus {
   COMPLETED
 }
 
+enum SessionType {
+  ONLINE
+  IN_PERSON
+}
+
 model Appointment {
   id           Int               @id @default(autoincrement())
   name         String
+  age          Int?
+  country      String?
   email        String
   phone        String?
+  language     String?
   service      String
   professional String?
+  sessionType  SessionType?
   availability String?
   message      String?
   status       AppointmentStatus @default(PENDING)
@@ -28,6 +37,7 @@ model Appointment {
   updatedAt    DateTime          @updatedAt
 
   @@index([status, createdAt])
+  @@index([email, createdAt])
 }
 
 model ContactMessage {

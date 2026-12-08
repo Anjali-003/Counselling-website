@@ -1,13 +1,13 @@
 import Link from "next/link";
 import PageHero from "./PageHero";
 import Pending from "./Pending";
-import { section, wrap } from "./styles";
+import { h3, section, split, stickyColumn, wrap } from "./styles";
 
 type Block = { heading?: string; body: string };
 
 const legalLinks = [
   { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms of Use", href: "/terms" },
+  { label: "Terms & Conditions", href: "/terms" },
   { label: "Disclaimer", href: "/disclaimer" },
 ];
 
@@ -26,8 +26,6 @@ export default function LegalPage({
   return (
     <>
       <PageHero
-        crumbs={[{ label: title }]}
-        eyebrow="Legal"
         title={title}
         intro={
           <p className="text-base">
@@ -36,16 +34,16 @@ export default function LegalPage({
         }
       />
       <section className={section}>
-        <div className={`${wrap} grid gap-12 lg:grid-cols-[220px_1fr] lg:gap-16`}>
-          <nav aria-label="Legal pages" className="lg:sticky lg:top-32 lg:self-start">
+        <div className={`${wrap} ${split}`}>
+          <nav aria-label="Legal pages" className={stickyColumn}>
             <ul className="flex flex-wrap gap-2 lg:flex-col lg:gap-1">
               {legalLinks.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
                     aria-current={l.href === href ? "page" : undefined}
-                    className={`block rounded-full px-4 py-2 text-[0.92rem] transition-colors lg:rounded-xl ${
-                      l.href === href ? "bg-brand-mist font-medium text-brand-deep" : "text-text-muted hover:bg-cream hover:text-charcoal"
+                    className={`block rounded-full px-4 py-2 text-base transition-colors ${
+                      l.href === href ? "font-medium text-ink" : "text-muted hover:bg-surface hover:text-ink"
                     }`}
                   >
                     {l.label}
@@ -54,10 +52,10 @@ export default function LegalPage({
               ))}
             </ul>
           </nav>
-          <article className="max-w-2xl leading-[1.9] text-text-muted">
+          <article className="max-w-3xl leading-[1.75] text-muted">
             {blocks.map((b, i) => (
               <div key={i} className={i > 0 ? "mt-10" : ""}>
-                {b.heading && <h2 className="mb-3 text-[1.5rem] font-medium text-charcoal">{b.heading}</h2>}
+                {b.heading && <h2 className={`${h3} mb-3 text-ink`}>{b.heading}</h2>}
                 <p>
                   <Pending value={b.body} fallback="This section is being prepared. Please contact us with any questions." />
                 </p>
