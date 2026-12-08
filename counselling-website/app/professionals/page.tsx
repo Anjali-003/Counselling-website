@@ -25,7 +25,15 @@ export default function ProfessionalsPage() {
         <div className={`${wrap} space-y-8`}>
           {professionals.map((p, i) => (
             <Reveal key={p.slug}>
-              <article id={p.slug} className={`${card} grid overflow-hidden md:grid-cols-[minmax(260px,340px)_1fr]`}>
+              {/* <article id={p.slug} className={`${card} grid overflow-hidden md:grid-cols-[minmax(260px,340px)_1fr]`}> */}
+              <article
+  id={p.slug}
+  className={`${card} grid overflow-hidden ${
+    i % 2 === 1
+      ? "md:grid-cols-[minmax(0,1fr)_minmax(260px,340px)]"
+      : "md:grid-cols-[minmax(260px,340px)_minmax(0,1fr)]"
+  }`}
+>
                 <Monogram
                   name={p.name}
                   image={p.image}
@@ -33,7 +41,9 @@ export default function ProfessionalsPage() {
                   textClass="text-6xl"
                   sizes="(min-width: 768px) 340px, 100vw"
                 />
-                <div className="p-7 sm:p-10">
+                
+                {/* <div className="p-7 sm:p-10"> */}
+                <div className="min-w-0 p-7 sm:p-10">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">{p.role}</p>
                   <h2 className="mt-3 text-[2rem] font-medium leading-tight text-charcoal">{p.name}</h2>
                   <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-text-muted">{p.bio}</p>

@@ -21,7 +21,7 @@ const GREETING: UiMessage = {
   role: "assistant",
   local: true,
   content:
-    "Hello and welcome. Please tell us what kind of support you are looking for. I'm an AI assistant who can share basic wellbeing information and help you find the right person. I'm not a counsellor, and I can't help in an emergency. If you are in danger, please call 112.",
+    "Hello and welcome. Please tell us what kind of support you are looking for. I'm an AI assistant who can share basic wellbeing information and help you find the right person. I'm not a counsellor, and I can't help in an emergency.",
 };
 
 export function useChat() {
